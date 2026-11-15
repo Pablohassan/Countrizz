@@ -19,7 +19,12 @@ Ben), Russie (Saint-Basile). Les quatre derniers ajoutent des formes différente
 
 - **Maquettes en papier**, de la famille de l'avion de l'accueil : facettes pleines, aplats toon (les mêmes trois marches,
   `TOON` de `plane/paper.ts`), contours noirs de 1,6 px sur les plis de plus de 20°.
-- Faites **en code** (`globe/monuments/catalogue.ts`) à partir de trois pièces : tour à profil (n côtés), boîte, anneau.
+- Faites **en code** (`globe/monuments/catalogue.ts`) à partir de quatre pièces : tour à profil (n côtés), boîte, anneau, et
+  plaque (profil convexe extrudé : arches, pignons, cadrans ; ajoutée le 15/11). Une tour peut avoir des `rayures` (un côté sur
+  deux d'une seconde couleur) et des `pointes` (bord dentelé).
+- **Détails (15/11)** : l'utilisateur trouve le style bon mais un peu pauvre. Chaque maquette reçoit ce qui la fait
+  reconnaître de près : arcades du Colisée, fenêtres, cadrans et aile du palais de Big Ben, étoile du fort Wood, arcs de la
+  tour Eiffel, bassin et pishtaqs du Taj Mahal, Sphinx, neige dentelée et pagode du Fuji, bulbes rayés de Saint-Basile.
   C'est cohérent avec l'avion, léger (moins de 3 000 triangles par maquette) et sans modèle tiers à licencier.
 - Couleurs de papier par pièce (sRGB).
 

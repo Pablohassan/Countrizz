@@ -49,6 +49,37 @@ describe('pièces d\'une maquette en papier', () => {
     const secteur = (Math.sin((2 * Math.PI) / n) / 2) * (R * R - r * r);
     expect(volume(ts)).toBeCloseTo(secteur * hauts.reduce((s, h) => s + h, 0), 6);
   });
+
+  it('plaque (arche, profil convexe extrudé) tournée : fermée, volume aire × épaisseur', () => {
+    // carré 1 × 1 surmonté d'un triangle de hauteur 0,5 : aire 1,25
+    const ts = triangles({ plaque: [[-0.5, 0], [0.5, 0], [0.5, 1], [0, 1.5], [-0.5, 1]], ep: 0.2, centre: [1, 0, 2], tourne: 40, couleur: 0 });
+    expect(ts).toHaveLength(3 * 2 + 5 * 2);
+    expect(fermee(ts)).toBe(true);
+    expect(volume(ts)).toBeCloseTo(1.25 * 0.2, 6);
+  });
+
+  it('plaque non tournée : épaisseur le long de z, centrée sur `centre`', () => {
+    const ts = triangles({ plaque: [[0, 0], [1, 0], [1, 1], [0, 1]], ep: 0.4, centre: [0, 0, 3], couleur: 0 });
+    const zs = ts.flat().map((p) => p[2]);
+    expect([Math.min(...zs), Math.max(...zs)]).toEqual([2.8, 3.2]);
+  });
+
+  it('pointes : un sommet sur deux du premier anneau descend et s\'écarte (neige du Fuji), toujours fermée', () => {
+    const ts = triangles({ tour: [[1, 1], [0.5, 2]], cotes: 8, pointes: [0.3, -0.4], couleur: 0 });
+    expect(fermee(ts)).toBe(true);
+    expect(volume(ts)).toBeGreaterThan(0);
+    const bas = ts.flat().filter((p) => p[1] < 0.7);
+    expect(Math.min(...ts.flat().map((p) => p[1]))).toBeCloseTo(0.6, 6);
+    expect(new Set(bas.map((p) => Math.hypot(p[0], p[2]).toFixed(6)))).toEqual(new Set(['1.300000']));
+  });
+});
+
+describe('couleurs par face', () => {
+  it('rayures : un côté sur deux de la tour prend la seconde couleur (bulbes de Saint-Basile) ; fonds de la première', () => {
+    const m = construire([{ tour: [[1, 0], [1, 1]], cotes: 4, couleur: 0x111111, rayures: 0x222222 }]);
+    const n = (c: number) => m.couleurs.filter((x) => x === c).length;
+    expect([n(0x111111), n(0x222222)]).toEqual([4 + 4, 4]);
+  });
 });
 
 describe('maquette assemblée', () => {

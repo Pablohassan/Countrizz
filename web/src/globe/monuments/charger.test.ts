@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { chargerMaquette, PAYS_MAQUETTES } from './charger';
+import { chargerMaquette } from './charger';
 import credits from './credits.json';
 import { decoder, encoder } from './fichier';
 import { LARGEUR } from './papier';
@@ -19,8 +19,7 @@ describe('chargement d\'une maquette', () => {
   });
 
   it('maquette écrite à la main (sans modèle importé) : construite, sans rien lire', async () => {
-    const pays = PAYS_MAQUETTES.find((p) => !(p in credits))!;
-    const m = await chargerMaquette(pays, () => { throw new Error('rien à lire'); });
+    const m = await chargerMaquette('FRA', () => { throw new Error('rien à lire'); }, {});
     expect(m!.positions.length).toBeGreaterThan(0);
   });
 

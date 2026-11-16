@@ -10,11 +10,13 @@ import { normaliser, palette, simplifier } from './lib/repeindre';
  * Modèles libres repeints en papier (16/11, à la place des maquettes écrites à la main) : `modeles.json` (source, auteur,
  * licence, rotation pour mettre la face avant vers +z) → `public/monuments/<CCA3>.bin` (fichier.ts) et
  * `src/globe/monuments/credits.json` (attributions, dues par les licences CC BY). Usage : `npm run monuments:modeles` ;
- * les .glb téléchargés restent dans `.cache/modeles` (supprimer pour relire).
+ * les .glb téléchargés restent dans `.cache/modeles` (supprimer pour relire). Source Sketchfab (`sketchfab` : identifiant du
+ * modèle) : l'API de téléchargement demande un jeton de compte, lu dans `SKETCHFAB_TOKEN` (Vault `secret/sketchfab`), jamais écrit.
  */
 /** `recolore` : teinte de la palette → teinte voulue (« #rrggbb ») ; `pli` : seuil des contours (degrés, monument.ts),
- * plus haut pour un modèle dense ; `contour` : leur épaisseur (px), plus fine pour un treillis. */
-interface Source { titre: string; auteur: string; licence: string; page: string; glb: string; tourne: number; teintes?: number; budget?: number; recolore?: Record<string, string>; pli?: number; contour?: number }
+ * plus haut pour un modèle dense ; `contour` : leur épaisseur (px), plus fine pour un treillis. Relevés de terrain (Fuji, Pain de
+ * Sucre) : `relief` exagère les hauteurs, `disque` ne garde que le disque central (part de la demi-largeur), sommet au milieu. */
+interface Source { titre: string; auteur: string; licence: string; page: string; glb?: string; sketchfab?: string; tourne: number; teintes?: number; budget?: number; recolore?: Record<string, string>; pli?: number; contour?: number; relief?: number; disque?: number }
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const CACHE = path.join(here, '.cache', 'modeles');
@@ -34,12 +36,40 @@ const aire = (p: number[], t: number) => {
   return Math.hypot(u[1]! * v[2]! - u[2]! * v[1]!, u[2]! * v[0]! - u[0]! * v[2]!, u[0]! * v[1]! - u[1]! * v[0]!) / 2;
 };
 
+/** Relevé de terrain : hauteurs exagérées de `relief`, triangles dont le centre tombe hors du disque central retirés. */
+function terrain(t: { positions: number[]; couleurs: number[] }, s: Source): { positions: number[]; couleurs: number[] } {
+  if (!s.relief && !s.disque) return t;
+  const axe = (j: number) => { const v = t.positions.filter((_, i) => i % 3 === j); return [Math.min(...v), Math.max(...v)] as const; };
+  const [[x0, x1], [y0], [z0, z1]] = [axe(0), axe(1), axe(2)];
+  const cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, r = (s.disque ?? 2) * Math.min(x1 - x0, z1 - z0) / 2;
+  const positions: number[] = [], couleurs: number[] = [];
+  t.couleurs.forEach((c, k) => {
+    const p = t.positions.slice(k * 9, k * 9 + 9);
+    if (Math.hypot((p[0]! + p[3]! + p[6]!) / 3 - cx, (p[2]! + p[5]! + p[8]!) / 3 - cz) > r) return;
+    positions.push(...p.map((v, i) => (i % 3 === 1 ? y0 + (v - y0) * (s.relief ?? 1) : v)));
+    couleurs.push(c);
+  });
+  return { positions, couleurs };
+}
+
+/** Lien (temporaire) du .glb d'un modèle Sketchfab, par l'API de téléchargement. */
+async function lienSketchfab(cca3: string, uid: string | undefined): Promise<string> {
+  const jeton = process.env.SKETCHFAB_TOKEN;
+  if (!uid || !jeton) throw new Error(`${cca3} : ni « glb », ni « sketchfab » avec SKETCHFAB_TOKEN`);
+  const res = await fetch(`https://api.sketchfab.com/v3/models/${uid}/download`, { headers: { Authorization: `Token ${jeton}` } });
+  if (!res.ok) throw new Error(`${cca3} : API Sketchfab HTTP ${res.status}`);
+  const j = (await res.json()) as { glb?: { url: string } };
+  if (!j.glb) throw new Error(`${cca3} : pas de .glb proposé par Sketchfab`);
+  return j.glb.url;
+}
+
 const credits: Record<string, Pick<Source, 'titre' | 'auteur' | 'licence' | 'page' | 'pli' | 'contour'>> = {};
 for (const [cca3, s] of Object.entries(sources)) {
   const fichier = path.join(CACHE, `${cca3}.glb`);
   if (!existsSync(fichier)) {
-    const res = await fetch(s.glb);
-    if (!res.ok) throw new Error(`${cca3} : HTTP ${res.status} sur ${s.glb}`);
+    const url = s.glb ?? (await lienSketchfab(cca3, s.sketchfab));
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`${cca3} : HTTP ${res.status} au téléchargement du .glb`);
     writeFileSync(fichier, new Uint8Array(await res.arrayBuffer()));
   }
   const g = lireGlb(new Uint8Array(readFileSync(fichier)));
@@ -47,7 +77,7 @@ for (const [cca3, s] of Object.entries(sources)) {
     const { data, info } = await sharp(im.octets).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
     return { largeur: info.width, hauteur: info.height, rgba: new Uint8Array(data) };
   }));
-  const brut = trianglesGlb(g, textures);
+  const brut = terrain(trianglesGlb(g, textures), s);
   // triangles plats retirés : ils n'ont ni aire ni contour
   const garde = brut.couleurs.map((_, t) => aire(brut.positions, t) > 1e-12);
   const positions = brut.positions.filter((_, i) => garde[Math.floor(i / 9)]), couleurs0 = brut.couleurs.filter((_, t) => garde[t]);

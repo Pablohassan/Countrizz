@@ -12,9 +12,14 @@ const lireUrl = async (url: string): Promise<ArrayBuffer> => {
   return r.arrayBuffer();
 };
 
-/** Maquette de `cca3` : le modèle importé s'il y en a un (`public/monuments/<CCA3>.bin`), sinon celle du catalogue ; `null` sans maquette. */
-export async function chargerMaquette(cca3: string, lire: (url: string) => Promise<ArrayBuffer> = lireUrl): Promise<Maquette | null> {
-  const c = (credits as Record<string, { pli?: number; contour?: number }>)[cca3];
+type Importes = Record<string, { pli?: number; contour?: number }>;
+
+/**
+ * Maquette de `cca3` : le modèle importé s'il y en a un (`importes`, `public/monuments/<CCA3>.bin`), sinon celle du catalogue ;
+ * `null` sans maquette.
+ */
+export async function chargerMaquette(cca3: string, lire: (url: string) => Promise<ArrayBuffer> = lireUrl, importes: Importes = credits as Importes): Promise<Maquette | null> {
+  const c = importes[cca3];
   if (c) return { ...decoder(await lire(`${import.meta.env.BASE_URL}monuments/${cca3}.bin`)), ...(c.pli ? { pli: c.pli } : {}), ...(c.contour ? { contour: c.contour } : {}) };
   const pieces = MAQUETTES[cca3];
   return pieces ? construire(pieces()) : null;

@@ -27,6 +27,20 @@ const surFace = (profil: P2[], a: number, d: number, y: number, couleur: number,
   return { plaque: profil, ep, centre: [cx + x * Math.cos(r) - d * Math.sin(r), y, cz + x * Math.sin(r) + d * Math.cos(r)], tourne: a, couleur };
 };
 
+/** Barre de section `r` d'un point à un plus haut (treillis, poteaux penchés) : prisme à trois pans, centres décalés. */
+const barre = ([x0, y0, z0]: [number, number, number], [x1, y1, z1]: [number, number, number], r: number, couleur: number): Piece => ({ tour: [[r, y0, x0, z0], [r, y1, x1, z1]], cotes: 3, couleur });
+
+/** Arbre : conifère (`sapin`, deux étages) ou feuillu rond, posé en (x, z) à la hauteur `y`, de hauteur `h`. */
+const arbre = (x: number, z: number, h: number, couleur: number, sapin = true, y = 0): Piece[] => sapin
+  ? [{ tour: [[h * 0.3, y + h * 0.15, x, z], [0, y + h * 0.65, x, z]], cotes: 5, couleur }, { tour: [[h * 0.22, y + h * 0.45, x, z], [0, y + h, x, z]], cotes: 5, couleur }]
+  : [{ tour: [[h * 0.06, y, x, z], [h * 0.06, y + h * 0.4, x, z]], cotes: 3, couleur: 0x6a4630 }, { tour: [[h * 0.22, y + h * 0.35, x, z], [h * 0.32, y + h * 0.6, x, z], [0, y + h, x, z]], cotes: 6, couleur }];
+
+/** Palmier : tronc penché et palmes retombantes (bord dentelé). */
+const palmier = (x: number, z: number, h: number, y = 0): Piece[] => [
+  { tour: [[h * 0.04, y, x, z], [h * 0.03, y + h, x + h * 0.12, z]], cotes: 3, couleur: 0x8a6a45 },
+  { tour: [[h * 0.3, y + h * 0.98, x + h * 0.12, z], [0, y + h * 1.06, x + h * 0.12, z]], cotes: 10, pointes: [h * 0.12, -h * 0.16], couleur: 0x3f8a3a },
+];
+
 const eiffel = (): Piece[] => {
   const fer = 0x9a6040, plateau = 0x6a3f2a;
   // grand arc sous la première plateforme, d'un pied à l'autre : bande de cercle en six quadrilatères
@@ -47,6 +61,17 @@ const eiffel = (): Piece[] => {
     // ceintures du fût : le treillis, de loin
     { tour: [[0.185, 1.7], [0.185, 1.74]], cotes: 4, tourne: 45, couleur: plateau },
     { tour: [[0.14, 2.1], [0.14, 2.14]], cotes: 4, tourne: 45, couleur: plateau },
+    // treillis : croisillons sur les quatre faces du fût (demi-largeur r / √2, la face rentre en montant)
+    ...[0, 90, 180, 270].flatMap((a) => [1.42, 1.72, 2.02, 2.32].flatMap((ya, k) => {
+      const yb = [1.72, 2.02, 2.32, 2.6][k]!, w = (y: number) => (0.22 + ((0.07 - 0.22) * (y - 1.38)) / 1.37) / Math.SQRT2 + 0.008;
+      const r = a * RAD, at = (x: number, y: number): [number, number, number] => [x * Math.cos(r) - w(y) * Math.sin(r), y, x * Math.sin(r) + w(y) * Math.cos(r)];
+      return [barre(at(-w(ya) + 0.01, ya), at(w(yb) - 0.01, yb), 0.012, plateau), barre(at(w(ya) - 0.01, ya), at(-w(yb) + 0.01, yb), 0.012, plateau)];
+    })),
+    // croisillons entre les montants du deuxième étage
+    ...[0, 90, 180, 270].flatMap((a) => {
+      const r = a * RAD, at = (x: number, y: number, d: number): [number, number, number] => [x * Math.cos(r) - d * Math.sin(r), y, x * Math.sin(r) + d * Math.cos(r)];
+      return [barre(at(-0.25, 0.72, 0.25), at(0.18, 1.28, 0.19), 0.014, plateau), barre(at(0.25, 0.72, 0.25), at(-0.18, 1.28, 0.19), 0.014, plateau)];
+    }),
     { boite: [0, 2.8, 0], taille: [0.14, 0.1, 0.14], couleur: plateau },
     { tour: [[0.035, 2.85], [0, 3.15]], cotes: 4, tourne: 45, couleur: plateau },
   ];
@@ -55,6 +80,10 @@ const eiffel = (): Piece[] => {
 const liberte = (): Piece[] => {
   const cuivre = 0x6fb59b, pli = 0x5a9e86, pierre = 0xd8c9a3, granit = 0xc9b48a, ombre = 0xa8987a;
   return [
+    // Liberty Island : pelouse, allée vers l'avant, arbres sur les côtés
+    { tour: [[1.05, -0.05], [1.05, 0]], cotes: 14, ech: [1, 0.85], couleur: 0x6fa85a },
+    { boite: [0, 0.004, 0.82], taille: [0.16, 0.012, 0.42], couleur: 0xe8dcc0 },
+    ...[[-0.82, 0.2], [-0.7, 0.55], [0.8, 0.3], [0.62, 0.62], [-0.55, -0.6], [0.6, -0.55]].flatMap(([x, z]) => arbre(x!, z!, 0.22, 0x3f7a40, false)),
     // fort Wood : l'étoile à onze branches sous le socle
     { tour: [[0.62, 0], [0.62, 0.12]], cotes: 11, couleur: granit },
     ...Array.from({ length: 11 }, (_, i): Piece => { const a = (360 * i) / 11, r = a * RAD; return { tour: [[0.2, 0, 0.66 * Math.cos(r), 0.66 * Math.sin(r)], [0.2, 0.12, 0.66 * Math.cos(r), 0.66 * Math.sin(r)]], cotes: 3, tourne: a, couleur: granit }; }),
@@ -86,6 +115,8 @@ const muraille = (): Piece[] => {
     const [x0, z0, y0] = crete[i]!, y = (y0 + y1) / 2, dx = x1 - x0, dz = z1 - z0, a = (Math.atan2(dz, dx) * 180) / Math.PI;
     const len = Math.hypot(dx, dz), nx = -dz / len, nz = dx / len;
     out.push({ boite: [(x0 + x1) / 2, y / 2, (z0 + z1) / 2], taille: [len, y, 0.12], couleur: pierre, tourne: a });
+    // chemin de ronde dallé, plus clair
+    out.push({ boite: [(x0 + x1) / 2, y + 0.004, (z0 + z1) / 2], taille: [len - 0.2, 0.008, 0.07], couleur: 0xe6d6b0, tourne: a });
     // créneaux des deux côtés du chemin de ronde
     for (let k = 1; k < 7; k++) {
       const f = k / 7;
@@ -98,6 +129,8 @@ const muraille = (): Piece[] => {
     out.push(surFace(arche(0.08, 0.06, 3), 0, 0.12, 0.02, SOMBRE, 0, 0.02, x, z));
     out.push({ tour: [[0.2, y + 0.22, x, z], [0, y + 0.4, x, z]], cotes: 4, tourne: 45, couleur: tuile });
   }
+  // pins des deux côtés du mur
+  for (const [x, z, h] of [[-1.0, 0.55, 0.26], [-0.55, 0.4, 0.2], [-0.25, 0.62, 0.3], [0.35, 0.42, 0.22], [0.75, 0.48, 0.28], [1.05, 0.5, 0.2], [-0.95, -0.25, 0.24], [-0.3, -0.3, 0.3], [0.3, -0.42, 0.24], [0.95, -0.3, 0.3]] as const) out.push(...arbre(x, z, h, 0x3d6b3f));
   return out;
 };
 
@@ -105,19 +138,28 @@ const pyramides = (): Piece[] => {
   const sable = 0xd9b066, calcaire = 0xf1e2b8;
   // pyramide à degrés : n gradins
   const gradins = (r: number, h: number, n: number, x: number, z: number): Piece[] => Array.from({ length: n }, (_, k) => ({ tour: [[r * (1 - k / n), (h * k) / n, x, z], [r * (1 - k / n), (h * (k + 1)) / n, x, z]], cotes: 4, tourne: 45, couleur: sable }));
+  // pyramide en assises : bandes de deux teintes, de (x, z), rayon de base r, hauteur h ; `sommet` : parement clair au-dessus
+  const assises = (r: number, h: number, x: number, z: number, n: number, sommet = 1): Piece[] => Array.from({ length: n }, (_, k): Piece => {
+    const y0 = (h * k) / n, y1 = (h * (k + 1)) / n, fin = k === n - 1;
+    return { tour: [[r * (1 - y0 / h), y0, x, z], [fin ? 0 : r * (1 - y1 / h), y1, x, z]], cotes: 4, tourne: 45, couleur: y0 >= h * sommet ? calcaire : k % 2 ? 0xdcb46c : 0xe6c27a };
+  });
+  const sx = 0.62, sz = 1.0, nemes = 0xe8cf8a, bleu = 0x4f74a0;
   return [
-    { tour: [[1, 0], [0, 0.9]], cotes: 4, tourne: 45, couleur: 0xe6c27a },
+    ...assises(1, 0.9, 0, 0, 7),
     // Khéphren garde son parement au sommet
-    { tour: [[0.62, 0, -1.15, -0.75], [0.2, 0.38, -1.15, -0.75]], cotes: 4, tourne: 45, couleur: sable },
-    { tour: [[0.2, 0.38, -1.15, -0.75], [0, 0.56, -1.15, -0.75]], cotes: 4, tourne: 45, couleur: calcaire },
-    { tour: [[0.3, 0, 0.95, -0.9], [0, 0.27, 0.95, -0.9]], cotes: 4, tourne: 45, couleur: sable },
+    ...assises(0.62, 0.56, -1.15, -0.75, 6, 0.66),
+    ...assises(0.3, 0.27, 0.95, -0.9, 3),
     // pyramides des reines, à degrés
     ...gradins(0.2, 0.2, 3, 1.0, 0.25), ...gradins(0.17, 0.17, 3, 1.4, 0.3),
-    // le Sphinx, devant à droite, qui regarde vers nous
-    { boite: [0.62, 0.1, 1.0], taille: [0.2, 0.18, 0.6], couleur: sable },
-    { boite: [0.62, 0.05, 1.37], taille: [0.18, 0.07, 0.16], couleur: sable },
-    { boite: [0.62, 0.27, 1.2], taille: [0.15, 0.18, 0.15], couleur: sable },
-    surFace([[-0.12, 0], [0.12, 0], [0.075, 0.18], [-0.075, 0.18]], 0, 1.28, 0.16, calcaire, 0, 0.02, 0.62, 0),
+    // le Sphinx, devant à droite, qui regarde vers nous : corps couché, croupe, poitrail, pattes, tête au némès rayé
+    { boite: [sx, 0.08, sz], taille: [0.17, 0.16, 0.5], couleur: sable },
+    { boite: [sx, 0.1, sz - 0.24], taille: [0.2, 0.2, 0.14], couleur: sable },
+    { boite: [sx, 0.15, sz + 0.2], taille: [0.15, 0.22, 0.1], couleur: sable },
+    ...[-0.05, 0.05].map((dx): Piece => ({ boite: [sx + dx, 0.025, sz + 0.34], taille: [0.05, 0.05, 0.24], couleur: sable })),
+    { tour: [[0.085, 0.2, sx, sz + 0.17], [0.075, 0.33, sx, sz + 0.17], [0.035, 0.37, sx, sz + 0.17]], cotes: 8, couleur: nemes, rayures: bleu },
+    { boite: [sx, 0.28, sz + 0.24], taille: [0.08, 0.11, 0.06], couleur: sable },
+    // palmiers devant
+    ...palmier(0.1, 1.15, 0.26), ...palmier(-0.12, 1.3, 0.2), ...palmier(1.0, 1.05, 0.22), ...palmier(-0.5, 1.05, 0.24),
   ];
 };
 
@@ -140,7 +182,10 @@ const taj = (): Piece[] => {
       { tour: [[0.085, 0.5, x, z], [0.085, 0.53, x, z]], cotes: 8, couleur: cadre },
       { tour: [[0.08, 0.8, x, z], [0.08, 0.83, x, z]], cotes: 8, couleur: cadre },
     ]),
-    // le bassin et ses cyprès, devant
+    // arcades du soubassement, devant et sur les côtés
+    ...[0, 90, 270].flatMap((a) => [-0.75, -0.5, -0.25, 0, 0.25, 0.5, 0.75].map((x) => surFace(arche(0.09, 0.04, 3), a, 1.1, 0.025, creux, x))),
+    // le jardin : pelouses de part et d'autre du bassin, cyprès
+    ...[-0.36, 0.36].map((x): Piece => ({ boite: [x, 0.165, 0.93], taille: [0.44, 0.012, 0.3], couleur: 0x6fa85a })),
     { boite: [0, 0.17, 0.93], taille: [0.12, 0.02, 0.32], couleur: 0x5aa6d6 },
     ...[0.82, 0.95, 1.06].flatMap((z) => [-0.14, 0.14].map((x): Piece => ({ tour: [[0.035, 0.16, x, z], [0.03, 0.24, x, z], [0, 0.32, x, z]], cotes: 5, couleur: 0x2e6b3a }))),
   ];
@@ -159,9 +204,16 @@ const painDeSucre = (): Piece[] => {
     { boite: [-0.42, 0.72, 0.16], taille: [0.1, 0.08, 0.07], couleur: 0xd6493f },
     { boite: [-0.98, 0.47, 0.3], taille: [0.12, 0.06, 0.1], couleur: blanc },
     { boite: [0.14, 1.1, 0], taille: [0.12, 0.06, 0.1], couleur: blanc },
-    // un voilier dans la baie
-    { boite: [-0.6, 0.04, 0.85], taille: [0.16, 0.04, 0.05], couleur: 0x8a5a3a, tourne: 20 },
-    surFace([[-0.05, 0], [0.05, 0], [-0.05, 0.18]], 20, 0, 0.06, blanc, 0, 0.01, -0.6, 0.85),
+    // voiliers dans la baie
+    ...([[-0.6, 0.85, 20], [-0.1, 0.72, -10], [0.5, 0.55, 30]] as const).flatMap(([x, z, a]): Piece[] => [
+      { boite: [x, 0.04, z], taille: [0.16, 0.04, 0.05], couleur: 0x8a5a3a, tourne: a },
+      surFace([[-0.05, 0], [0.05, 0], [-0.05, 0.18]], a, 0, 0.06, blanc, 0, 0.01, x, z),
+    ]),
+    // Urca boisé : quelques arbres sur le morro
+    ...([[-1.05, 0.72], [-0.72, 0.55], [-1.38, 0.55], [-0.66, 0.2]] as const).flatMap(([x, z]) => arbre(x, z, 0.16, 0x4b8a40, false, 0.22)),
+    // la plage et la ville au pied (Botafogo) : immeubles blancs et pastel
+    { tour: [[0.42, 0, -1.2, 0.95], [0.42, 0.025, -1.2, 0.95]], cotes: 10, ech: [1, 0.45], couleur: 0xe8d6a4 },
+    ...([[-1.45, 0.98, 0.16, blanc], [-1.32, 1.04, 0.24, 0xf2d7a0], [-1.2, 0.96, 0.12, 0xf4c9b0], [-1.08, 1.02, 0.2, blanc], [-0.96, 0.95, 0.14, 0xcfe0e8], [-1.38, 0.88, 0.1, 0xf2d7a0]] as const).map(([x, z, h, c]): Piece => ({ boite: [x, 0.025 + h / 2, z], taille: [0.09, h, 0.08], couleur: c })),
   ];
 };
 

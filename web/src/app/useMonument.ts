@@ -12,10 +12,11 @@ export function useMonument(globe: RefObject<GlobeHandle | null>, state: GameSta
   useEffect(() => {
     if (!on || !cca3) return;
     let alive = true, fermer: (() => number) | null = null, off: (() => void) | null = null;
-    void import('../globe/GlobeView').then(({ createMonument }) => {
-      if (!alive || !globe.current) return;
+    void import('../globe/GlobeView').then(async ({ chargerMaquette, createMonument }) => {
+      const maquette = await chargerMaquette(cca3);
+      if (!alive || !globe.current || !maquette) return;
       const reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const m = createMonument(cca3, reduit ? { still: (70 * Math.PI) / 180 } : {});
+      const m = createMonument(cca3, maquette, reduit ? { still: (70 * Math.PI) / 180 } : {});
       if (!m) return;
       off = globe.current.mount(m);
       fermer = m.fermer;

@@ -22,6 +22,7 @@ import { sunDirection } from '../camera/sun';
 import { createAccessoryHost } from '../globe/accessories';
 import { createHomePlane } from '../globe/plane/plane';
 import { createMonument } from '../globe/monuments/monument';
+import { chargerMaquette } from '../globe/monuments/charger';
 
 /** API exposée aux contrôles Playwright (e2e/). */
 export interface ProbeApi {
@@ -149,9 +150,10 @@ const scene = new THREE.Scene();
 // le ciel du jeu : la nuit de la vidéo (GlobeView, nuit.ts) ; `noir` : fond noir, pour mesurer un halo sans le fond
 if (mode === 'game' && !q.has('noir')) scene.background = new THREE.Color().setRGB(...fondNuit(sky?.calibration.whiteBalance), THREE.LinearSRGBColorSpace);
 scene.add(globe.root);
+const maquette = q.has('monument') && rec ? await chargerMaquette(rec.cca3) : null;
 const accessoires = [
   ...(q.has('avion') ? [createHomePlane({ still: Number(q.get('avion')) })] : []),
-  ...(q.has('monument') && rec ? [createMonument(rec.cca3, { still: (Number(q.get('monument') || 70) * Math.PI) / 180 })].filter((a) => a !== null) : []),
+  ...(maquette && rec ? [createMonument(rec.cca3, maquette, { still: (Number(q.get('monument') || 70) * Math.PI) / 180 })].filter((a) => a !== null) : []),
 ];
 if (accessoires.length && mode === 'game') {
   const host = createAccessoryHost(scene, { unveil: (m) => setKeep(m, float(1)) });

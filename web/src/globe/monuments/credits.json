@@ -1,0 +1,53 @@
+{
+  "FRA": {
+    "titre": "SM - EIffel Tower",
+    "auteur": "Scott Marshall",
+    "licence": "CC BY 3.0",
+    "page": "https://poly.pizza/m/aIpJchqtRTg",
+    "pli": 80,
+    "contour": 0.6
+  },
+  "USA": {
+    "titre": "Lady Liberty",
+    "auteur": "Anna M",
+    "licence": "CC BY 3.0",
+    "page": "https://poly.pizza/m/ef9Yd09Doxh",
+    "pli": 50
+  },
+  "GBR": {
+    "titre": "BigBen",
+    "auteur": "Daqian Dong",
+    "licence": "CC BY 3.0",
+    "page": "https://poly.pizza/m/8PaQZ_nLFIQ",
+    "pli": 60,
+    "contour": 1.1
+  },
+  "ITA": {
+    "titre": "Colosseum",
+    "auteur": "CreativeTrio",
+    "licence": "CC0 1.0",
+    "page": "https://poly.pizza/m/83ftBPyiSf",
+    "pli": 70,
+    "contour": 1
+  },
+  "JPN": {
+    "titre": "Mount Fuji",
+    "auteur": "sugamo",
+    "licence": "CC BY 3.0",
+    "page": "https://poly.pizza/m/2sPka6T7BqR",
+    "pli": 40
+  },
+  "CHN": {
+    "titre": "Stone Wall Towers",
+    "auteur": "Quaternius",
+    "licence": "CC0 1.0",
+    "page": "https://poly.pizza/m/geisKzlSFZ",
+    "pli": 40
+  },
+  "EGY": {
+    "titre": "Pyramid",
+    "auteur": "Poly by Google",
+    "licence": "CC BY 3.0",
+    "page": "https://poly.pizza/m/c-tEGK9e49p"
+  }
+}

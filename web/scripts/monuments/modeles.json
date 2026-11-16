@@ -1,0 +1,9 @@
+{
+  "FRA": {"titre":"SM - EIffel Tower","auteur":"Scott Marshall","licence":"CC BY 3.0","page":"https://poly.pizza/m/aIpJchqtRTg","glb":"https://static.poly.pizza/95771d85-7ef5-4bbb-8d22-4baa2820396b.glb","tourne":0,"pli":80,"recolore":{"#6e727e":"#9a6040","#656a74":"#7e4c32"},"contour":0.6},
+  "USA": {"titre":"Lady Liberty","auteur":"Anna M","licence":"CC BY 3.0","page":"https://poly.pizza/m/ef9Yd09Doxh","glb":"https://static.poly.pizza/934e3216-3a6e-4e3d-b8fa-b1dd041bbb11.glb","tourne":0,"pli":50,"recolore":{"#df9b45":"#d8c9a3","#009789":"#6fb59b"}},
+  "GBR": {"titre":"BigBen","auteur":"Daqian Dong","licence":"CC BY 3.0","page":"https://poly.pizza/m/8PaQZ_nLFIQ","glb":"https://static.poly.pizza/8632cdb6-9839-42e3-9a0c-d8587c0d6dc3.glb","tourne":0,"pli":60,"contour":1.1,"recolore":{"#e2b94f":"#d2b27a","#f3ca60":"#c9a46a"}},
+  "ITA": {"titre":"Colosseum","auteur":"CreativeTrio","licence":"CC0 1.0","page":"https://poly.pizza/m/83ftBPyiSf","glb":"https://static.poly.pizza/1e7ca762-a0f2-4a13-8049-71a99e9aa33b.glb","tourne":0,"pli":70,"contour":1},
+  "JPN": {"titre":"Mount Fuji","auteur":"sugamo","licence":"CC BY 3.0","page":"https://poly.pizza/m/2sPka6T7BqR","glb":"https://static.poly.pizza/6c74fab9-cd1b-4b95-8e0b-2aaa43093df2.glb","tourne":0,"pli":40,"recolore":{"#00bfd4":"#4f8fc0","#81dfeb":"#7fb0d8","#179285":"#5a6e9c"}},
+  "CHN": {"titre":"Stone Wall Towers","auteur":"Quaternius","licence":"CC0 1.0","page":"https://poly.pizza/m/geisKzlSFZ","glb":"https://static.poly.pizza/477a4219-6c5a-4228-b0a5-f0ab12fabf76.glb","tourne":0,"pli":40},
+  "EGY": {"titre":"Pyramid","auteur":"Poly by Google","licence":"CC BY 3.0","page":"https://poly.pizza/m/c-tEGK9e49p","glb":"https://static.poly.pizza/e388ae1f-f495-4904-8e76-278a608fac58.glb","tourne":0}
+}

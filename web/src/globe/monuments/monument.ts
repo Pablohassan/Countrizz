@@ -9,9 +9,8 @@ import type { Accessory, AccessoryContext, AccessoryFrame, AccessoryInstance } f
 import { BlendedLineMaterial } from '../lines';
 import { TOON } from '../plane/paper';
 import { LIFT_MAX, liftFactor } from '../relief';
-import { MAQUETTES } from './catalogue';
 import lieux from './lieux.json';
-import { construire } from './papier';
+import type { Maquette } from './fichier';
 import { deploiement, MONUMENT, recadrage, repere, solSous, tailleMonde } from './pose';
 
 /** Monument monté sur le globe à la révélation (pilote du 08/11) ; `fermer` le replie, avant son retrait. */
@@ -39,21 +38,17 @@ function toon(albedo: Node<'vec3'>, sun: Node<'vec3'>): Node<'vec3'> {
   return albedo.mul(mix(vec3(...TOON.ambient), vec3(1, 1, 1), step)) as Node<'vec3'>;
 }
 
-/** Les pays qui ont une maquette (pilote). */
-export const PAYS_MAQUETTES = Object.keys(MAQUETTES);
-
 /**
- * Maquette en papier du monument de `cca3` (catalogue.ts), à sa position (lieux.json) ; `null` sans maquette. Elle se déplie
+ * Maquette en papier du monument de `cca3` (`m` : charger.ts), à sa position (lieux.json) ; `null` sans position. Elle se déplie
  * à sa première image (pose.ts), garde une taille fixe à l'écran, et se replie sur `fermer()`.
  */
-export function createMonument(cca3: string, options: MonumentOptions = {}): Monument | null {
-  const pieces = MAQUETTES[cca3], lieu = (lieux as Record<string, { nom: string; coord: number[] | null }>)[cca3];
-  if (!pieces || !lieu?.coord) return null;
+export function createMonument(cca3: string, m: Maquette, options: MonumentOptions = {}): Monument | null {
+  const lieu = (lieux as Record<string, { nom: string; coord: number[] | null }>)[cca3];
+  if (!lieu?.coord) return null;
   const g = toVec([lieu.coord[0]!, lieu.coord[1]!]);
   let depuis: number | null = null, repli: number | null = null, dernier = 0;
 
   const create = (ctx: AccessoryContext): AccessoryInstance => {
-    const m = construire(pieces());
     const geo = new THREE.BufferGeometry();
     geo.setAttribute('position', new THREE.BufferAttribute(m.positions, 3));
     const col = new Float32Array(m.positions.length), c = new THREE.Color();
@@ -72,10 +67,10 @@ export function createMonument(cca3: string, options: MonumentOptions = {}): Mon
     ctx.unveil(mat);
     const mesh = new THREE.Mesh(geo, mat);
 
-    const edges = new THREE.EdgesGeometry(geo, PLI);
+    const edges = new THREE.EdgesGeometry(geo, m.pli ?? PLI);
     const lineGeo = new LineSegmentsGeometry().setPositions(edges.attributes.position!.array as Float32Array);
     edges.dispose();
-    const lineMat = new BlendedLineMaterial({ color: 0x000000, linewidth: CONTOUR, worldUnits: false, alphaToCoverage: false });
+    const lineMat = new BlendedLineMaterial({ color: 0x000000, linewidth: m.contour ?? CONTOUR, worldUnits: false, alphaToCoverage: false });
     lineMat.depthWrite = false;
     ctx.unveil(lineMat);
     const lines = new LineSegments2(lineGeo, lineMat);

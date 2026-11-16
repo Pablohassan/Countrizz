@@ -15,8 +15,8 @@ export const MONUMENT = {
   inclinaison: 70 * RAD,
   /** rad : rotation sur son axe, la face avant de trois quarts. */
   tourne: -30 * RAD,
-  /** part de la hauteur de la vue occupée par la maquette (≈ 146 px CSS sur le Pixel 9). */
-  part: 0.16,
+  /** part de la hauteur de la vue occupée par la maquette (≈ 102 px CSS sur le Pixel 9 ; 0,16 jusqu'au 16/11, 30 % de moins demandés). */
+  part: 0.112,
   /** s : déploiement (ressort), repli au départ du vol. */
   deplie: 0.6,
   replie: 0.3,

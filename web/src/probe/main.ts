@@ -157,7 +157,7 @@ const maquette = q.has('monument') && rec
   : null;
 const accessoires = [
   ...(q.has('avion') ? [createHomePlane({ still: Number(q.get('avion')) })] : []),
-  ...(maquette && rec ? [createMonument(rec.cca3, maquette, { still: (Number(q.get('monument') || 70) * Math.PI) / 180 })].filter((a) => a !== null) : []),
+  ...(maquette && rec ? [createMonument(rec.cca3, maquette, { still: (Number(q.get('monument') || 70) * Math.PI) / 180, ...(q.has('part') ? { part: Number(q.get('part')) } : {}) })].filter((a) => a !== null) : []),
 ];
 if (accessoires.length && mode === 'game') {
   const host = createAccessoryHost(scene, { unveil: (m) => setKeep(m, float(1)) });

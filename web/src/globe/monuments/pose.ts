@@ -49,9 +49,9 @@ export function deploiement(t: number, repli: number | null): number {
   return ouvert(repli) * (1 - x * x);
 }
 
-/** Hauteur dans le monde (rayons terrestres) de la maquette vue à `distance` de la caméra : `MONUMENT.part` de la vue. */
-export function tailleMonde(distance: number, v: Viewport): number {
-  return 2 * distance * Math.tan((v.fovYDeg * RAD) / 2) * MONUMENT.part;
+/** Hauteur dans le monde (rayons terrestres) de la maquette vue à `distance` de la caméra : `part` de la vue (`MONUMENT.part`). */
+export function tailleMonde(distance: number, v: Viewport, part: number = MONUMENT.part): number {
+  return 2 * distance * Math.tan((v.fovYDeg * RAD) / 2) * part;
 }
 
 /** px : écart minimal entre la maquette et le bord de la zone libre. */

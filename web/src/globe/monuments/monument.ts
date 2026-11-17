@@ -25,6 +25,8 @@ export interface Monument extends Accessory {
 export interface MonumentOptions {
   /** Déployé et figé à cet angle (rad ; sonde, planches). */
   still?: number;
+  /** Part de la hauteur de la vue (sonde : juger le modèle en grand) ; par défaut `MONUMENT.part`. */
+  part?: number;
 }
 
 /** px : contours de la maquette (l'avion : 1,9 aux bords). */
@@ -106,7 +108,7 @@ export function createMonument(cca3: string, m: Maquette | ModeleGlb, options: M
       let s = g;
       const base = projectOnScreen(f.pose, f.viewport, [g[0] * lift, g[1] * lift, g[2] * lift]);
       if (base) {
-        const S = MONUMENT.part * f.viewport.height, fin = MONUMENT.inclinaison;
+        const S = (options.part ?? MONUMENT.part) * f.viewport.height, fin = MONUMENT.inclinaison;
         const [dx, dy] = recadrage([base[0], base[1]], { gauche: -bb.min.x * S, droite: bb.max.x * S, haut: Math.sin(fin) * bb.max.y * S, bas: Math.cos(fin) * bb.max.z * S }, f.viewport, f.safe ?? null, f.evite ?? null);
         if (dx !== 0 || dy !== 0) s = solSous(f.pose, f.viewport, [base[0] + dx, base[1] + dy], lift) ?? g;
       }
@@ -115,7 +117,7 @@ export function createMonument(cca3: string, m: Maquette | ModeleGlb, options: M
       basis.makeBasis(vx.set(...r.x), vy.set(...r.y), vz.set(...r.z));
       root.quaternion.setFromRotationMatrix(basis);
       root.position.set(...p);
-      root.scale.setScalar(tailleMonde(Math.hypot(c[0] - p[0], c[1] - p[1], c[2] - p[2]), f.viewport) * (options.still === undefined ? ouvert : 1));
+      root.scale.setScalar(tailleMonde(Math.hypot(c[0] - p[0], c[1] - p[1], c[2] - p[2]), f.viewport, options.part) * (options.still === undefined ? ouvert : 1));
       // derrière la Terre (pays au limbe) ou replié : caché
       root.visible = c[0] * g[0] + c[1] * g[1] + c[2] * g[2] > 1 && angle > 0.01;
       haut.value.set(...r.y);

@@ -1,70 +1,75 @@
 {
   "FRA": {
-    "titre": "SM - EIffel Tower",
-    "auteur": "Scott Marshall",
-    "licence": "CC BY 3.0",
-    "page": "https://poly.pizza/m/aIpJchqtRTg",
-    "pli": 80,
-    "contour": 0.6
+    "titre": "( FREE ) La tour Eiffel",
+    "auteur": "SDC PERFORMANCE™️",
+    "licence": "CC BY 4.0",
+    "page": "https://sketchfab.com/3d-models/free-la-tour-eiffel-8553f94d06e24cb4b0fde1080f281674",
+    "glb": true,
+    "contour": 0
   },
   "USA": {
-    "titre": "Lady Liberty",
-    "auteur": "Anna M",
-    "licence": "CC BY 3.0",
-    "page": "https://poly.pizza/m/ef9Yd09Doxh",
-    "pli": 50
+    "titre": "Statue Of Liberty Low Poly",
+    "auteur": "e-sfera",
+    "licence": "CC BY 4.0",
+    "page": "https://sketchfab.com/3d-models/statue-of-liberty-low-poly-e899267a0951468aaa868e5daf22c290",
+    "glb": true,
+    "contour": 0
   },
   "GBR": {
-    "titre": "BigBen",
-    "auteur": "Daqian Dong",
-    "licence": "CC BY 3.0",
-    "page": "https://poly.pizza/m/8PaQZ_nLFIQ",
-    "pli": 60,
-    "contour": 1.1
+    "titre": "Big Ben",
+    "auteur": "jettrickdesign",
+    "licence": "CC BY 4.0",
+    "page": "https://sketchfab.com/3d-models/big-ben-58064c3815f34b759a5bbb75fb8d8eb2",
+    "glb": true,
+    "contour": 0
   },
   "ITA": {
     "titre": "Colosseum",
-    "auteur": "CreativeTrio",
-    "licence": "CC0 1.0",
-    "page": "https://poly.pizza/m/83ftBPyiSf",
-    "pli": 70,
-    "contour": 1
+    "auteur": "Carlos.Maciel",
+    "licence": "CC BY 4.0",
+    "page": "https://sketchfab.com/3d-models/colosseum-e749705838044be78ced42205f9f9dda",
+    "glb": true,
+    "contour": 0
   },
   "JPN": {
-    "titre": "Mount Fuji Volcano - Japan",
-    "auteur": "Nate Loper",
+    "titre": "Mount Fuji Free 3d Model Download",
+    "auteur": "bitanath",
     "licence": "CC BY 4.0",
-    "page": "https://sketchfab.com/3d-models/mount-fuji-volcano-japan-bb83a647e5a8481d85a4bb33119d40a5",
-    "pli": 60,
-    "contour": 1
+    "page": "https://sketchfab.com/3d-models/mount-fuji-free-3d-model-download-c7920906c1c4478d847aff54235b5a90",
+    "glb": true,
+    "contour": 0
   },
   "CHN": {
-    "titre": "Stone Wall Towers",
-    "auteur": "Quaternius",
-    "licence": "CC0 1.0",
-    "page": "https://poly.pizza/m/geisKzlSFZ",
-    "pli": 40
+    "titre": "great wall of china",
+    "auteur": "jackcc1",
+    "licence": "CC BY 4.0",
+    "page": "https://sketchfab.com/3d-models/great-wall-of-china-5cc34350e47d4fbc99098ac58911ddf6",
+    "glb": true,
+    "contour": 0
   },
   "EGY": {
-    "titre": "Pyramid",
-    "auteur": "Poly by Google",
-    "licence": "CC BY 3.0",
-    "page": "https://poly.pizza/m/c-tEGK9e49p"
+    "titre": "Giza_Great_Pyramid_Khufu | PAPP",
+    "auteur": "consciousfractal",
+    "licence": "CC BY 4.0",
+    "page": "https://sketchfab.com/3d-models/giza-great-pyramid-khufu-papp-6ed9c8b0d7a14bce8ac8947b7550cbb9",
+    "glb": true,
+    "contour": 0
   },
   "RUS": {
-    "titre": "St Basil 's Cathedral",
-    "auteur": "IliaMine7342",
+    "titre": "St. Basil's Cathedral, Moscow (night lit)",
+    "auteur": "Dimiter",
     "licence": "CC BY 4.0",
-    "page": "https://sketchfab.com/3d-models/st-basil-s-cathedral-00bfff58be4f4c689a01a5fd40fff9a1",
-    "pli": 70,
-    "contour": 1
+    "page": "https://sketchfab.com/3d-models/st-basils-cathedral-moscow-night-lit-0d82df8af1de4de5b15ab5a63ed64276",
+    "glb": true,
+    "contour": 0
   },
   "IND": {
-    "titre": "Taj Mahal",
-    "auteur": "velayos",
+    "titre": "3D Taj mahal",
+    "auteur": "Mihir",
     "licence": "CC BY 4.0",
-    "page": "https://sketchfab.com/3d-models/taj-mahal-abd6eaf1b87340338fd1a1ab96182065",
-    "pli": 50
+    "page": "https://sketchfab.com/3d-models/3d-taj-mahal-82ed9638a1f24d24b7bd301e3bcff57a",
+    "glb": true,
+    "contour": 0
   },
   "BRA": {
     "titre": "Sugarloaf Mountain - Rio de Janeiro, Brazil",

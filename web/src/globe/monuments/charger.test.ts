@@ -3,7 +3,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { chargerMaquette } from './charger';
 import credits from './credits.json';
-import { decoder, encoder } from './fichier';
+import { decoder, encoder, type Maquette } from './fichier';
 import { LARGEUR } from './papier';
 
 const PUBLIC = path.join(__dirname, '..', '..', '..', 'public', 'monuments');
@@ -13,14 +13,21 @@ describe('chargement d\'une maquette', () => {
     const pays = Object.keys(credits)[0]!;
     const fichier = encoder({ positions: new Float32Array([0, 0, 0, 1, 0, 0, 0, 1, 0]), couleurs: [0xabcdef] });
     const lus: string[] = [];
-    const m = await chargerMaquette(pays, async (url) => { lus.push(url); return fichier; });
+    const m = (await chargerMaquette(pays, async (url) => { lus.push(url); return fichier; }, { [pays]: {} })) as Maquette;
     expect(lus).toEqual([`/monuments/${pays}.bin`]);
     expect(m?.couleurs).toEqual([0xabcdef]);
   });
 
   it('maquette écrite à la main (sans modèle importé) : construite, sans rien lire', async () => {
-    const m = await chargerMaquette('FRA', () => { throw new Error('rien à lire'); }, {});
+    const m = (await chargerMaquette('FRA', () => { throw new Error('rien à lire'); }, {})) as Maquette;
     expect(m!.positions.length).toBeGreaterThan(0);
+  });
+
+  it('modèle gardé tel quel (glb) : chargé à /monuments/<CCA3>.glb, avec sa rotation et ses contours', async () => {
+    const lus: string[] = [], objet = { nom: 'scène' };
+    const m = await chargerMaquette('FRA', () => { throw new Error('pas de .bin'); }, { FRA: { glb: true, tourne: 30, contour: 0 } }, async (url) => { lus.push(url); return objet as never; });
+    expect(lus).toEqual(['/monuments/FRA.glb']);
+    expect(m).toEqual({ objet, tourne: 30, contour: 0 });
   });
 
   it('pays sans maquette : null', async () => {
@@ -29,17 +36,27 @@ describe('chargement d\'une maquette', () => {
 });
 
 describe('modèles importés (public/monuments)', () => {
-  it('un fichier par crédit, et un crédit (auteur, licence, page) par fichier', () => {
-    const fichiers = readdirSync(PUBLIC).filter((f) => f.endsWith('.bin')).map((f) => f.slice(0, 3)).sort();
-    expect(fichiers).toEqual(Object.keys(credits).sort());
-    for (const c of Object.values(credits)) {
+  const importes = credits as Record<string, { auteur: string; licence: string; page: string; glb?: boolean }>;
+
+  it('un fichier par crédit (.glb si gardé tel quel, sinon .bin), et un crédit (auteur, licence, page) par fichier', () => {
+    const fichiers = readdirSync(PUBLIC).filter((f) => /^[A-Z]{3}\.(bin|glb)$/.test(f)).sort();
+    expect(fichiers).toEqual(Object.entries(importes).map(([k, c]) => `${k}.${c.glb ? 'glb' : 'bin'}`).sort());
+    for (const c of Object.values(importes)) {
       expect(c.auteur).toBeTruthy();
       expect(c.licence).toMatch(/^(CC BY [34]\.0|CC0 1\.0)$/);
       expect(c.page).toMatch(/^https:\/\//);
     }
   });
 
-  for (const pays of Object.keys(credits)) {
+  // un modèle gardé tel quel se télécharge à la révélation, sur le réseau du téléphone : 1,2 Mo au plus
+  for (const [pays, c] of Object.entries(importes).filter(([, c]) => c.glb)) {
+    it(`${pays} : .glb de 1,2 Mo au plus`, () => {
+      expect(readFileSync(path.join(PUBLIC, `${pays}.glb`)).byteLength).toBeLessThanOrEqual(1_200_000);
+      expect(c.licence).toBeTruthy();
+    });
+  }
+
+  for (const pays of Object.keys(importes).filter((k) => !importes[k]!.glb)) {
     it(`${pays} : posé sur y = 0, encombrement 1, moins de 3 000 triangles`, () => {
       const b = readFileSync(path.join(PUBLIC, `${pays}.bin`));
       const m = decoder(b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength));

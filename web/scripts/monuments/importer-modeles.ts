@@ -1,9 +1,10 @@
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 import { encoder } from '../../src/globe/monuments/fichier';
 import { imagesGlb, lireGlb, trianglesGlb, type Texture } from './lib/glb';
+import { optimiser } from './lib/optimiser';
 import { normaliser, palette, simplifier } from './lib/repeindre';
 
 /**
@@ -12,18 +13,19 @@ import { normaliser, palette, simplifier } from './lib/repeindre';
  * `src/globe/monuments/credits.json` (attributions, dues par les licences CC BY). Usage : `npm run monuments:modeles` ;
  * les .glb téléchargés restent dans `.cache/modeles` (supprimer pour relire). Source Sketchfab (`sketchfab` : identifiant du
  * modèle) : l'API de téléchargement demande un jeton de compte, lu dans `SKETCHFAB_TOKEN` (Vault `secret/sketchfab`), jamais écrit.
+ * `garder` (17/11, « dessin fin, presque Pixar ») : le modèle gardé tel quel, allégé (lib/optimiser.ts) → `<CCA3>.glb`, lu par gltf.ts.
  */
 /** `recolore` : teinte de la palette → teinte voulue (« #rrggbb ») ; `pli` : seuil des contours (degrés, monument.ts),
  * plus haut pour un modèle dense ; `contour` : leur épaisseur (px), plus fine pour un treillis. Relevés de terrain (Fuji, Pain de
  * Sucre) : `relief` exagère les hauteurs, `disque` ne garde que le disque central (part de la demi-largeur), sommet au milieu. */
-interface Source { titre: string; auteur: string; licence: string; page: string; glb?: string; sketchfab?: string; tourne: number; teintes?: number; budget?: number; recolore?: Record<string, string>; pli?: number; contour?: number; relief?: number; disque?: number }
+interface Source { titre: string; auteur: string; licence: string; page: string; glb?: string; sketchfab?: string; garder?: boolean; tourne: number; teintes?: number; budget?: number; recolore?: Record<string, string>; pli?: number; contour?: number; relief?: number; disque?: number }
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const CACHE = path.join(here, '.cache', 'modeles');
 const SORTIE = path.join(here, '..', '..', 'public', 'monuments');
 const CREDITS = path.join(here, '..', '..', 'src', 'globe', 'monuments', 'credits.json');
-/** Plafond des maquettes (catalogue.test.ts : moins de 3 000 triangles), avec de la marge. */
-const BUDGET = 2500;
+/** Plafond des maquettes (catalogue.test.ts : moins de 3 000 triangles), avec de la marge ; modèles gardés : `BUDGET_GLB`. */
+const BUDGET = 2500, BUDGET_GLB = 25000;
 const TEINTES = 6;
 
 const sources = JSON.parse(readFileSync(path.join(here, 'modeles.json'), 'utf8')) as Record<string, Source>;
@@ -63,14 +65,24 @@ async function lienSketchfab(cca3: string, uid: string | undefined): Promise<str
   return j.glb.url;
 }
 
-const credits: Record<string, Pick<Source, 'titre' | 'auteur' | 'licence' | 'page' | 'pli' | 'contour'>> = {};
+const credits: Record<string, Pick<Source, 'titre' | 'auteur' | 'licence' | 'page' | 'pli' | 'contour'> & { glb?: true; tourne?: number }> = {};
 for (const [cca3, s] of Object.entries(sources)) {
-  const fichier = path.join(CACHE, `${cca3}.glb`);
+  // cache par source (identifiant Sketchfab ou nom du fichier) : changer la source d'un pays relit le bon modèle
+  const fichier = path.join(CACHE, `${s.sketchfab ?? path.basename(s.glb ?? cca3, '.glb')}.glb`);
   if (!existsSync(fichier)) {
     const url = s.glb ?? (await lienSketchfab(cca3, s.sketchfab));
     const res = await fetch(url);
     if (!res.ok) throw new Error(`${cca3} : HTTP ${res.status} au téléchargement du .glb`);
     writeFileSync(fichier, new Uint8Array(await res.arrayBuffer()));
+  }
+  const reglages = { ...(s.pli ? { pli: s.pli } : {}), ...(s.contour !== undefined ? { contour: s.contour } : {}) };
+  if (s.garder) {
+    const r = await optimiser(new Uint8Array(readFileSync(fichier)), s.budget ?? BUDGET_GLB);
+    writeFileSync(path.join(SORTIE, `${cca3}.glb`), r.glb);
+    rmSync(path.join(SORTIE, `${cca3}.bin`), { force: true });
+    credits[cca3] = { titre: s.titre, auteur: s.auteur, licence: s.licence, page: s.page, glb: true, ...(s.tourne ? { tourne: s.tourne } : {}), ...reglages };
+    console.log(`${cca3} : ${r.avant} triangles → ${r.apres}, ${r.glb.length} octets (gardé tel quel)`);
+    continue;
   }
   const g = lireGlb(new Uint8Array(readFileSync(fichier)));
   const textures: Texture[] = await Promise.all(imagesGlb(g).map(async (im) => {
@@ -88,7 +100,8 @@ for (const [cca3, s] of Object.entries(sources)) {
   const p = normaliser(simple.positions, s.tourne);
   const buf = encoder({ positions: new Float32Array(p), couleurs: simple.couleurs });
   writeFileSync(path.join(SORTIE, `${cca3}.bin`), new Uint8Array(buf));
-  credits[cca3] = { titre: s.titre, auteur: s.auteur, licence: s.licence, page: s.page, ...(s.pli ? { pli: s.pli } : {}), ...(s.contour ? { contour: s.contour } : {}) };
+  rmSync(path.join(SORTIE, `${cca3}.glb`), { force: true });
+  credits[cca3] = { titre: s.titre, auteur: s.auteur, licence: s.licence, page: s.page, ...reglages };
   console.log(`${cca3} : ${brut.couleurs.length} triangles → ${simple.couleurs.length}, ${new Set(simple.couleurs).size} teintes, ${buf.byteLength} octets`);
 }
 writeFileSync(CREDITS, `${JSON.stringify(credits, null, 2)}\n`);

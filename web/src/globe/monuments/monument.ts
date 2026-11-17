@@ -11,6 +11,7 @@ import { TOON } from '../plane/paper';
 import { LIFT_MAX, liftFactor } from '../relief';
 import lieux from './lieux.json';
 import type { Maquette } from './fichier';
+import { habillerGlb, type ModeleGlb } from './gltf';
 import { deploiement, MONUMENT, recadrage, repere, solSous, tailleMonde } from './pose';
 
 /** Monument monté sur le globe à la révélation (pilote du 08/11) ; `fermer` le replie, avant son retrait. */
@@ -30,6 +31,8 @@ export interface MonumentOptions {
 const CONTOUR = 1.6;
 /** Angle (degrés) au-delà duquel deux faces voisines tracent un pli. */
 const PLI = 20;
+/** Modèles libres : seulement les arêtes vives, en traits fins (un dessin, pas un coloriage). */
+const PLI_GLB = 50, CONTOUR_GLB = 0.8;
 
 /** Ombrage toon de l'avion (plan 2A-6) : albédo × mix(ambiance, 1, marche(n·L)). */
 function toon(albedo: Node<'vec3'>, sun: Node<'vec3'>): Node<'vec3'> {
@@ -39,16 +42,18 @@ function toon(albedo: Node<'vec3'>, sun: Node<'vec3'>): Node<'vec3'> {
 }
 
 /**
- * Maquette en papier du monument de `cca3` (`m` : charger.ts), à sa position (lieux.json) ; `null` sans position. Elle se déplie
+ * Maquette du monument de `cca3` (`m` : charger.ts ; en papier, ou modèle libre gardé tel quel), à sa position (lieux.json) ;
+ * `null` sans position. Elle se déplie
  * à sa première image (pose.ts), garde une taille fixe à l'écran, et se replie sur `fermer()`.
  */
-export function createMonument(cca3: string, m: Maquette, options: MonumentOptions = {}): Monument | null {
+export function createMonument(cca3: string, m: Maquette | ModeleGlb, options: MonumentOptions = {}): Monument | null {
   const lieu = (lieux as Record<string, { nom: string; coord: number[] | null }>)[cca3];
   if (!lieu?.coord) return null;
   const g = toVec([lieu.coord[0]!, lieu.coord[1]!]);
   let depuis: number | null = null, repli: number | null = null, dernier = 0;
 
-  const create = (ctx: AccessoryContext): AccessoryInstance => {
+  /** Maquette en papier : triangles à plat, une couleur chacun, ombrage toon, plis à `PLI` degrés. */
+  const papier = (m: Maquette, sun: Node<'vec3'>) => {
     const geo = new THREE.BufferGeometry();
     geo.setAttribute('position', new THREE.BufferAttribute(m.positions, 3));
     const col = new Float32Array(m.positions.length), c = new THREE.Color();
@@ -60,25 +65,30 @@ export function createMonument(cca3: string, m: Maquette, options: MonumentOptio
     geo.translate(0, 0, -geo.boundingBox!.min.z);
     geo.computeVertexNormals();
     geo.computeBoundingBox();
-    const bb = geo.boundingBox!;
-    const sun = uniform(new THREE.Vector3(0, 1, 0));
     const mat = new THREE.MeshBasicNodeMaterial();
     mat.colorNode = toon(attribute('color', 'vec3') as unknown as Node<'vec3'>, sun);
-    ctx.unveil(mat);
-    const mesh = new THREE.Mesh(geo, mat);
-
-    const edges = new THREE.EdgesGeometry(geo, m.pli ?? PLI);
-    const lineGeo = new LineSegmentsGeometry().setPositions(edges.attributes.position!.array as Float32Array);
+    const edges = new THREE.EdgesGeometry(geo, m.pli ?? PLI), aretes = new Float32Array(edges.attributes.position!.array);
     edges.dispose();
-    const lineMat = new BlendedLineMaterial({ color: 0x000000, linewidth: m.contour ?? CONTOUR, worldUnits: false, alphaToCoverage: false });
+    return { corps: new THREE.Mesh(geo, mat), bb: geo.boundingBox!, materiaux: [mat], aretes };
+  };
+
+  const create = (ctx: AccessoryContext): AccessoryInstance => {
+    const sun = uniform(new THREE.Vector3(0, 1, 0)), haut = uniform(new THREE.Vector3(0, 1, 0));
+    const { corps, bb, materiaux, aretes } = 'objet' in m ? habillerGlb(m, MONUMENT.tourne, sun, haut, m.pli ?? PLI_GLB) : papier(m, sun);
+    materiaux.forEach((x) => ctx.unveil(x));
+    const lineGeo = new LineSegmentsGeometry().setPositions(aretes);
+    const largeur = m.contour ?? ('objet' in m ? CONTOUR_GLB : CONTOUR);
+    const lineMat = new BlendedLineMaterial({ color: 0x000000, linewidth: largeur, worldUnits: false, alphaToCoverage: false });
     lineMat.depthWrite = false;
     ctx.unveil(lineMat);
     const lines = new LineSegments2(lineGeo, lineMat);
     const contour = new THREE.Group();
     contour.add(lines);
+    // contour 0 : pas de traits du tout
+    contour.visible = largeur > 0;
 
     const root = new THREE.Group();
-    root.add(mesh, contour);
+    root.add(corps, contour);
     root.visible = false;
     const basis = new THREE.Matrix4(), vx = new THREE.Vector3(), vy = new THREE.Vector3(), vz = new THREE.Vector3(), cam = new THREE.Vector3();
 
@@ -108,16 +118,21 @@ export function createMonument(cca3: string, m: Maquette, options: MonumentOptio
       root.scale.setScalar(tailleMonde(Math.hypot(c[0] - p[0], c[1] - p[1], c[2] - p[2]), f.viewport) * (options.still === undefined ? ouvert : 1));
       // derrière la Terre (pays au limbe) ou replié : caché
       root.visible = c[0] * g[0] + c[1] * g[1] + c[2] * g[2] > 1 && angle > 0.01;
+      haut.value.set(...r.y);
       root.updateMatrixWorld(true);
       // contours poussés vers la caméra : ils passent devant le papier (comme l'avion)
-      mesh.worldToLocal(cam.set(...c));
+      corps.worldToLocal(cam.set(...c));
       contour.position.copy(cam.normalize().multiplyScalar(0.01));
     };
 
     return {
       object: root,
       update,
-      dispose() { geo.dispose(); mat.dispose(); lineGeo.dispose(); lineMat.dispose(); },
+      dispose() {
+        corps.traverse((o) => { if (o instanceof THREE.Mesh) (o.geometry as THREE.BufferGeometry).dispose(); });
+        materiaux.forEach((x) => x.dispose());
+        lineGeo.dispose(); lineMat.dispose();
+      },
     };
   };
 

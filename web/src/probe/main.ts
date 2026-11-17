@@ -23,6 +23,7 @@ import { createAccessoryHost } from '../globe/accessories';
 import { createHomePlane } from '../globe/plane/plane';
 import { createMonument } from '../globe/monuments/monument';
 import { chargerMaquette } from '../globe/monuments/charger';
+import { chargerGlb } from '../globe/monuments/lire-glb';
 
 /** API exposée aux contrôles Playwright (e2e/). */
 export interface ProbeApi {
@@ -150,7 +151,10 @@ const scene = new THREE.Scene();
 // le ciel du jeu : la nuit de la vidéo (GlobeView, nuit.ts) ; `noir` : fond noir, pour mesurer un halo sans le fond
 if (mode === 'game' && !q.has('noir')) scene.background = new THREE.Color().setRGB(...fondNuit(sky?.calibration.whiteBalance), THREE.LinearSRGBColorSpace);
 scene.add(globe.root);
-const maquette = q.has('monument') && rec ? await chargerMaquette(rec.cca3) : null;
+// `glb=<chemin sous /monuments, sans .glb>` (`tourne=` degrés, `contour=` px) : essayer un modèle libre candidat à la place de celui du pays
+const maquette = q.has('monument') && rec
+  ? (q.get('glb') ? { objet: await chargerGlb(`/monuments/${q.get('glb')}.glb`), tourne: Number(q.get('tourne') ?? 0), ...(q.has('contour') ? { contour: Number(q.get('contour')) } : {}) } : await chargerMaquette(rec.cca3))
+  : null;
 const accessoires = [
   ...(q.has('avion') ? [createHomePlane({ still: Number(q.get('avion')) })] : []),
   ...(maquette && rec ? [createMonument(rec.cca3, maquette, { still: (Number(q.get('monument') || 70) * Math.PI) / 180 })].filter((a) => a !== null) : []),

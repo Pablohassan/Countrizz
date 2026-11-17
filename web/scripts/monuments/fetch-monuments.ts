@@ -28,7 +28,8 @@ const PHONE = { width: 390, height: 844, fovYDeg: FOV_Y_DEG };
 const DEG = 180 / Math.PI;
 
 /** `ancien` : antérieur à 1850, quand Wikidata n'a pas de date (ou une fausse) ; `auteurs` : QID d'auteurs absents de Wikidata pour l'élément */
-interface Choix { nom: string; q: string; type: 'ouvrage' | 'nature'; qid?: string; note?: string; ancien?: boolean; auteurs?: string[]; alt?: Choix }
+/** `principal` : garder l'élément principal même protégé (décision de l'utilisateur, `retenir`). */
+interface Choix { nom: string; q: string; type: 'ouvrage' | 'nature'; qid?: string; note?: string; ancien?: boolean; auteurs?: string[]; alt?: Choix; principal?: true }
 interface Resolu {
   nom: string; type: Choix['type']; note?: string; qid: string; wikidata: string; description: string;
   coord: LngLat | null; auteurs: { nom: string; naissance: number | null; mort: number | null }[]; debut: number | null;
@@ -122,7 +123,7 @@ async function main(): Promise<void> {
     const png = PNG.sync.read(readFileSync(path.join(OUT_DIR, c.patch.sdf)));
     const ch = choix[c.cca3]!;
     const principal = await essai(c, png, ch), variante = ch.alt ? await essai(c, png, ch.alt) : null;
-    if (principal) out[c.cca3] = { principal, ...(variante ? { variante } : {}), retenu: retenir(principal.statut.code, variante?.statut.code) };
+    if (principal) out[c.cca3] = { principal, ...(variante ? { variante } : {}), retenu: retenir(principal.statut.code, variante?.statut.code, ch.principal) };
   }
   if (echecs.length) throw new Error(`${echecs.length} échecs :\n${echecs.join('\n')}`);
   writeFileSync(path.join(here, 'monuments.json'), `${JSON.stringify(out, null, 1)}\n`);

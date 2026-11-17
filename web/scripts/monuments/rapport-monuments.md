@@ -1,10 +1,10 @@
 # Éléments symboliques par pays — liste à valider
 
-Produit par `npm run monuments` (`scripts/monuments/fetch-monuments.ts`) depuis `choix.json` et Wikidata, le 2026-11-08.
+Produit par `npm run monuments` (`scripts/monuments/fetch-monuments.ts`) depuis `choix.json` et Wikidata, le 2026-11-17.
 
 Éléments principaux : 197 ; libres 104, sites naturels 57, protégés 29, à vérifier 7 ; hors du pays (> 25 km) 2 ; hors du cadre d'arrivée (téléphone) 1.
 
-Éléments retenus (en gras ; la variante quand le principal est protégé et qu'elle est libre, décision du 08/11) : libres 122, sites naturels 64, protégés 4, à vérifier 7.
+Éléments retenus (en gras ; la variante quand le principal est protégé et qu'elle est libre, décision du 08/11) : libres 122, sites naturels 63, protégés 5, à vérifier 7.
 
 **Statut** : droit d'auteur français, règle simplifiée — libre 70 ans après l'année de décès du dernier auteur (au 1er janvier suivant), hors prorogations de guerre ; auteurs lus dans Wikidata (architecte P84, créateur P170, conçu par P287). « À vérifier » : Wikidata ne nomme pas d'auteur pour un ouvrage de moins de 150 ans. La liberté de panorama française ne couvre que l'usage non commercial par des particuliers.
 **Lieu** : position dans le pays selon son patch (≤ 25 km au large accepté, comme les capitales) ; « hors du cadre » : invisible à l'arrivée de la caméra sur téléphone (390 × 844).
@@ -45,8 +45,8 @@ Produit par `npm run monuments` (`scripts/monuments/fetch-monuments.ts`) depuis 
 | Bolivie | **Porte du Soleil (Tiwanaku)** | 16.5544° S, 68.6741° O | dedans | libre : ouvrage antérieur à 1850 (choix ; date absente ou fausse dans Wikidata) | [Q2669375](https://www.wikidata.org/wiki/Q2669375) porte du Soleil |
 | Bosnie-Herzégovine | **Vieux pont de Mostar** | 43.3373° N, 17.8150° E | dedans | libre : ouvrage ancien (1566) | [Q188528](https://www.wikidata.org/wiki/Q188528) Stari Most |
 | Botswana | **Collines de Tsodilo (Unesco)** | 18.7717° S, 21.7542° E | dedans | libre (site naturel) : site naturel, sans auteur | [Q214007](https://www.wikidata.org/wiki/Q214007) Tsodilo |
-| Brésil | Christ Rédempteur | 22.9519° S, 43.2105° O | dedans | protégé jusqu'en 2047 : Albert Caquot mort en 1976 ; image religieuse : l'archidiocèse de Rio revendique des droits | [Q79961](https://www.wikidata.org/wiki/Q79961) statue du Christ Rédempteur |
-| ↳ variante | **Pain de Sucre** | 22.9494° S, 43.1567° O | 3 km au large | libre (site naturel) : site naturel, sans auteur | [Q210722](https://www.wikidata.org/wiki/Q210722) mont du Pain de Sucre |
+| Brésil | **Christ Rédempteur** | 22.9519° S, 43.2105° O | dedans | protégé jusqu'en 2047 : Albert Caquot mort en 1976 ; image religieuse : l'archidiocèse de Rio revendique des droits ; gardé malgré la protection, décision de l'utilisateur du 17/11 | [Q79961](https://www.wikidata.org/wiki/Q79961) statue du Christ Rédempteur |
+| ↳ variante | Pain de Sucre | 22.9494° S, 43.1567° O | 3 km au large | libre (site naturel) : site naturel, sans auteur | [Q210722](https://www.wikidata.org/wiki/Q210722) mont du Pain de Sucre |
 | Brunei | **Mosquée Omar Ali Saifuddien** | 4.8896° N, 114.9391° E | 1 km au large | à vérifier : ouvrage de 1954, sans auteur dans Wikidata | [Q842921](https://www.wikidata.org/wiki/Q842921) mosquée Omar Ali Saifuddin |
 | Bulgarie | **Cathédrale Alexandre-Nevski de Sofia** | 42.6958° N, 23.3330° E | dedans | libre : Alexandre Pomerantsev mort en 1918 | [Q43282](https://www.wikidata.org/wiki/Q43282) cathédrale Alexandre-Nevski de Sofia |
 | Burkina Faso | **Grande mosquée de Bobo-Dioulasso** | 11.1778° N, 4.2959° O | dedans | libre : ouvrage ancien (1850) | [Q105708736](https://www.wikidata.org/wiki/Q105708736) Grande Mosquée de Bobo-Dioulasso |

@@ -43,9 +43,11 @@ export function statut(f: Faits, annee: number): Statut {
 
 /**
  * Élément montré pour un pays (décision de l'utilisateur du 08/11 : les variantes libres) : la variante quand le principal est
- * protégé et qu'elle est libre ou naturelle ; sinon le principal (protégé sans variante libre : reste à trancher).
+ * protégé et qu'elle est libre ou naturelle ; sinon le principal (protégé sans variante libre : reste à trancher). `garder` : le
+ * principal malgré sa protection, par décision de l'utilisateur (`principal: true` dans choix.json ; Christ Rédempteur, 17/11).
  */
-export function retenir(principal: Statut['code'], variante: Statut['code'] | undefined): 'principal' | 'variante' {
+export function retenir(principal: Statut['code'], variante: Statut['code'] | undefined, garder = false): 'principal' | 'variante' {
+  if (garder) return 'principal';
   const libre = (c: Statut['code'] | undefined) => c === 'domaine-public' || c === 'nature';
   return principal === 'protege' && libre(variante) ? 'variante' : 'principal';
 }

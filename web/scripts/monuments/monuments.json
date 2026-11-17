@@ -869,7 +869,7 @@
   "principal": {
    "nom": "Christ Rédempteur",
    "type": "ouvrage",
-   "note": "image religieuse : l'archidiocèse de Rio revendique des droits",
+   "note": "image religieuse : l'archidiocèse de Rio revendique des droits ; gardé malgré la protection, décision de l'utilisateur du 17/11",
    "qid": "Q79961",
    "wikidata": "statue du Christ Rédempteur",
    "description": "statue du Christ à Rio de Janeiro",
@@ -931,7 +931,7 @@
    "cadre": true,
    "douteux": false
   },
-  "retenu": "variante"
+  "retenu": "principal"
  },
  "BRN": {
   "principal": {

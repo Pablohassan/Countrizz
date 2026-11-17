@@ -22,7 +22,7 @@
   "BLR": { "nom": "Château de Mir", "q": "Mir Castle Complex", "type": "ouvrage", "ancien": true },
   "BLZ": { "nom": "Xunantunich", "q": "Xunantunich", "type": "ouvrage", "ancien": true },
   "BOL": { "nom": "Porte du Soleil (Tiwanaku)", "q": "Gate of the Sun", "type": "ouvrage", "ancien": true },
-  "BRA": { "nom": "Christ Rédempteur", "q": "Christ the Redeemer", "type": "ouvrage", "note": "image religieuse : l'archidiocèse de Rio revendique des droits", "alt": { "nom": "Pain de Sucre", "q": "Sugarloaf Mountain", "type": "nature", "qid": "Q210722" }},
+  "BRA": { "nom": "Christ Rédempteur", "q": "Christ the Redeemer", "type": "ouvrage", "note": "image religieuse : l'archidiocèse de Rio revendique des droits ; gardé malgré la protection, décision de l'utilisateur du 17/11", "principal": true, "alt": { "nom": "Pain de Sucre", "q": "Sugarloaf Mountain", "type": "nature", "qid": "Q210722" }},
   "BRB": { "nom": "Moulin de Morgan Lewis", "q": "Morgan Lewis Windmill", "type": "ouvrage", "ancien": true },
   "BRN": { "nom": "Mosquée Omar Ali Saifuddien", "q": "Omar Ali Saifuddien Mosque", "type": "ouvrage" },
   "BTN": { "nom": "Monastère de Taktsang (nid du Tigre)", "q": "Paro Taktsang", "type": "ouvrage" },

@@ -81,4 +81,8 @@ describe('élément retenu pour un pays (décision de l\'utilisateur du 08/11 : 
     expect(retenir('protege', undefined)).toBe('principal');
     expect(retenir('protege', 'a-verifier')).toBe('principal');
   });
+
+  it('principal gardé malgré sa protection (Christ Rédempteur, décision de l\'utilisateur du 17/11) : le principal', () => {
+    expect(retenir('protege', 'nature', true)).toBe('principal');
+  });
 });

@@ -78,5 +78,53 @@
     "page": "https://sketchfab.com/3d-models/christ-the-redeemer-cristo-redentor-157dbdb9d8654651a5e5c9af7b412398",
     "glb": true,
     "contour": 0
+  },
+  "TUR": {
+    "titre": "Hagia Sophia, Istanbul (night lit)",
+    "auteur": "Dimiter",
+    "licence": "CC BY 4.0",
+    "page": "https://sketchfab.com/3d-models/hagia-sophia-istanbul-night-lit-c3ee6981681940b197205bbd039a9132",
+    "glb": true,
+    "contour": 0
+  },
+  "AUS": {
+    "titre": "Uluru",
+    "auteur": "MoMi",
+    "licence": "CC BY 4.0",
+    "page": "https://sketchfab.com/3d-models/uluru-8fc099bd881646e88d06e2abb959c989",
+    "glb": true,
+    "contour": 0
+  },
+  "NZL": {
+    "titre": "Mt Cook Mountain New Zealand",
+    "auteur": "bitanath",
+    "licence": "CC BY 4.0",
+    "page": "https://sketchfab.com/3d-models/mt-cook-mountain-new-zealand-b80bf4d7f6794928acb0574622f24bc1",
+    "glb": true,
+    "contour": 0
+  },
+  "DEU": {
+    "titre": "Brandenburg gate ( no horses or chariot )",
+    "auteur": "DylanF",
+    "licence": "CC BY 4.0",
+    "page": "https://sketchfab.com/3d-models/brandenburg-gate-no-horses-or-chariot-839c285f5b2b41af9acbadde6b2c80cc",
+    "glb": true,
+    "contour": 0
+  },
+  "IRN": {
+    "titre": "Persian Lamassu Gates of All Nations Persepolis",
+    "auteur": "Shahriar Shahrabi",
+    "licence": "CC BY 4.0",
+    "page": "https://sketchfab.com/3d-models/persian-lamassu-gates-of-all-nations-persepolis-ffc567af93da4c208664194f50b3e71a",
+    "glb": true,
+    "contour": 0
+  },
+  "ISR": {
+    "titre": "Masada Model Model",
+    "auteur": "tscheer",
+    "licence": "CC BY 4.0",
+    "page": "https://sketchfab.com/3d-models/masada-model-model-b37edc2613754d1a939754be435fcdfd",
+    "glb": true,
+    "contour": 0
   }
 }

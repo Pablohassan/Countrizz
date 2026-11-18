@@ -550,5 +550,253 @@
     "page": "https://sketchfab.com/3d-models/torre-de-menagem-guarda-32919457c2814c1d9680d25b07fab52e",
     "glb": true,
     "contour": 0
+  },
+  "IRQ:Q170047": {
+    "cca3": "IRQ",
+    "qid": "Q170047",
+    "nom": "Grand minaret de Samarra",
+    "coord": [
+      43.88568,
+      34.1959
+    ],
+    "titre": "The Minaret of Samarra, Iraq",
+    "auteur": "Chenzoss",
+    "licence": "CC BY 4.0",
+    "page": "https://sketchfab.com/3d-models/the-minaret-of-samarra-iraq-d8ebe7c756f2414bb70768d936f2d137",
+    "glb": true,
+    "contour": 0
+  },
+  "MAR:Q3551": {
+    "cca3": "MAR",
+    "qid": "Q3551",
+    "nom": "Mausolée Mohammed V (Rabat)",
+    "coord": [
+      -6.841388888888889,
+      34.02111111111111
+    ],
+    "titre": "Darih Mohamed V",
+    "auteur": "zeroual.elmehdi",
+    "licence": "CC BY 4.0",
+    "page": "https://sketchfab.com/3d-models/darih-mohamed-v-641534ccce9a4b3884b2d8c0aa4f100f",
+    "glb": true,
+    "contour": 0
+  },
+  "MAR:Q41346": {
+    "cca3": "MAR",
+    "qid": "Q41346",
+    "nom": "mosquée Hassan-II",
+    "coord": [
+      -7.632561111111111,
+      33.60734166666667
+    ],
+    "titre": "Hassan II Mosque: Casablanca Architectural",
+    "auteur": "abdlilah ben",
+    "licence": "CC BY 4.0",
+    "page": "https://sketchfab.com/3d-models/hassan-ii-mosque-casablanca-architectural-83e038c6a8664eb695a2de3ed0310bf6",
+    "glb": true,
+    "contour": 0
+  },
+  "MMR:Q29317": {
+    "cca3": "MMR",
+    "qid": "Q29317",
+    "nom": "Bagan",
+    "coord": [
+      94.86,
+      21.1725
+    ],
+    "titre": "Bagan temple aerial scan",
+    "auteur": "Miguel Bandera",
+    "licence": "CC BY 4.0",
+    "page": "https://sketchfab.com/3d-models/bagan-temple-aerial-scan-fdae1677de194b00ac6059363557d73d",
+    "glb": true,
+    "contour": 0
+  },
+  "MYS:Q83063": {
+    "cca3": "MYS",
+    "qid": "Q83063",
+    "nom": "tours Petronas",
+    "coord": [
+      101.71166666666667,
+      3.1577777777777776
+    ],
+    "titre": "PETRONAS TWIN TOWER",
+    "auteur": "Nurfaamk",
+    "licence": "CC BY 4.0",
+    "page": "https://sketchfab.com/3d-models/petronas-twin-tower-97423ef101ac40d38604e94f72863d00",
+    "glb": true,
+    "contour": 0
+  },
+  "PAK:Q5725": {
+    "cca3": "PAK",
+    "qid": "Q5725",
+    "nom": "Mohenjo-daro",
+    "coord": [
+      68.138888888889,
+      27.329166666667
+    ],
+    "titre": "Mohenjo-Daro Indus Valley Civilization",
+    "auteur": "Chenzoss",
+    "licence": "CC BY 4.0",
+    "page": "https://sketchfab.com/3d-models/mohenjo-daro-indus-valley-civilization-bec66dfa9b8b4dae9a9d7f3e56e2f6bc",
+    "glb": true,
+    "contour": 0
+  },
+  "PAK:Q500983": {
+    "cca3": "PAK",
+    "qid": "Q500983",
+    "nom": "mosquée Faisal",
+    "coord": [
+      73.03722222222223,
+      33.72972222222222
+    ],
+    "titre": "Faisal masjid",
+    "auteur": "Abdulsalam1",
+    "licence": "CC BY 4.0",
+    "page": "https://sketchfab.com/3d-models/faisal-masjid-0e3b64854ef44cadb8a1142759c9f5f6",
+    "glb": true,
+    "contour": 0
+  },
+  "SAU:Q486080": {
+    "cca3": "SAU",
+    "qid": "Q486080",
+    "nom": "Masjid al-Nabawi",
+    "coord": [
+      39.610833333333,
+      24.468333333333
+    ],
+    "titre": "The Prophet's Mosque, Medina",
+    "auteur": "mohamed",
+    "licence": "CC BY 4.0",
+    "page": "https://sketchfab.com/3d-models/the-prophets-mosque-medina-709a9c6a518945ad9091897d7303d58f",
+    "glb": true,
+    "contour": 0
+  },
+  "SVK:Q593311": {
+    "cca3": "SVK",
+    "qid": "Q593311",
+    "nom": "château de Bratislava",
+    "coord": [
+      17.1,
+      48.14222222222222
+    ],
+    "titre": "Bratislava Castle",
+    "auteur": "tomhotovy",
+    "licence": "CC BY 4.0",
+    "page": "https://sketchfab.com/3d-models/bratislava-castle-0dd9e6273a0d4c5aa7ddcb4342801c68",
+    "glb": true,
+    "contour": 0
+  },
+  "TWN:Q83101": {
+    "cca3": "TWN",
+    "qid": "Q83101",
+    "nom": "Taipei 101",
+    "coord": [
+      121.56472222222222,
+      25.03361111111111
+    ],
+    "titre": "Taipei 101",
+    "auteur": "Romain PERRONE",
+    "licence": "CC BY 4.0",
+    "page": "https://sketchfab.com/3d-models/taipei-101-0a14fe9530c24becbc7188a9888cf528",
+    "glb": true,
+    "contour": 0
+  },
+  "USA:Q29294": {
+    "cca3": "USA",
+    "qid": "Q29294",
+    "nom": "Willis Tower",
+    "coord": [
+      -87.635833,
+      41.878611
+    ],
+    "titre": "Willis Tower - Sears Tower",
+    "auteur": "BoldlyBuilding",
+    "licence": "CC BY 4.0",
+    "page": "https://sketchfab.com/3d-models/willis-tower-sears-tower-b63f9782e5664e3d97334198627be76a",
+    "glb": true,
+    "contour": 0
+  },
+  "ITA:Q179900": {
+    "cca3": "ITA",
+    "qid": "Q179900",
+    "nom": "David",
+    "coord": [
+      11.25945,
+      43.77670277777778
+    ],
+    "titre": "David by Michelangelo",
+    "auteur": "jerryfisher",
+    "licence": "CC BY 4.0",
+    "page": "https://sketchfab.com/3d-models/david-by-michelangelo-8f4827cf36964a17b90bad11f48298ac",
+    "glb": true,
+    "contour": 0
+  },
+  "JOR:Q5788": {
+    "cca3": "JOR",
+    "qid": "Q5788",
+    "nom": "Pétra",
+    "coord": [
+      35.440277777778,
+      30.328888888889
+    ],
+    "titre": "AD-DAYR (Petra) Crowdsourced photogrammetry scan",
+    "auteur": "Miguel Bandera",
+    "licence": "CC BY 4.0",
+    "page": "https://sketchfab.com/3d-models/ad-dayr-petra-crowdsourced-photogrammetry-scan-56138c424a6740339767ce25a8ff2bb1",
+    "glb": true,
+    "contour": 0
+  },
+  "JPN:Q188754": {
+    "cca3": "JPN",
+    "qid": "Q188754",
+    "nom": "château de Himeji",
+    "coord": [
+      134.69361111111112,
+      34.839444444444446
+    ],
+    "titre": "Himeji castle - Japan",
+    "auteur": "Titank",
+    "licence": "CC BY 4.0",
+    "page": "https://sketchfab.com/3d-models/himeji-castle-japan-879a1a1e88c34391aa38b682b7fff6b9",
+    "glb": true,
+    "contour": 0
+  },
+  "JPN:Q183536": {
+    "cca3": "JPN",
+    "qid": "Q183536",
+    "nom": "tour de Tokyo",
+    "coord": [
+      139.74555555555557,
+      35.658611111111114
+    ],
+    "titre": "Tokyo Tower",
+    "auteur": "Void",
+    "licence": "CC BY 4.0",
+    "page": "https://sketchfab.com/3d-models/tokyo-tower-4f667743965e4260b451ad38efcc3712",
+    "glb": true,
+    "contour": 0
+  },
+  "KEN:Q379080": {
+    "cca3": "KEN",
+    "qid": "Q379080",
+    "nom": "fort Jesus",
+    "coord": [
+      39.682055555556,
+      -4.0711666666667
+    ],
+    "titre": "Fort jesus model",
+    "auteur": "7aleem",
+    "licence": "CC BY 4.0",
+    "page": "https://sketchfab.com/3d-models/fort-jesus-model-3af29fdf10fd439ba58ead41a6d61137",
+    "glb": true,
+    "contour": 0
+  },
+  "KHM": {
+    "titre": "Angkor Wat",
+    "auteur": "333DDD",
+    "licence": "CC BY 4.0",
+    "page": "https://sketchfab.com/3d-models/angkor-wat-be70b89f9c264fc19d63dca2ae78b224",
+    "glb": true,
+    "contour": 0
   }
 }

@@ -74,8 +74,14 @@
   "BRA": {
     "titre": "Christ the Redeemer (Cristo Redentor)",
     "auteur": "Parlin Sitorus",
-    "licence": "CC BY 4.0",
+    "licence": "CC BY-SA 4.0",
+    "licenceModele": "CC BY 4.0",
     "page": "https://sketchfab.com/3d-models/christ-the-redeemer-cristo-redentor-157dbdb9d8654651a5e5c9af7b412398",
+    "photo": {
+      "auteur": "Arne Müseler",
+      "licence": "CC BY-SA 3.0 de",
+      "page": "https://commons.wikimedia.org/wiki/File:Christ_the_Redeemer_-_Cristo_Redentor.jpg"
+    },
     "glb": true,
     "contour": 0
   },
@@ -152,8 +158,14 @@
   "FIN": {
     "titre": "helsinki cathedral",
     "auteur": "Kwin Heikoop",
-    "licence": "CC BY 4.0",
+    "licence": "CC BY-SA 4.0",
+    "licenceModele": "CC BY 4.0",
     "page": "https://sketchfab.com/3d-models/helsinki-cathedral-c65fcebf411a4dfb91ae162701dbcf66",
+    "photo": {
+      "auteur": "Hans Hillewaert",
+      "licence": "CC BY-SA 3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Lutheran_Cathedral_Helsinki.jpg"
+    },
     "glb": true,
     "contour": 0
   },
@@ -168,8 +180,14 @@
   "IRQ": {
     "titre": "Ziggurat",
     "auteur": "History Builds",
-    "licence": "CC BY 4.0",
+    "licence": "CC BY-SA 4.0",
+    "licenceModele": "CC BY 4.0",
     "page": "https://sketchfab.com/3d-models/ziggurat-f2ffb4bd5200400eac37fbce5c010ef0",
+    "photo": {
+      "auteur": "Alli Khalil",
+      "licence": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Ziggurat_of_Ur_Site_in_Nasiriyah_03.jpg"
+    },
     "glb": true,
     "contour": 0
   },
@@ -177,7 +195,13 @@
     "titre": "Boudhanath Temple Nepal",
     "auteur": "Shadow",
     "licence": "CC BY 4.0",
+    "licenceModele": "CC BY 4.0",
     "page": "https://sketchfab.com/3d-models/boudhanath-temple-nepal-39d450564b0f43998af8a28b845a2d34",
+    "photo": {
+      "auteur": "Etter Studio",
+      "licence": "CC BY 2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Bouddhanath,_2009.jpg"
+    },
     "glb": true,
     "contour": 0
   },
@@ -319,8 +343,14 @@
     ],
     "titre": "Forbidden city model - 故宫模型",
     "auteur": "Naffis Tang",
-    "licence": "CC BY 4.0",
+    "licence": "CC BY-SA 4.0",
+    "licenceModele": "CC BY 4.0",
     "page": "https://sketchfab.com/3d-models/forbidden-city-model-5d300689fcae47ed980b38f680f59e02",
+    "photo": {
+      "auteur": "Ermell",
+      "licence": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Beijing_forbidden_city_Belvedere_of_Embodying_Benevolence-20071018-RM-142403.jpg"
+    },
     "glb": true,
     "contour": 0
   },
@@ -335,7 +365,13 @@
     "titre": "Heaven Temple",
     "auteur": "Catipo",
     "licence": "CC BY 4.0",
+    "licenceModele": "CC BY 4.0",
     "page": "https://sketchfab.com/3d-models/heaven-temple-44a3933b6acd4ce3bcbcfcd54ec88da1",
+    "photo": {
+      "auteur": "Balon Greyjoy",
+      "licence": "CC0 1.0",
+      "page": "https://commons.wikimedia.org/wiki/File:20200110_Temple_of_Heaven-1.jpg"
+    },
     "glb": true,
     "contour": 0
   },
@@ -454,8 +490,14 @@
     ],
     "titre": "Cathedral of the Immaculate Conception",
     "auteur": "Oreshin Artem",
-    "licence": "CC BY 4.0",
+    "licence": "CC BY-SA 4.0",
+    "licenceModele": "CC BY 4.0",
     "page": "https://sketchfab.com/3d-models/cathedral-of-the-immaculate-conception-4e9ede8793034a9983d9379b56302085",
+    "photo": {
+      "auteur": "Anneli Salo",
+      "licence": "CC BY-SA 3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Cathedral_of_the_Immaculate_Conception_C_IMG_0519.JPG"
+    },
     "glb": true,
     "contour": 0
   },
@@ -514,8 +556,14 @@
     ],
     "titre": "Temple of Garni",
     "auteur": "Sfoyarbide",
-    "licence": "CC BY 4.0",
+    "licence": "CC BY-SA 4.0",
+    "licenceModele": "CC BY 4.0",
     "page": "https://sketchfab.com/3d-models/temple-of-garni-555f4888d6a64a5fbe904b96eda56106",
+    "photo": {
+      "auteur": "Petar Milošević",
+      "licence": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Garni_Temple_(front_view,_2026).jpg"
+    },
     "glb": true,
     "contour": 0
   },
@@ -702,8 +750,14 @@
     ],
     "titre": "Taipei 101",
     "auteur": "Romain PERRONE",
-    "licence": "CC BY 4.0",
+    "licence": "CC BY-SA 4.0",
+    "licenceModele": "CC BY 4.0",
     "page": "https://sketchfab.com/3d-models/taipei-101-0a14fe9530c24becbc7188a9888cf528",
+    "photo": {
+      "auteur": "AngMoKio",
+      "licence": "CC BY-SA 3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Taipei_101_2009_amk.jpg"
+    },
     "glb": true,
     "contour": 0
   },
@@ -732,8 +786,14 @@
     ],
     "titre": "David by Michelangelo",
     "auteur": "jerryfisher",
-    "licence": "CC BY 4.0",
+    "licence": "CC BY-SA 4.0",
+    "licenceModele": "CC BY 4.0",
     "page": "https://sketchfab.com/3d-models/david-by-michelangelo-8f4827cf36964a17b90bad11f48298ac",
+    "photo": {
+      "auteur": "Commonists",
+      "licence": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Michelangelo%27s_David_-_right_view_2.jpg"
+    },
     "glb": true,
     "contour": 0
   },

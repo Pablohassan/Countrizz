@@ -143,7 +143,7 @@
   "PRK": { "nom": "Tour du Juche", "q": "Juche Tower", "type": "ouvrage", "note": "monument de propagande", "alt": { "nom": "Mont Paektu", "q": "Paektu Mountain", "type": "nature" }},
   "PRT": { "nom": "Tour de Belém", "q": "Belém Tower", "type": "ouvrage" },
   "PRY": { "nom": "Mission jésuite de Trinidad", "q": "Jesuit Missions of La Santísima Trinidad de Paraná", "type": "ouvrage", "ancien": true },
-  "PSE": { "nom": "Basilique de la Nativité (Bethléem)", "q": "Church of the Nativity", "type": "ouvrage" },
+  "PSE": { "nom": "Mosquée Al-Aqsa (Jérusalem)", "q": "Al-Aqsa Mosque", "type": "ouvrage", "ancien": true, "note": "à la place de la basilique de la Nativité, décision de l'utilisateur du 18/11" },
   "QAT": { "nom": "Musée d'art islamique de Doha", "q": "Museum of Islamic Art, Doha", "type": "ouvrage", "alt": { "nom": "Fort d'Al Zubarah", "q": "Al Zubarah Fort", "type": "ouvrage" }},
   "ROU": { "nom": "Château de Bran", "q": "Bran Castle", "type": "ouvrage" },
   "RUS": { "nom": "Cathédrale Saint-Basile", "q": "Saint Basil's Cathedral", "type": "ouvrage" },

@@ -1,6 +1,6 @@
 # Éléments symboliques par pays — liste à valider
 
-Produit par `npm run monuments` (`scripts/monuments/fetch-monuments.ts`) depuis `choix.json` et Wikidata, le 2026-11-17.
+Produit par `npm run monuments` (`scripts/monuments/fetch-monuments.ts`) depuis `choix.json` et Wikidata, le 2026-11-18.
 
 Éléments principaux : 197 ; libres 104, sites naturels 57, protégés 29, à vérifier 7 ; hors du pays (> 25 km) 2 ; hors du cadre d'arrivée (téléphone) 1.
 
@@ -173,7 +173,7 @@ Produit par `npm run monuments` (`scripts/monuments/fetch-monuments.ts`) depuis 
 | Ouzbékistan | **Registan (Samarcande)** | 39.6547° N, 66.9756° E | dedans | libre : ouvrage ancien (1417) | [Q1373583](https://www.wikidata.org/wiki/Q1373583) Régistan |
 | Pakistan | **Mosquée Badshahi** | 31.5881° N, 74.3094° E | dedans | libre : ouvrage ancien (1671) | [Q330872](https://www.wikidata.org/wiki/Q330872) mosquée Royale |
 | Palaos (Palau) | **Rock Islands (Unesco)** | 7.2469° N, 134.3525° E | dedans | libre (site naturel) : site naturel, sans auteur | [Q17215490](https://www.wikidata.org/wiki/Q17215490) Lagon sud des îles Chelbacheb |
-| Palestine | **Basilique de la Nativité (Bethléem) (Unesco)** | 31.7043° N, 35.2076° E | dedans | libre : ouvrage ancien (327) | [Q194504](https://www.wikidata.org/wiki/Q194504) basilique de la Nativité de Bethléem |
+| Palestine | **Mosquée Al-Aqsa (Jérusalem) (Unesco)** | 31.7761° N, 35.2358° E | dedans | libre : ouvrage antérieur à 1850 (choix ; date absente ou fausse dans Wikidata) ; à la place de la basilique de la Nativité, décision de l'utilisateur du 18/11 | [Q12192963](https://www.wikidata.org/wiki/Q12192963) mosquée Al-Aqsa |
 | Panama | **Écluses de Miraflores (canal de Panama)** | 8.9971° N, 79.5919° O | dedans | à vérifier : sans date ni auteur dans Wikidata | [Q6872559](https://www.wikidata.org/wiki/Q6872559) Miraflores |
 | Papouasie-Nouvelle-Guinée | **Parlement de Port Moresby** | 9.4281° S, 147.1917° E | dedans | à vérifier : sans date ni auteur dans Wikidata | [Q109236300](https://www.wikidata.org/wiki/Q109236300) National Parliament House |
 | ↳ variante | Mont Wilhelm | 5.7800° S, 145.0296° E | dedans | libre (site naturel) : site naturel, sans auteur | [Q277441](https://www.wikidata.org/wiki/Q277441) mont Wilhelm |

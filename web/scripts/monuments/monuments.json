@@ -4210,21 +4210,22 @@
  },
  "PSE": {
   "principal": {
-   "nom": "Basilique de la Nativité (Bethléem)",
+   "nom": "Mosquée Al-Aqsa (Jérusalem)",
    "type": "ouvrage",
-   "qid": "Q194504",
-   "wikidata": "basilique de la Nativité de Bethléem",
-   "description": "basilique chrétienne située sur le lieu présumé de naissance du Christ",
+   "note": "à la place de la basilique de la Nativité, décision de l'utilisateur du 18/11",
+   "qid": "Q12192963",
+   "wikidata": "mosquée Al-Aqsa",
+   "description": "mosquée à Jérusalem",
    "coord": [
-    35.20758333333333,
-    31.704305555555557
+    35.23583333333333,
+    31.77611111111111
    ],
    "auteurs": [],
-   "debut": 327,
+   "debut": 710,
    "unesco": true,
    "statut": {
     "code": "domaine-public",
-    "motif": "ouvrage ancien (327)"
+    "motif": "ouvrage antérieur à 1850 (choix ; date absente ou fausse dans Wikidata)"
    },
    "pays": "dedans",
    "cadre": true,

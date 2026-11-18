@@ -2,15 +2,15 @@
 
 État au 18/11/2026. Objectif de l'utilisateur : une centaine de monuments en tout. 16 pays ont un modèle (`web/scripts/monuments/modeles.json`) ; Israël n'en aura pas (décision du 18/11). Il en faut donc environ 84 de plus : les 84 premières lignes ci-dessous.
 
-**Classement** : nombre de Wikipédias (langues) qui ont un article sur l'élément retenu pour le pays (Wikidata, sitelinks), le 17/11 ; c'est un indicateur de notoriété, pas un jugement. **Nom à chercher** : la requête anglaise de `choix.json`. **Statut** : droit d'auteur français simplifié (`lib/statut.ts`).
+**Classement** : nombre de Wikipédias (langues) qui ont un article sur l'élément retenu pour le pays (Wikidata `wbgetentities`, `props=sitelinks`, sites d'autres projets exclus : Commons, Species, Wikidata, Abstract Wikipedia…), le 18/11 ; c'est un indicateur de notoriété, pas un jugement. **Nom à chercher** : la requête anglaise de `choix.json`. **Statut** : droit d'auteur français simplifié (`lib/statut.ts`).
 
 **Ce qui fait un bon modèle** (leçons du 16 au 18/11) : le monument entier, seul, sans texte qui donne la réponse ; licence CC BY ou CC0 (pas NC, pas ND) ; un `.glb` qui tombe sous 1,2 Mo après allègement (`npm run monuments:modeles`). Les relevés de terrain (montagnes, chutes) sont souvent plats et illisibles : un diorama (comme le Fuji ou le mont Cook) marche mieux.
 
 | # | Pays | Élément | Nom à chercher | Type | Langues | Statut | Recherche Sketchfab |
 |---|---|---|---|---|---|---|---|
 | 1 | Tanzanie (TZA) | Kilimandjaro | Mount Kilimanjaro | nature | 178 | site naturel | relevés de terrain (arizonaguide, gnaz) : illisibles, plats |
-| 2 | Cambodge (KHM) | Angkor Vat | Angkor Wat | ouvrage | 135 | libre | seul modèle complet : un souvenir portant « ANGKOR WAT » sur le socle |
-| 3 | Grèce (GRC) | Parthénon | Parthenon | ouvrage | 135 | libre | seulement des fragments (sculptures, frise, tête de cheval) |
+| 2 | Cambodge (KHM) | Angkor Vat | Angkor Wat | ouvrage | 134 | libre | seul modèle complet : un souvenir portant « ANGKOR WAT » sur le socle |
+| 3 | Grèce (GRC) | Parthénon | Parthenon | ouvrage | 134 | libre | seulement des fragments (sculptures, frise, tête de cheval) |
 | 4 | Pérou (PER) | Machu Picchu | Machu Picchu | ouvrage | 132 | libre | relevés de terrain illisibles (arizonaguide, ministère de la Culture du Pérou) |
 | 5 | Vatican (VAT) | Basilique Saint-Pierre | St. Peter's Basilica | ouvrage | 131 | libre | photogrammétrie d'un quartier entier, 4 727 436 octets après allègement |
 | 6 | Tuvalu (TUV) | Atoll de Funafuti | Funafuti | nature | 116 | site naturel | pas encore cherché |

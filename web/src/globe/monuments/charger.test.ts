@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { chargerMaquette } from './charger';
+import { chargerMaquette, PAYS_MAQUETTES } from './charger';
 import credits from './credits.json';
 import { decoder, encoder, type Maquette } from './fichier';
 import { LARGEUR } from './papier';
@@ -36,11 +36,11 @@ describe('chargement d\'une maquette', () => {
 });
 
 describe('modèles importés (public/monuments)', () => {
-  const importes = credits as Record<string, { auteur: string; licence: string; page: string; glb?: boolean }>;
+  const importes = credits as Record<string, { auteur: string; licence: string; page: string; glb?: boolean; cca3?: string; nom?: string; coord?: number[] }>;
 
   it('un fichier par crédit (.glb si gardé tel quel, sinon .bin), et un crédit (auteur, licence, page) par fichier', () => {
-    const fichiers = readdirSync(PUBLIC).filter((f) => /^[A-Z]{3}\.(bin|glb)$/.test(f)).sort();
-    expect(fichiers).toEqual(Object.entries(importes).map(([k, c]) => `${k}.${c.glb ? 'glb' : 'bin'}`).sort());
+    const fichiers = readdirSync(PUBLIC).filter((f) => /^[A-Z]{3}(-Q\d+)?\.(bin|glb)$/.test(f)).sort();
+    expect(fichiers).toEqual(Object.entries(importes).map(([k, c]) => `${k.replace(':', '-')}.${c.glb ? 'glb' : 'bin'}`).sort());
     for (const c of Object.values(importes)) {
       expect(c.auteur).toBeTruthy();
       expect(c.licence).toMatch(/^(CC BY [34]\.0|CC BY-SA 4\.0|CC0 1\.0)$/);
@@ -48,10 +48,19 @@ describe('modèles importés (public/monuments)', () => {
     }
   });
 
+  it('monument supplémentaire (« CCA3:QID ») : son pays, son nom et sa position ; hors de la liste des pays du jeu', () => {
+    for (const [k, c] of Object.entries(importes).filter(([k]) => k.includes(':'))) {
+      expect(c.cca3).toBe(k.slice(0, 3));
+      expect(c.nom).toBeTruthy();
+      expect(c.coord).toHaveLength(2);
+    }
+    expect(PAYS_MAQUETTES.every((p) => /^[A-Z]{3}$/.test(p))).toBe(true);
+  });
+
   // un modèle gardé tel quel se télécharge à la révélation, sur le réseau du téléphone : 1,2 Mo au plus
   for (const [pays, c] of Object.entries(importes).filter(([, c]) => c.glb)) {
     it(`${pays} : .glb de 1,2 Mo au plus`, () => {
-      expect(readFileSync(path.join(PUBLIC, `${pays}.glb`)).byteLength).toBeLessThanOrEqual(1_200_000);
+      expect(readFileSync(path.join(PUBLIC, `${pays.replace(':', '-')}.glb`)).byteLength).toBeLessThanOrEqual(1_200_000);
       expect(c.licence).toBeTruthy();
     });
   }

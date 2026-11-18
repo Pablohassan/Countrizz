@@ -48,10 +48,10 @@
     "contour": 0
   },
   "EGY": {
-    "titre": "Giza_Great_Pyramid_Khufu | PAPP",
-    "auteur": "consciousfractal",
+    "titre": "The Great Pyramid of Giza Egypt",
+    "auteur": "Chenzoss",
     "licence": "CC BY 4.0",
-    "page": "https://sketchfab.com/3d-models/giza-great-pyramid-khufu-papp-6ed9c8b0d7a14bce8ac8947b7550cbb9",
+    "page": "https://sketchfab.com/3d-models/the-great-pyramid-of-giza-egypt-99bb947b9a9f4884ba249aec1be779eb",
     "glb": true,
     "contour": 0
   },
@@ -64,10 +64,10 @@
     "contour": 0
   },
   "IND": {
-    "titre": "3D Taj mahal",
-    "auteur": "Mihir",
+    "titre": "TAJ MAHAL",
+    "auteur": "THE  CUBE  GUY",
     "licence": "CC BY 4.0",
-    "page": "https://sketchfab.com/3d-models/3d-taj-mahal-82ed9638a1f24d24b7bd301e3bcff57a",
+    "page": "https://sketchfab.com/3d-models/taj-mahal-c8eb2e89098746898b94f0b556ecdefe",
     "glb": true,
     "contour": 0
   },
@@ -104,10 +104,10 @@
     "contour": 0
   },
   "DEU": {
-    "titre": "Brandenburg gate ( no horses or chariot )",
-    "auteur": "DylanF",
+    "titre": "Brandenburg Gate (9 Mb)",
+    "auteur": "Res1n",
     "licence": "CC BY 4.0",
-    "page": "https://sketchfab.com/3d-models/brandenburg-gate-no-horses-or-chariot-839c285f5b2b41af9acbadde6b2c80cc",
+    "page": "https://sketchfab.com/3d-models/brandenburg-gate-9-mb-012f2cb87cfa47029808063da072ad5c",
     "glb": true,
     "contour": 0
   },
@@ -180,6 +180,306 @@
     "auteur": "Crea",
     "licence": "CC BY 4.0",
     "page": "https://sketchfab.com/3d-models/volcan-arenal-435fcee13afa445aa3578b83b13a3ccb",
+    "glb": true,
+    "contour": 0
+  },
+  "MEX:Q172613": {
+    "cca3": "MEX",
+    "qid": "Q172613",
+    "nom": "Teotihuacan",
+    "coord": [
+      -98.843888888889,
+      19.6925
+    ],
+    "titre": "Teotihuacan Mexico",
+    "auteur": "Aphva",
+    "licence": "CC0 1.0",
+    "page": "https://sketchfab.com/3d-models/teotihuacan-mexico-fb25f97d87634ede892f473ea763a239",
+    "glb": true,
+    "contour": 0
+  },
+  "ARE:Q12495": {
+    "cca3": "ARE",
+    "qid": "Q12495",
+    "nom": "Burj Khalifa",
+    "coord": [
+      55.274166666666666,
+      25.197222222222223
+    ],
+    "titre": "Burj Khalifa",
+    "auteur": "ManySince910",
+    "licence": "CC BY 4.0",
+    "page": "https://sketchfab.com/3d-models/burj-khalifa-59e6dd74e5f647158de568b5a7f9cab7",
+    "glb": true,
+    "contour": 0
+  },
+  "ARE:Q695604": {
+    "cca3": "ARE",
+    "qid": "Q695604",
+    "nom": "mosquée Cheikh Zayed",
+    "coord": [
+      54.474,
+      24.412
+    ],
+    "titre": "Sheikh Zayed Mosque",
+    "auteur": "rizariyaz145",
+    "licence": "CC BY 4.0",
+    "page": "https://sketchfab.com/3d-models/sheikh-zayed-mosque-67c1e0727de44c9082d5c8987e1ffb62",
+    "glb": true,
+    "contour": 0
+  },
+  "BGD:Q799893": {
+    "cca3": "BGD",
+    "qid": "Q799893",
+    "nom": "Mosquée de Chunakhola (Bagerhat)",
+    "coord": [
+      89.75855,
+      22.66097
+    ],
+    "titre": "Chunakhola mosque, Mosque City of Bagerhat",
+    "auteur": "PolarNick239",
+    "licence": "CC BY 4.0",
+    "page": "https://sketchfab.com/3d-models/chunakhola-mosque-mosque-city-of-bagerhat-3a0f936f276c4875a3bc64c95dd4d51e",
+    "glb": true,
+    "contour": 0
+  },
+  "BGR:Q193241": {
+    "cca3": "BGR",
+    "qid": "Q193241",
+    "nom": "Église Saint-Jean-Baptiste (Nessebar)",
+    "coord": [
+      27.724724,
+      42.659507
+    ],
+    "titre": "Church St. John the baptist Nesebar",
+    "auteur": "nJo-nJo",
+    "licence": "CC BY 4.0",
+    "page": "https://sketchfab.com/3d-models/church-st-john-the-baptist-nesebar-b07e5e88f4ef4c1987256d91da68a047",
+    "glb": true,
+    "contour": 0
+  },
+  "BOL:Q61750": {
+    "cca3": "BOL",
+    "qid": "Q61750",
+    "nom": "Porte du Soleil (Tiwanaku)",
+    "coord": [
+      -68.673333333333,
+      -16.554722222222
+    ],
+    "titre": "Gate of the sun, Tiwanaku",
+    "auteur": "zlonka",
+    "licence": "CC BY 4.0",
+    "page": "https://sketchfab.com/3d-models/gate-of-the-sun-tiwanaku-e7b6233d23174dc5a124683bc079768e",
+    "glb": true,
+    "contour": 0
+  },
+  "BRA:Q2844": {
+    "cca3": "BRA",
+    "qid": "Q2844",
+    "nom": "Congrès national (Brasilia)",
+    "coord": [
+      -47.882777777778,
+      -15.793888888889
+    ],
+    "titre": "Congresso Nacional",
+    "auteur": "arielguerreiro",
+    "licence": "CC BY 4.0",
+    "page": "https://sketchfab.com/3d-models/congresso-nacional-f6ec1c45d82142eda5d1dea95a5a759d",
+    "glb": true,
+    "contour": 0
+  },
+  "CHL:Q20350": {
+    "cca3": "CHL",
+    "qid": "Q20350",
+    "nom": "moaï",
+    "coord": [
+      -109.363994,
+      -27.114231
+    ],
+    "titre": "Tête monumentale de Moaï",
+    "auteur": "LZCreation",
+    "licence": "CC BY 4.0",
+    "page": "https://sketchfab.com/3d-models/tete-monumentale-de-moai-1de8bfcb4e2e47d6a0c6a4e484001b0e",
+    "glb": true,
+    "contour": 0
+  },
+  "CHN:Q80290": {
+    "cca3": "CHN",
+    "qid": "Q80290",
+    "nom": "Cité interdite",
+    "coord": [
+      116.39083333333333,
+      39.91583333333333
+    ],
+    "titre": "Forbidden city model - 故宫模型",
+    "auteur": "Naffis Tang",
+    "licence": "CC BY 4.0",
+    "page": "https://sketchfab.com/3d-models/forbidden-city-model-5d300689fcae47ed980b38f680f59e02",
+    "glb": true,
+    "contour": 0
+  },
+  "CHN:Q125445": {
+    "cca3": "CHN",
+    "qid": "Q125445",
+    "nom": "temple du ciel",
+    "coord": [
+      116.4066,
+      39.8822
+    ],
+    "titre": "Heaven Temple",
+    "auteur": "Catipo",
+    "licence": "CC BY 4.0",
+    "page": "https://sketchfab.com/3d-models/heaven-temple-44a3933b6acd4ce3bcbcfcd54ec88da1",
+    "glb": true,
+    "contour": 0
+  },
+  "DEU:Q4152": {
+    "cca3": "DEU",
+    "qid": "Q4152",
+    "nom": "château de Neuschwanstein",
+    "coord": [
+      10.74944180794,
+      47.5574885428434
+    ],
+    "titre": "Pixel Neuschwanstein Castle (Low Poly)",
+    "auteur": "iszologyak",
+    "licence": "CC BY 4.0",
+    "page": "https://sketchfab.com/3d-models/pixel-neuschwanstein-castle-low-poly-31550e3cbee34528b7260ff221bacdfa",
+    "glb": true,
+    "contour": 0
+  },
+  "EGY:Q134140": {
+    "cca3": "EGY",
+    "qid": "Q134140",
+    "nom": "temples d'Abou Simbel",
+    "coord": [
+      31.625555555556,
+      22.336944444444
+    ],
+    "titre": "Abu Simbel",
+    "auteur": "jerryfisher",
+    "licence": "CC BY 4.0",
+    "page": "https://sketchfab.com/3d-models/abu-simbel-29bbce1d03be426daae2faad20700fae",
+    "glb": true,
+    "contour": 0
+  },
+  "EGY:Q130958": {
+    "cca3": "EGY",
+    "qid": "Q130958",
+    "nom": "Sphinx de Gizeh",
+    "coord": [
+      31.13768,
+      29.97527
+    ],
+    "titre": "The Great Sphinx of Giza - Egypt",
+    "auteur": "Chenzoss",
+    "licence": "CC BY 4.0",
+    "page": "https://sketchfab.com/3d-models/the-great-sphinx-of-giza-egypt-f169dbe7974648babe327179091e0ee3",
+    "glb": true,
+    "contour": 0
+  },
+  "ETH:Q5832": {
+    "cca3": "ETH",
+    "qid": "Q5832",
+    "nom": "Obélisque d'Aksoum",
+    "coord": [
+      38.733333333333334,
+      14.116666666666667
+    ],
+    "titre": "Obelisk of Axum - Ancient Ethiopian Stele",
+    "auteur": "Axumay Amhara",
+    "licence": "CC BY 4.0",
+    "page": "https://sketchfab.com/3d-models/obelisk-of-axum-ancient-ethiopian-stele-e961c82ad99c4fa2bbe5f82971a6b8d8",
+    "glb": true,
+    "contour": 0
+  },
+  "FJI:Q853256": {
+    "cca3": "FJI",
+    "qid": "Q853256",
+    "nom": "Sri Siva Subramaniya temple",
+    "coord": [
+      177.41498,
+      -17.80731
+    ],
+    "titre": "Sri-siva-subramaniya-hindu-temple-nadi",
+    "auteur": "Aziz.Sisi.Akafomo",
+    "licence": "CC BY 4.0",
+    "page": "https://sketchfab.com/3d-models/sri-siva-subramaniya-hindu-temple-nadi-6fdb127e3eab48eeb26775bbe3362f77",
+    "glb": true,
+    "contour": 0
+  },
+  "GEO:Q1262226": {
+    "cca3": "GEO",
+    "qid": "Q1262226",
+    "nom": "monastère de Djvari",
+    "coord": [
+      44.73332222222222,
+      41.838388888888886
+    ],
+    "titre": "Jvari Monasteri, Mtskheta, Georgia",
+    "auteur": "bumbeishvili",
+    "licence": "CC BY 4.0",
+    "page": "https://sketchfab.com/3d-models/jvari-monasteri-mtskheta-georgia-8f90d8914ceb403293a36d795916f497",
+    "glb": true,
+    "contour": 0
+  },
+  "GEO:Q1152972": {
+    "cca3": "GEO",
+    "qid": "Q1152972",
+    "nom": "cathédrale de Svétitskhovéli",
+    "coord": [
+      44.72105,
+      41.84228
+    ],
+    "titre": "Svetitskhoveli cathedral maket",
+    "auteur": "avi",
+    "licence": "CC BY 4.0",
+    "page": "https://sketchfab.com/3d-models/svetitskhoveli-cathedral-maket-1d158e05cd2245cd8c10ad403813b16e",
+    "glb": true,
+    "contour": 0
+  },
+  "GRD:Q23831971": {
+    "cca3": "GRD",
+    "qid": "Q23831971",
+    "nom": "cathédrale de l'Immaculée-Conception de Saint-Georges",
+    "coord": [
+      -61.752123,
+      12.053422
+    ],
+    "titre": "Cathedral of the Immaculate Conception",
+    "auteur": "Oreshin Artem",
+    "licence": "CC BY 4.0",
+    "page": "https://sketchfab.com/3d-models/cathedral-of-the-immaculate-conception-4e9ede8793034a9983d9379b56302085",
+    "glb": true,
+    "contour": 0
+  },
+  "HRV:Q391973": {
+    "cca3": "HRV",
+    "qid": "Q391973",
+    "nom": "cathédrale Saint-Jacques de Šibenik",
+    "coord": [
+      15.889166666667,
+      43.735555555556
+    ],
+    "titre": "Sibenik-cathedral-vray-fbx",
+    "auteur": "home films",
+    "licence": "CC BY 4.0",
+    "page": "https://sketchfab.com/3d-models/sibenik-cathedral-vray-fbx-7dae769f0321475f9ac8264d5d296ba6",
+    "glb": true,
+    "contour": 0
+  },
+  "IDN:Q42798": {
+    "cca3": "IDN",
+    "qid": "Q42798",
+    "nom": "Borobudur",
+    "coord": [
+      110.20384,
+      -7.60793
+    ],
+    "titre": "Borobudur temple",
+    "auteur": "giga",
+    "licence": "CC BY 4.0",
+    "page": "https://sketchfab.com/3d-models/borobudur-temple-84525b2dc4094057ab33e026eb961371",
     "glb": true,
     "contour": 0
   }

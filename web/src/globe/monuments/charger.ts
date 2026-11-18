@@ -4,8 +4,11 @@ import { decoder, type Maquette } from './fichier';
 import type { ModeleGlb } from './gltf';
 import { construire } from './papier';
 
-/** Pays qui ont une maquette : modèle libre importé (credits.json, 16/11) ou maquette écrite à la main (catalogue.ts). */
-export const PAYS_MAQUETTES = [...new Set([...Object.keys(credits), ...Object.keys(MAQUETTES)])];
+/**
+ * Pays qui ont une maquette : modèle libre importé (credits.json, 16/11) ou maquette écrite à la main (catalogue.ts). Les clés
+ * « CCA3:QID » de credits.json sont des monuments de plus (18/11, pour le mode Monument) : pas des pays.
+ */
+export const PAYS_MAQUETTES = [...new Set([...Object.keys(credits).filter((k) => /^[A-Z]{3}$/.test(k)), ...Object.keys(MAQUETTES)])];
 
 const lireUrl = async (url: string): Promise<ArrayBuffer> => {
   const r = await fetch(url);

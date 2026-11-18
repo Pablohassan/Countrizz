@@ -18,7 +18,8 @@ import { normaliser, palette, simplifier } from './lib/repeindre';
 /** `recolore` : teinte de la palette → teinte voulue (« #rrggbb ») ; `pli` : seuil des contours (degrés, monument.ts),
  * plus haut pour un modèle dense ; `contour` : leur épaisseur (px), plus fine pour un treillis. Relevés de terrain (Fuji, Pain de
  * Sucre) : `relief` exagère les hauteurs, `disque` ne garde que le disque central (part de la demi-largeur), sommet au milieu. */
-interface Source { titre: string; auteur: string; licence: string; page: string; glb?: string; sketchfab?: string; garder?: boolean; tourne: number; teintes?: number; budget?: number; recolore?: Record<string, string>; pli?: number; contour?: number; relief?: number; disque?: number }
+/** Clé « CCA3 » : le monument du pays (lieux.json) ; « CCA3:QID » : un monument de plus (18/11, jusqu'à trois par pays), avec `nom` et `coord`. */
+interface Source { titre: string; auteur: string; licence: string; page: string; glb?: string; sketchfab?: string; garder?: boolean; nom?: string; coord?: [number, number]; tourne: number; teintes?: number; budget?: number; recolore?: Record<string, string>; pli?: number; contour?: number; relief?: number; disque?: number }
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const CACHE = path.join(here, '.cache', 'modeles');
@@ -65,8 +66,10 @@ async function lienSketchfab(cca3: string, uid: string | undefined): Promise<str
   return j.glb.url;
 }
 
-const credits: Record<string, Pick<Source, 'titre' | 'auteur' | 'licence' | 'page' | 'pli' | 'contour'> & { glb?: true; tourne?: number }> = {};
-for (const [cca3, s] of Object.entries(sources)) {
+const credits: Record<string, Pick<Source, 'titre' | 'auteur' | 'licence' | 'page' | 'pli' | 'contour' | 'nom' | 'coord'> & { glb?: true; tourne?: number; cca3?: string; qid?: string }> = {};
+for (const [cle, s] of Object.entries(sources)) {
+  const [cca3, qid] = cle.split(':') as [string, string | undefined], nomFichier = cle.replace(':', '-');
+  const monument = qid ? { cca3, qid, nom: s.nom, coord: s.coord } : {};
   // cache par source (identifiant Sketchfab ou nom du fichier) : changer la source d'un pays relit le bon modèle
   const fichier = path.join(CACHE, `${s.sketchfab ?? path.basename(s.glb ?? cca3, '.glb')}.glb`);
   if (!existsSync(fichier)) {
@@ -78,10 +81,10 @@ for (const [cca3, s] of Object.entries(sources)) {
   const reglages = { ...(s.pli ? { pli: s.pli } : {}), ...(s.contour !== undefined ? { contour: s.contour } : {}) };
   if (s.garder) {
     const r = await optimiser(new Uint8Array(readFileSync(fichier)), s.budget ?? BUDGET_GLB);
-    writeFileSync(path.join(SORTIE, `${cca3}.glb`), r.glb);
-    rmSync(path.join(SORTIE, `${cca3}.bin`), { force: true });
-    credits[cca3] = { titre: s.titre, auteur: s.auteur, licence: s.licence, page: s.page, glb: true, ...(s.tourne ? { tourne: s.tourne } : {}), ...reglages };
-    console.log(`${cca3} : ${r.avant} triangles → ${r.apres}, ${r.glb.length} octets (gardé tel quel)`);
+    writeFileSync(path.join(SORTIE, `${nomFichier}.glb`), r.glb);
+    rmSync(path.join(SORTIE, `${nomFichier}.bin`), { force: true });
+    credits[cle] = { ...monument, titre: s.titre, auteur: s.auteur, licence: s.licence, page: s.page, glb: true, ...(s.tourne ? { tourne: s.tourne } : {}), ...reglages };
+    console.log(`${cle} : ${r.avant} triangles → ${r.apres}, ${r.glb.length} octets (gardé tel quel)`);
     continue;
   }
   const g = lireGlb(new Uint8Array(readFileSync(fichier)));
@@ -99,9 +102,9 @@ for (const [cca3, s] of Object.entries(sources)) {
   const simple = simplifier({ positions, couleurs }, s.budget ?? BUDGET);
   const p = normaliser(simple.positions, s.tourne);
   const buf = encoder({ positions: new Float32Array(p), couleurs: simple.couleurs });
-  writeFileSync(path.join(SORTIE, `${cca3}.bin`), new Uint8Array(buf));
-  rmSync(path.join(SORTIE, `${cca3}.glb`), { force: true });
-  credits[cca3] = { titre: s.titre, auteur: s.auteur, licence: s.licence, page: s.page, ...reglages };
-  console.log(`${cca3} : ${brut.couleurs.length} triangles → ${simple.couleurs.length}, ${new Set(simple.couleurs).size} teintes, ${buf.byteLength} octets`);
+  writeFileSync(path.join(SORTIE, `${nomFichier}.bin`), new Uint8Array(buf));
+  rmSync(path.join(SORTIE, `${nomFichier}.glb`), { force: true });
+  credits[cle] = { ...monument, titre: s.titre, auteur: s.auteur, licence: s.licence, page: s.page, ...reglages };
+  console.log(`${cle} : ${brut.couleurs.length} triangles → ${simple.couleurs.length}, ${new Set(simple.couleurs).size} teintes, ${buf.byteLength} octets`);
 }
 writeFileSync(CREDITS, `${JSON.stringify(credits, null, 2)}\n`);

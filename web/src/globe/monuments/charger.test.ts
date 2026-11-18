@@ -43,7 +43,7 @@ describe('modèles importés (public/monuments)', () => {
     expect(fichiers).toEqual(Object.entries(importes).map(([k, c]) => `${k}.${c.glb ? 'glb' : 'bin'}`).sort());
     for (const c of Object.values(importes)) {
       expect(c.auteur).toBeTruthy();
-      expect(c.licence).toMatch(/^(CC BY [34]\.0|CC0 1\.0)$/);
+      expect(c.licence).toMatch(/^(CC BY [34]\.0|CC BY-SA 4\.0|CC0 1\.0)$/);
       expect(c.page).toMatch(/^https:\/\//);
     }
   });

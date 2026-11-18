@@ -126,5 +126,61 @@
     "page": "https://sketchfab.com/3d-models/pyramid-20-99f974856bf0444994bbe080fe9151a6",
     "glb": true,
     "contour": 0
+  },
+  "BIH": {
+    "titre": "Mostar - Old Bridge (Stari Most) (Scaniverse)",
+    "auteur": "JFN",
+    "licence": "CC BY 4.0",
+    "page": "https://sketchfab.com/3d-models/mostar-old-bridge-stari-most-scaniverse-b45f6301c8104050accbab133c572c50",
+    "glb": true,
+    "contour": 0
+  },
+  "HUN": {
+    "titre": "Hungarian Parliament Building WIP",
+    "auteur": "Ákos",
+    "licence": "CC BY 4.0",
+    "page": "https://sketchfab.com/3d-models/hungarian-parliament-building-wip-ec4f9f1cc8b1433498009fc7df151ecc",
+    "glb": true,
+    "contour": 0
+  },
+  "FIN": {
+    "titre": "helsinki cathedral",
+    "auteur": "Kwin Heikoop",
+    "licence": "CC BY 4.0",
+    "page": "https://sketchfab.com/3d-models/helsinki-cathedral-c65fcebf411a4dfb91ae162701dbcf66",
+    "glb": true,
+    "contour": 0
+  },
+  "ROU": {
+    "titre": "Bran Castle - Romania",
+    "auteur": "VibrantNebula",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://sketchfab.com/3d-models/bran-castle-romania-b90f2e25cfbd47ae9487e7db5a985abb",
+    "glb": true,
+    "contour": 0
+  },
+  "IRQ": {
+    "titre": "Ziggurat",
+    "auteur": "History Builds",
+    "licence": "CC BY 4.0",
+    "page": "https://sketchfab.com/3d-models/ziggurat-f2ffb4bd5200400eac37fbce5c010ef0",
+    "glb": true,
+    "contour": 0
+  },
+  "NPL": {
+    "titre": "Boudhanath Temple Nepal",
+    "auteur": "Shadow",
+    "licence": "CC BY 4.0",
+    "page": "https://sketchfab.com/3d-models/boudhanath-temple-nepal-39d450564b0f43998af8a28b845a2d34",
+    "glb": true,
+    "contour": 0
+  },
+  "CRI": {
+    "titre": "Volcan Arenal",
+    "auteur": "Crea",
+    "licence": "CC BY 4.0",
+    "page": "https://sketchfab.com/3d-models/volcan-arenal-435fcee13afa445aa3578b83b13a3ccb",
+    "glb": true,
+    "contour": 0
   }
 }

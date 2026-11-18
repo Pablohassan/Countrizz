@@ -57,6 +57,16 @@ describe('modèles importés (public/monuments)', () => {
     expect(PAYS_MAQUETTES.every((p) => /^[A-Z]{3}$/.test(p))).toBe(true);
   });
 
+  it('modèle peint d\'après une photo (importer-modeles.ts, `peint`) : la photo est créditée, le modèle d\'origine aussi', () => {
+    const peints = Object.values(importes as Record<string, { photo?: { auteur: string; licence: string; page: string }; licenceModele?: string }>).filter((c) => c.photo);
+    for (const c of peints) {
+      expect(c.photo!.auteur).toBeTruthy();
+      expect(c.photo!.licence).toMatch(/^(CC BY(-SA)? [34]\.0|CC0 1\.0)$/);
+      expect(c.photo!.page).toMatch(/^https:\/\//);
+      expect(c.licenceModele).toBeTruthy();
+    }
+  });
+
   // un modèle gardé tel quel se télécharge à la révélation, sur le réseau du téléphone : 1,2 Mo au plus
   for (const [pays, c] of Object.entries(importes).filter(([, c]) => c.glb)) {
     it(`${pays} : .glb de 1,2 Mo au plus`, () => {

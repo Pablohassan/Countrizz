@@ -24,11 +24,18 @@ import { normaliser, palette, simplifier } from './lib/repeindre';
  * que meshoptimizer ne réduit pas (pièces nombreuses : Alexandre-Nevski, Prambanan) ; `texture` : côté maximal des textures (px).
  * Pas pour la photogrammétrie dense : Decimate y fait des trous (cathédrale de Cologne, armée de terre cuite, 18/11).
  */
+/**
+ * `peint` (18/11) : modèle sans texture peint d'après une photo par le skill texturer-modele-3d (StableGen + Fibo 2.0 sur la
+ * Spark A), sa sortie copiée dans `.cache/peints/<clé>.glb` ; pas de téléchargement. `photo` : attribution de la photo de
+ * référence ; `licence` : celle du modèle publié (photo CC BY-SA → CC BY-SA 4.0). Cache absent : le .glb publié est gardé.
+ */
+interface Peint { photo: { auteur: string; licence: string; page: string }; licence: string }
 /** Clé « CCA3 » : le monument du pays (lieux.json) ; « CCA3:QID » : un monument de plus (18/11, jusqu'à trois par pays), avec `nom` et `coord`. */
-interface Source { titre: string; auteur: string; licence: string; page: string; glb?: string; sketchfab?: string; garder?: boolean; blender?: number; texture?: number; nom?: string; coord?: [number, number]; tourne: number; teintes?: number; budget?: number; recolore?: Record<string, string>; pli?: number; contour?: number; relief?: number; disque?: number }
+interface Source { titre: string; auteur: string; licence: string; page: string; glb?: string; sketchfab?: string; garder?: boolean; peint?: Peint; blender?: number; texture?: number; nom?: string; coord?: [number, number]; tourne: number; teintes?: number; budget?: number; recolore?: Record<string, string>; pli?: number; contour?: number; relief?: number; disque?: number }
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const CACHE = path.join(here, '.cache', 'modeles');
+const PEINTS = path.join(here, '.cache', 'peints');
 const SORTIE = path.join(here, '..', '..', 'public', 'monuments');
 const CREDITS = path.join(here, '..', '..', 'src', 'globe', 'monuments', 'credits.json');
 /** Plafond des maquettes (catalogue.test.ts : moins de 3 000 triangles), avec de la marge ; modèles gardés : `BUDGET_GLB`. */
@@ -73,10 +80,22 @@ async function lienSketchfab(cca3: string, uid: string | undefined): Promise<str
   return j.glb.url;
 }
 
-const credits: Record<string, Pick<Source, 'titre' | 'auteur' | 'licence' | 'page' | 'pli' | 'contour' | 'nom' | 'coord'> & { glb?: true; tourne?: number; cca3?: string; qid?: string }> = {};
+const credits: Record<string, Pick<Source, 'titre' | 'auteur' | 'licence' | 'page' | 'pli' | 'contour' | 'nom' | 'coord'> & { glb?: true; tourne?: number; cca3?: string; qid?: string; licenceModele?: string; photo?: Peint['photo'] }> = {};
 for (const [cle, s] of Object.entries(sources)) {
   const [cca3, qid] = cle.split(':') as [string, string | undefined], nomFichier = cle.replace(':', '-');
   const monument = qid ? { cca3, qid, nom: s.nom, coord: s.coord } : {};
+  if (s.peint) {
+    const source = path.join(PEINTS, `${nomFichier}.glb`), publie = path.join(SORTIE, `${nomFichier}.glb`);
+    if (existsSync(source)) {
+      const r = await optimiser(new Uint8Array(readFileSync(source)), s.budget ?? BUDGET_GLB, s.texture ?? 1024, { peint: true });
+      writeFileSync(publie, r.glb);
+      console.log(`${cle} : ${r.avant} triangles → ${r.apres}, ${r.glb.length} octets (peint)`);
+    } else if (existsSync(publie)) console.log(`${cle} : ${source} absent, .glb publié gardé`);
+    else throw new Error(`${cle} : ni ${source} ni .glb publié — le peindre avec le skill texturer-modele-3d`);
+    rmSync(path.join(SORTIE, `${nomFichier}.bin`), { force: true });
+    credits[cle] = { ...monument, titre: s.titre, auteur: s.auteur, licence: s.peint.licence, licenceModele: s.licence, page: s.page, photo: s.peint.photo, glb: true, ...(s.tourne ? { tourne: s.tourne } : {}), ...(s.pli ? { pli: s.pli } : {}), ...(s.contour !== undefined ? { contour: s.contour } : {}) };
+    continue;
+  }
   // cache par source (identifiant Sketchfab ou nom du fichier) : changer la source d'un pays relit le bon modèle
   const fichier = path.join(CACHE, `${s.sketchfab ?? path.basename(s.glb ?? cca3, '.glb')}.glb`);
   if (!existsSync(fichier)) {

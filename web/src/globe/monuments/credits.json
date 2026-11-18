@@ -138,8 +138,14 @@
   "HUN": {
     "titre": "Hungarian Parliament Building WIP",
     "auteur": "Ákos",
-    "licence": "CC BY 4.0",
+    "licence": "CC BY-SA 4.0",
+    "licenceModele": "CC BY 4.0",
     "page": "https://sketchfab.com/3d-models/hungarian-parliament-building-wip-ec4f9f1cc8b1433498009fc7df151ecc",
+    "photo": {
+      "auteur": "Dirk Beyer",
+      "licence": "CC BY-SA 3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Budapest_Parliament_4604.JPG"
+    },
     "glb": true,
     "contour": 0
   },
@@ -797,6 +803,28 @@
     "licence": "CC BY 4.0",
     "page": "https://sketchfab.com/3d-models/angkor-wat-be70b89f9c264fc19d63dca2ae78b224",
     "glb": true,
+    "contour": 0
+  },
+  "ESP:Q48435": {
+    "cca3": "ESP",
+    "qid": "Q48435",
+    "nom": "Sagrada Família",
+    "coord": [
+      2.17433,
+      41.40369
+    ],
+    "titre": "Sagrada Familia - Barcelona - Catalonia",
+    "auteur": "nelcats",
+    "licence": "CC BY-SA 4.0",
+    "licenceModele": "CC BY-SA",
+    "page": "https://www.thingiverse.com/thing:505726",
+    "photo": {
+      "auteur": "Bernard Gagnon",
+      "licence": "CC BY-SA 3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Sagrada_Familia_03.jpg"
+    },
+    "glb": true,
+    "tourne": 90,
     "contour": 0
   }
 }

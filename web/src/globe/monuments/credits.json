@@ -482,5 +482,73 @@
     "page": "https://sketchfab.com/3d-models/borobudur-temple-84525b2dc4094057ab33e026eb961371",
     "glb": true,
     "contour": 0
+  },
+  "BEL:Q180901": {
+    "cca3": "BEL",
+    "qid": "Q180901",
+    "nom": "Atomium",
+    "coord": [
+      4.3413888888889,
+      50.895
+    ],
+    "titre": "Atomium",
+    "auteur": "Viddalm",
+    "licence": "CC BY 4.0",
+    "page": "https://sketchfab.com/3d-models/atomium-333d8073ebe949909428c0b9cef02425",
+    "glb": true,
+    "contour": 0
+  },
+  "ARM:Q684072": {
+    "cca3": "ARM",
+    "qid": "Q684072",
+    "nom": "temple de Garni",
+    "coord": [
+      44.729,
+      40.112
+    ],
+    "titre": "Temple of Garni",
+    "auteur": "Sfoyarbide",
+    "licence": "CC BY 4.0",
+    "page": "https://sketchfab.com/3d-models/temple-of-garni-555f4888d6a64a5fbe904b96eda56106",
+    "glb": true,
+    "contour": 0
+  },
+  "BGR": {
+    "titre": "Alexander Nevsky Cathedral – Sofia",
+    "auteur": "Dimitar Ignatov",
+    "licence": "CC BY 4.0",
+    "page": "https://sketchfab.com/3d-models/alexander-nevsky-cathedral-sofia-d46c08dacb074203bb629503e7025292",
+    "glb": true,
+    "contour": 0
+  },
+  "IDN:Q47721": {
+    "cca3": "IDN",
+    "qid": "Q47721",
+    "nom": "temple de Prambanan",
+    "coord": [
+      110.49122,
+      -7.752
+    ],
+    "titre": "Candi Prambanan low poly",
+    "auteur": "imanboer",
+    "licence": "CC BY 4.0",
+    "page": "https://sketchfab.com/3d-models/candi-prambanan-low-poly-cdd1b1ad94044be58d5fff6ae2485b37",
+    "glb": true,
+    "contour": 0
+  },
+  "CPV:Q464913": {
+    "cca3": "CPV",
+    "qid": "Q464913",
+    "nom": "Cidade Velha",
+    "coord": [
+      -23.604166666667,
+      14.916666666667
+    ],
+    "titre": "Torre de Menagem - Guarda",
+    "auteur": "marcopitt11",
+    "licence": "CC BY 4.0",
+    "page": "https://sketchfab.com/3d-models/torre-de-menagem-guarda-32919457c2814c1d9680d25b07fab52e",
+    "glb": true,
+    "contour": 0
   }
 }

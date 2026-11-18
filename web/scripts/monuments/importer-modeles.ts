@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -18,8 +19,13 @@ import { normaliser, palette, simplifier } from './lib/repeindre';
 /** `recolore` : teinte de la palette → teinte voulue (« #rrggbb ») ; `pli` : seuil des contours (degrés, monument.ts),
  * plus haut pour un modèle dense ; `contour` : leur épaisseur (px), plus fine pour un treillis. Relevés de terrain (Fuji, Pain de
  * Sucre) : `relief` exagère les hauteurs, `disque` ne garde que le disque central (part de la demi-largeur), sommet au milieu. */
+/**
+ * `blender` : triangles visés par un Decimate dans Blender (blender/decimer.py, en arrière-plan) avant l'allègement, pour un modèle
+ * que meshoptimizer ne réduit pas (pièces nombreuses : Alexandre-Nevski, Prambanan) ; `texture` : côté maximal des textures (px).
+ * Pas pour la photogrammétrie dense : Decimate y fait des trous (cathédrale de Cologne, armée de terre cuite, 18/11).
+ */
 /** Clé « CCA3 » : le monument du pays (lieux.json) ; « CCA3:QID » : un monument de plus (18/11, jusqu'à trois par pays), avec `nom` et `coord`. */
-interface Source { titre: string; auteur: string; licence: string; page: string; glb?: string; sketchfab?: string; garder?: boolean; nom?: string; coord?: [number, number]; tourne: number; teintes?: number; budget?: number; recolore?: Record<string, string>; pli?: number; contour?: number; relief?: number; disque?: number }
+interface Source { titre: string; auteur: string; licence: string; page: string; glb?: string; sketchfab?: string; garder?: boolean; blender?: number; texture?: number; nom?: string; coord?: [number, number]; tourne: number; teintes?: number; budget?: number; recolore?: Record<string, string>; pli?: number; contour?: number; relief?: number; disque?: number }
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const CACHE = path.join(here, '.cache', 'modeles');
@@ -27,6 +33,7 @@ const SORTIE = path.join(here, '..', '..', 'public', 'monuments');
 const CREDITS = path.join(here, '..', '..', 'src', 'globe', 'monuments', 'credits.json');
 /** Plafond des maquettes (catalogue.test.ts : moins de 3 000 triangles), avec de la marge ; modèles gardés : `BUDGET_GLB`. */
 const BUDGET = 2500, BUDGET_GLB = 25000;
+const BLENDER = process.env.BLENDER ?? '/Applications/Blender 5.3.app/Contents/MacOS/Blender';
 const TEINTES = 6;
 
 const sources = JSON.parse(readFileSync(path.join(here, 'modeles.json'), 'utf8')) as Record<string, Source>;
@@ -80,7 +87,12 @@ for (const [cle, s] of Object.entries(sources)) {
   }
   const reglages = { ...(s.pli ? { pli: s.pli } : {}), ...(s.contour !== undefined ? { contour: s.contour } : {}) };
   if (s.garder) {
-    const r = await optimiser(new Uint8Array(readFileSync(fichier)), s.budget ?? BUDGET_GLB);
+    let source = fichier;
+    if (s.blender) {
+      source = path.join(CACHE, `${nomFichier}.blender.glb`);
+      execFileSync(BLENDER, ['--background', '--factory-startup', '--python', path.join(here, 'blender', 'decimer.py'), '--', fichier, source, String(s.blender)], { stdio: 'ignore' });
+    }
+    const r = await optimiser(new Uint8Array(readFileSync(source)), s.budget ?? (s.blender ? s.blender : BUDGET_GLB), s.texture ?? 1024);
     writeFileSync(path.join(SORTIE, `${nomFichier}.glb`), r.glb);
     rmSync(path.join(SORTIE, `${nomFichier}.bin`), { force: true });
     credits[cle] = { ...monument, titre: s.titre, auteur: s.auteur, licence: s.licence, page: s.page, glb: true, ...(s.tourne ? { tourne: s.tourne } : {}), ...reglages };

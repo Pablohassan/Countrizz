@@ -1005,5 +1005,47 @@
     },
     "glb": true,
     "contour": 0
+  },
+  "AUS:Q45178": {
+    "cca3": "AUS",
+    "qid": "Q45178",
+    "nom": "opéra de Sydney",
+    "coord": [
+      151.2149,
+      -33.85706
+    ],
+    "titre": "Sydney Opera House",
+    "auteur": "Nickardiamond",
+    "licence": "CC BY-SA 4.0",
+    "licenceModele": "CC BY 4.0",
+    "page": "https://sketchfab.com/3d-models/317b2d540f0a4f7e8d87dd3b0372712d",
+    "photo": {
+      "auteur": "W. Bulach",
+      "licence": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:00_1375_Sydney_Opera_House_(Australia).jpg"
+    },
+    "glb": true,
+    "contour": 0
+  },
+  "CAN:Q134883": {
+    "cca3": "CAN",
+    "qid": "Q134883",
+    "nom": "tour CN",
+    "coord": [
+      -79.38715,
+      43.64275
+    ],
+    "titre": "CN Tower",
+    "auteur": "nidhi3ds.",
+    "licence": "CC BY-SA 4.0",
+    "licenceModele": "CC BY 4.0",
+    "page": "https://sketchfab.com/3d-models/1752edd3d0294aac8c823c5b36d20a0a",
+    "photo": {
+      "auteur": "Chris Woodrich",
+      "licence": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:CN_Tower_from_Puente_de_Luz,_Toronto,_Ontario,_2025-08-25_01.jpg"
+    },
+    "glb": true,
+    "contour": 0
   }
 }

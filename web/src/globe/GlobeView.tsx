@@ -41,7 +41,7 @@ extend(THREE as unknown as Parameters<typeof extend>[0]);
  */
 export { createHomePlane, ESCALES, markGeometry } from './plane/plane';
 export { createMonument } from './monuments/monument';
-export { chargerMaquette } from './monuments/charger';
+export { chargerMaquette, tirerMonument } from './monuments/charger';
 
 export interface GlobeHandle {
   /** Vole vers le pays : `durationMs` (le 3-2-1 s'y règle) ; `arrived` à true à l'arrivée, false si remplacé. */

@@ -12,11 +12,13 @@ export function useMonument(globe: RefObject<GlobeHandle | null>, state: GameSta
   useEffect(() => {
     if (!on || !cca3) return;
     let alive = true, fermer: (() => number) | null = null, off: (() => void) | null = null;
-    void import('../globe/GlobeView').then(async ({ chargerMaquette, createMonument }) => {
-      const maquette = await chargerMaquette(cca3);
+    void import('../globe/GlobeView').then(async ({ chargerMaquette, createMonument, tirerMonument }) => {
+      // un des monuments du pays, tiré à chaque révélation (test des 75 monuments, 20/11)
+      const cle = tirerMonument(cca3);
+      const maquette = cle ? await chargerMaquette(cle) : null;
       if (!alive || !globe.current || !maquette) return;
       const reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const m = createMonument(cca3, maquette, reduit ? { still: (70 * Math.PI) / 180 } : {});
+      const m = createMonument(cle!, maquette, reduit ? { still: (70 * Math.PI) / 180 } : {});
       if (!m) return;
       off = globe.current.mount(m);
       fermer = m.fermer;

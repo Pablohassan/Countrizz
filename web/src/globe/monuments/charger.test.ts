@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { chargerMaquette, PAYS_MAQUETTES } from './charger';
+import { chargerMaquette, lieuDe, monumentsDe, PAYS_MAQUETTES, tirerMonument } from './charger';
 import credits from './credits.json';
 import { decoder, encoder, type Maquette } from './fichier';
 import { LARGEUR } from './papier';
@@ -32,6 +32,38 @@ describe('chargement d\'une maquette', () => {
 
   it('pays sans maquette : null', async () => {
     expect(await chargerMaquette('XXX', () => { throw new Error('rien à lire'); })).toBeNull();
+  });
+
+  it('monument de plus (« CCA3:QID ») : chargé à /monuments/<CCA3>-<QID>.glb', async () => {
+    const lus: string[] = [];
+    await chargerMaquette('ESP:Q48435', () => { throw new Error('pas de .bin'); }, { 'ESP:Q48435': { glb: true } }, async (url) => { lus.push(url); return {} as never; });
+    expect(lus).toEqual(['/monuments/ESP-Q48435.glb']);
+  });
+});
+
+describe('plusieurs monuments par pays (test des 75, 20/11)', () => {
+  const importes = { FRA: { glb: true }, 'FRA:Q1': { glb: true }, 'FRA:Q2': { glb: true }, 'ESP:Q3': { glb: true, nom: 'Sagrada', coord: [2.17, 41.4] } };
+
+  it('les monuments d\'un pays : le principal (importé ou du catalogue) puis ceux en plus ; aucun pour un pays sans rien', () => {
+    expect(monumentsDe('FRA', importes)).toEqual(['FRA', 'FRA:Q1', 'FRA:Q2']);
+    expect(monumentsDe('ESP', importes)).toEqual(['ESP:Q3']);
+    expect(monumentsDe('USA', importes)).toEqual(['USA']);
+    expect(monumentsDe('XXX', importes)).toEqual([]);
+  });
+
+  it('tirage : chaque monument du pays peut sortir, selon le hasard donné', () => {
+    expect([0, 0.4, 0.9].map((r) => tirerMonument('FRA', () => r, importes))).toEqual(['FRA', 'FRA:Q1', 'FRA:Q2']);
+    expect(tirerMonument('XXX', () => 0.5, importes)).toBeNull();
+  });
+
+  it('lieu : un monument de plus prend son nom et sa position dans les crédits ; le principal, dans lieux.json', () => {
+    expect(lieuDe('ESP:Q3', importes)).toEqual({ nom: 'Sagrada', coord: [2.17, 41.4] });
+    expect(lieuDe('FRA', importes)?.coord).toHaveLength(2);
+  });
+
+  it('les pays qui n\'ont que des monuments en plus sont demandés aussi avec ?monuments', () => {
+    const seuls = [...new Set(Object.keys(credits).filter((k) => k.includes(':')).map((k) => k.slice(0, 3)))];
+    expect(seuls.filter((p) => !PAYS_MAQUETTES.includes(p))).toEqual([]);
   });
 });
 

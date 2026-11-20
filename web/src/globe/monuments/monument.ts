@@ -9,14 +9,14 @@ import type { Accessory, AccessoryContext, AccessoryFrame, AccessoryInstance } f
 import { BlendedLineMaterial } from '../lines';
 import { TOON } from '../plane/paper';
 import { LIFT_MAX, liftFactor } from '../relief';
-import lieux from './lieux.json';
+import { lieuDe } from './charger';
 import type { Maquette } from './fichier';
 import { habillerGlb, type ModeleGlb } from './gltf';
 import { deploiement, MONUMENT, recadrage, repere, solSous, tailleMonde } from './pose';
 
 /** Monument monté sur le globe à la révélation (pilote du 08/11) ; `fermer` le replie, avant son retrait. */
 export interface Monument extends Accessory {
-  /** Nom de l'élément (lieux.json). */
+  /** Nom de l'élément (lieux.json, ou crédits pour un monument en plus). */
   nom: string;
   /** Replie la maquette ; rend la durée du repli (ms), après laquelle la retirer. */
   fermer(): number;
@@ -44,12 +44,12 @@ function toon(albedo: Node<'vec3'>, sun: Node<'vec3'>): Node<'vec3'> {
 }
 
 /**
- * Maquette du monument de `cca3` (`m` : charger.ts ; en papier, ou modèle libre gardé tel quel), à sa position (lieux.json) ;
+ * Maquette du monument `cca3` (« CCA3 » ou « CCA3:QID » ; `m` : charger.ts ; en papier, ou modèle libre gardé tel quel), à sa position (`lieuDe`) ;
  * `null` sans position. Elle se déplie
  * à sa première image (pose.ts), garde une taille fixe à l'écran, et se replie sur `fermer()`.
  */
 export function createMonument(cca3: string, m: Maquette | ModeleGlb, options: MonumentOptions = {}): Monument | null {
-  const lieu = (lieux as Record<string, { nom: string; coord: number[] | null }>)[cca3];
+  const lieu = lieuDe(cca3);
   if (!lieu?.coord) return null;
   const g = toVec([lieu.coord[0]!, lieu.coord[1]!]);
   let depuis: number | null = null, repli: number | null = null, dernier = 0;

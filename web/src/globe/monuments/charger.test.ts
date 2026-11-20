@@ -61,8 +61,8 @@ describe('modèles importés (public/monuments)', () => {
     const peints = Object.values(importes as Record<string, { photo?: { auteur: string; licence: string; page: string }; licenceModele?: string }>).filter((c) => c.photo);
     for (const c of peints) {
       expect(c.photo!.auteur).toBeTruthy();
-      // versions 2.0 à 4.0, éventuellement adaptées à un pays (« CC BY-SA 3.0 de ») : toutes exigent l'attribution
-      expect(c.photo!.licence).toMatch(/^(CC BY(-SA)? [234]\.0( [a-z]{2})?|CC0 1\.0)$/);
+      // versions 2.0 à 4.0 (2.5 comprise), éventuellement adaptées à un pays (« CC BY-SA 3.0 de »), ou domaine public
+      expect(c.photo!.licence).toMatch(/^(CC BY(-SA)? [234]\.[05]( [a-z]{2})?|CC0 1\.0|Public domain)$/);
       expect(c.photo!.page).toMatch(/^https:\/\//);
       expect(c.licenceModele).toBeTruthy();
     }

@@ -886,5 +886,124 @@
     "glb": true,
     "tourne": 90,
     "contour": 0
+  },
+  "DEU:Q4176": {
+    "cca3": "DEU",
+    "qid": "Q4176",
+    "nom": "cathédrale de Cologne",
+    "coord": [
+      6.95833,
+      50.94139
+    ],
+    "titre": "Cologne Cathedral",
+    "auteur": "shahriyarshahrabi",
+    "licence": "CC BY-SA 4.0",
+    "licenceModele": "CC BY 4.0",
+    "page": "https://sketchfab.com/3d-models/200bac005a2e42458e64060d9719cd06",
+    "photo": {
+      "auteur": "Thomas Wolf, www.foto-tw.de",
+      "licence": "CC BY-SA 3.0 de",
+      "page": "https://commons.wikimedia.org/wiki/File:K%C3%B6lner_Dom_von_Osten.jpg"
+    },
+    "glb": true,
+    "contour": 0
+  },
+  "PRT": {
+    "titre": "LissabonTower",
+    "auteur": "leesersjark",
+    "licence": "CC BY-SA 4.0",
+    "licenceModele": "CC BY 4.0",
+    "page": "https://sketchfab.com/3d-models/c638c3c2d0ec4e7faf92acb3f1aa30d5",
+    "photo": {
+      "auteur": "Rehman Abubakr",
+      "licence": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Belem_Tower_-_April_2019_(2).jpg"
+    },
+    "glb": true,
+    "contour": 0
+  },
+  "SYR:Q5747": {
+    "cca3": "SYR",
+    "qid": "Q5747",
+    "nom": "arc monumental de Palmyre",
+    "coord": [
+      38.26979,
+      34.55038
+    ],
+    "titre": "Palmyra's Arch of Triumph, Trafalgar Sq, London",
+    "auteur": "nebulousflynn",
+    "licence": "CC BY-SA 4.0",
+    "licenceModele": "CC BY 4.0",
+    "page": "https://sketchfab.com/3d-models/573c9943d0bd467a98422829ccd8863b",
+    "photo": {
+      "auteur": "Jerzy Strzelecki",
+      "licence": "CC BY-SA 3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Palmyra_theater02(js).jpg"
+    },
+    "glb": true,
+    "contour": 0
+  },
+  "GBR:Q39671": {
+    "cca3": "GBR",
+    "qid": "Q39671",
+    "nom": "Stonehenge",
+    "coord": [
+      -1.82611,
+      51.17889
+    ],
+    "titre": "Stonehenge England - VR",
+    "auteur": "hermes3",
+    "licence": "CC BY-SA 4.0",
+    "licenceModele": "CC BY 4.0",
+    "page": "https://sketchfab.com/3d-models/7e7febabef2045a68755cc39c8c7c91f",
+    "photo": {
+      "auteur": "Stefan Kühn",
+      "licence": "CC BY-SA 3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Stonehenge_Total.jpg"
+    },
+    "glb": true,
+    "contour": 0
+  },
+  "ETH": {
+    "titre": "Lalibela",
+    "auteur": "kidus93",
+    "licence": "CC BY 4.0",
+    "licenceModele": "CC BY 4.0",
+    "page": "https://sketchfab.com/3d-models/b71e6de8a200440398e8f202e3ab0a62",
+    "photo": {
+      "auteur": "Sailko",
+      "licence": "CC BY 3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Lalibela,_san_giorgio,_esterno_07.jpg"
+    },
+    "glb": true,
+    "contour": 0
+  },
+  "MAR": {
+    "titre": "Marrakech minaret tower",
+    "auteur": "333DDD-oficial",
+    "licence": "CC BY-SA 4.0",
+    "licenceModele": "CC BY 4.0",
+    "page": "https://sketchfab.com/3d-models/b70c5c9ad1ab4ebfab108e02b5e165be",
+    "photo": {
+      "auteur": "Baca12",
+      "licence": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Mosqu%C3%A9e_de_la_Koutoubia_-_marakesh.jpg"
+    },
+    "glb": true,
+    "contour": 0
+  },
+  "PAK": {
+    "titre": "Badshahi_mosque",
+    "auteur": "tourisminpakistan",
+    "licence": "CC BY-SA 4.0",
+    "licenceModele": "CC BY 4.0",
+    "page": "https://sketchfab.com/3d-models/badshahi-mosque-0a8593dd909e4e42b68d34b914f83fca",
+    "photo": {
+      "auteur": "Ali Imran",
+      "licence": "CC BY-SA 2.5",
+      "page": "https://commons.wikimedia.org/wiki/File:Badshahi_Mosque_July_1_2005_pic32_by_Ali_Imran_(1).jpg"
+    },
+    "glb": true,
+    "contour": 0
   }
 }

@@ -4,7 +4,7 @@
 
 **Classement** : nombre de Wikipédias (langues) qui ont un article sur l'élément retenu pour le pays (Wikidata `wbgetentities`, `props=sitelinks`, sites d'autres projets exclus : Commons, Species, Wikidata, Abstract Wikipedia…), le 18/11 ; c'est un indicateur de notoriété, pas un jugement. **Nom à chercher** : la requête anglaise de `choix.json`. **Statut** : droit d'auteur français simplifié (`lib/statut.ts`).
 
-**Ce qui fait un bon modèle** (leçons du 16 au 18/11) : le monument entier, seul, sans texte qui donne la réponse ; licence CC BY, CC BY-SA ou CC0 (pas NC, pas ND) ; un `.glb` qui tombe sous 1,2 Mo après allègement (`npm run monuments:modeles`). Les relevés de terrain (montagnes, chutes) sont souvent plats et illisibles : un diorama (comme le Fuji ou le mont Cook) marche mieux.
+**Ce qui fait un bon modèle** (leçons du 16 au 18/11) : le monument entier, seul, sans texte qui donne la réponse ; licence CC BY, CC BY-SA, CC0, ou NC (CC BY-NC, BY-NC-SA : acceptées le 19/11 tant que l'application n'est pas vendue) — jamais ND ; Thingiverse autorisé (19/11) ; un `.glb` qui tombe sous 1,2 Mo après allègement (`npm run monuments:modeles`). Les relevés de terrain (montagnes, chutes) sont souvent plats et illisibles : un diorama (comme le Fuji ou le mont Cook) marche mieux.
 
 | # | Pays | Élément | Nom à chercher | Type | Langues | Statut | Recherche Sketchfab |
 |---|---|---|---|---|---|---|---|

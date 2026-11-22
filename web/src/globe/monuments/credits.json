@@ -66,8 +66,14 @@
   "IND": {
     "titre": "TAJ MAHAL",
     "auteur": "THE  CUBE  GUY",
-    "licence": "CC BY 4.0",
+    "licence": "CC BY-SA 4.0",
+    "licenceModele": "CC BY 4.0",
     "page": "https://sketchfab.com/3d-models/taj-mahal-c8eb2e89098746898b94f0b556ecdefe",
+    "photo": {
+      "auteur": "Yann; edited by Jim Carter",
+      "licence": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_(Edited).jpeg"
+    },
     "glb": true,
     "contour": 0
   },
@@ -86,10 +92,16 @@
     "contour": 0
   },
   "TUR": {
-    "titre": "Hagia Sophia, Istanbul (night lit)",
-    "auteur": "Dimiter",
-    "licence": "CC BY 4.0",
-    "page": "https://sketchfab.com/3d-models/hagia-sophia-istanbul-night-lit-c3ee6981681940b197205bbd039a9132",
+    "titre": "Hagia Sophia",
+    "auteur": "The_Dark_Knight",
+    "licence": "CC BY-SA 4.0",
+    "licenceModele": "CC BY-SA",
+    "page": "https://www.thingiverse.com/thing:1459005",
+    "photo": {
+      "auteur": "Arild Vågen",
+      "licence": "CC BY-SA 3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Hagia_Sophia_Mars_2013.jpg"
+    },
     "glb": true,
     "contour": 0
   },
@@ -118,10 +130,10 @@
     "contour": 0
   },
   "IRN": {
-    "titre": "Persian Lamassu Gates of All Nations Persepolis",
-    "auteur": "Shahriar Shahrabi",
+    "titre": "Persian Column",
+    "auteur": "MohammadRajabloo",
     "licence": "CC BY 4.0",
-    "page": "https://sketchfab.com/3d-models/persian-lamassu-gates-of-all-nations-persepolis-ffc567af93da4c208664194f50b3e71a",
+    "page": "https://sketchfab.com/3d-models/persian-column-07fc9264fa024bceafcfdf7406949188",
     "glb": true,
     "contour": 0
   },
@@ -134,10 +146,16 @@
     "contour": 0
   },
   "BIH": {
-    "titre": "Mostar - Old Bridge (Stari Most) (Scaniverse)",
-    "auteur": "JFN",
-    "licence": "CC BY 4.0",
-    "page": "https://sketchfab.com/3d-models/mostar-old-bridge-stari-most-scaniverse-b45f6301c8104050accbab133c572c50",
+    "titre": "the Old Bridge of Mostar",
+    "auteur": "ugurakgul",
+    "licence": "CC BY-SA 4.0",
+    "licenceModele": "CC BY",
+    "page": "https://www.thingiverse.com/thing:1072899",
+    "photo": {
+      "auteur": "Ramirez",
+      "licence": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Mostar_Old_Town_Panorama_2007.jpg"
+    },
     "glb": true,
     "contour": 0
   },
@@ -253,8 +271,14 @@
     ],
     "titre": "Sheikh Zayed Mosque",
     "auteur": "rizariyaz145",
-    "licence": "CC BY 4.0",
+    "licence": "CC BY-SA 4.0",
+    "licenceModele": "CC BY 4.0",
     "page": "https://sketchfab.com/3d-models/sheikh-zayed-mosque-67c1e0727de44c9082d5c8987e1ffb62",
+    "photo": {
+      "auteur": "Wikiemirati",
+      "licence": "CC BY-SA 4.0",
+      "page": "https://en.wikipedia.org/wiki/File:Sheikh_Zayed_Mosque_view.jpg"
+    },
     "glb": true,
     "contour": 0
   },
@@ -300,21 +324,6 @@
     "auteur": "zlonka",
     "licence": "CC BY 4.0",
     "page": "https://sketchfab.com/3d-models/gate-of-the-sun-tiwanaku-e7b6233d23174dc5a124683bc079768e",
-    "glb": true,
-    "contour": 0
-  },
-  "BRA:Q2844": {
-    "cca3": "BRA",
-    "qid": "Q2844",
-    "nom": "Congrès national (Brasilia)",
-    "coord": [
-      -47.882777777778,
-      -15.793888888889
-    ],
-    "titre": "Congresso Nacional",
-    "auteur": "arielguerreiro",
-    "licence": "CC BY 4.0",
-    "page": "https://sketchfab.com/3d-models/congresso-nacional-f6ec1c45d82142eda5d1dea95a5a759d",
     "glb": true,
     "contour": 0
   },
@@ -386,7 +395,13 @@
     "titre": "Pixel Neuschwanstein Castle (Low Poly)",
     "auteur": "iszologyak",
     "licence": "CC BY 4.0",
+    "licenceModele": "CC BY 4.0",
     "page": "https://sketchfab.com/3d-models/pixel-neuschwanstein-castle-low-poly-31550e3cbee34528b7260ff221bacdfa",
+    "photo": {
+      "auteur": "Wilfredor",
+      "licence": "CC0 1.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Neuschwanstein_Castle_2024-02.jpg"
+    },
     "glb": true,
     "contour": 0
   },
@@ -524,10 +539,16 @@
       110.20384,
       -7.60793
     ],
-    "titre": "Borobudur temple",
-    "auteur": "giga",
-    "licence": "CC BY 4.0",
-    "page": "https://sketchfab.com/3d-models/borobudur-temple-84525b2dc4094057ab33e026eb961371",
+    "titre": "Stupa Borobudur Temple",
+    "auteur": "vertic",
+    "licence": "CC BY-NC-SA 4.0",
+    "licenceModele": "CC BY-NC-SA",
+    "page": "https://www.thingiverse.com/thing:1014473",
+    "photo": {
+      "auteur": "CEphoto, Uwe Aranas",
+      "licence": "CC BY-SA 3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Borobudur-Temple-Park_Indonesia_Stupas-of-Borobudur-01.jpg"
+    },
     "glb": true,
     "contour": 0
   },
@@ -705,8 +726,14 @@
     ],
     "titre": "Faisal masjid",
     "auteur": "Abdulsalam1",
-    "licence": "CC BY 4.0",
+    "licence": "CC BY-SA 4.0",
+    "licenceModele": "CC BY 4.0",
     "page": "https://sketchfab.com/3d-models/faisal-masjid-0e3b64854ef44cadb8a1142759c9f5f6",
+    "photo": {
+      "auteur": "Ali Mujtaba",
+      "licence": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Ali_Mujtaba_WLM2015_FAISAL_MOSQUE_m_10.jpg"
+    },
     "glb": true,
     "contour": 0
   },
@@ -820,10 +847,16 @@
       134.69361111111112,
       34.839444444444446
     ],
-    "titre": "Himeji castle - Japan",
-    "auteur": "Titank",
-    "licence": "CC BY 4.0",
-    "page": "https://sketchfab.com/3d-models/himeji-castle-japan-879a1a1e88c34391aa38b682b7fff6b9",
+    "titre": "Himeji Castle and the Devil",
+    "auteur": "daikokuten",
+    "licence": "CC BY-SA 4.0",
+    "licenceModele": "CC BY",
+    "page": "https://www.thingiverse.com/thing:3742939",
+    "photo": {
+      "auteur": "_steffen",
+      "licence": "CC BY-SA 2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Himeji_Castle,_Hy%C5%8Dgo_Prefecture;_August_2018_(04).jpg"
+    },
     "glb": true,
     "contour": 0
   },
@@ -858,10 +891,10 @@
     "contour": 0
   },
   "KHM": {
-    "titre": "Angkor Wat",
-    "auteur": "333DDD",
+    "titre": "Angkor Wat temple in Cambodia.",
+    "auteur": "pangalvlogs",
     "licence": "CC BY 4.0",
-    "page": "https://sketchfab.com/3d-models/angkor-wat-be70b89f9c264fc19d63dca2ae78b224",
+    "page": "https://sketchfab.com/3d-models/angkor-wat-temple-in-cambodia-08965fc0fd7047bfaa1d05a68e7fc478",
     "glb": true,
     "contour": 0
   },
@@ -1045,6 +1078,116 @@
       "licence": "CC BY-SA 4.0",
       "page": "https://commons.wikimedia.org/wiki/File:CN_Tower_from_Puente_de_Luz,_Toronto,_Ontario,_2025-08-25_01.jpg"
     },
+    "glb": true,
+    "contour": 0
+  },
+  "GRC": {
+    "titre": "The Parthenon",
+    "auteur": "Shadowcraft_Designs",
+    "licence": "CC BY 4.0",
+    "licenceModele": "CC BY",
+    "page": "https://www.thingiverse.com/thing:3222773",
+    "photo": {
+      "auteur": "Steve Swayne",
+      "licence": "CC BY 2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:The_Parthenon_in_Athens.jpg"
+    },
+    "glb": true,
+    "contour": 0
+  },
+  "MMR": {
+    "titre": "ShweDagon Pagoda by Kyaw Lin Htet",
+    "auteur": "kaungkaung159",
+    "licence": "CC BY 4.0",
+    "page": "https://sketchfab.com/3d-models/shwedagon-pagoda-by-kyaw-lin-htet-ffca3e0400144a48aad10cd314364fd5",
+    "glb": true,
+    "contour": 0
+  },
+  "KWT": {
+    "titre": "Kuwait Tower",
+    "auteur": "ASRADesigning",
+    "licence": "CC BY 4.0",
+    "page": "https://sketchfab.com/3d-models/kuwait-tower-f10f1407389c4c9db6a5f61e35693047",
+    "glb": true,
+    "contour": 0
+  },
+  "BOL": {
+    "titre": "The Gate of the Sun",
+    "auteur": "AlbertGregl",
+    "licence": "CC BY 4.0",
+    "page": "https://sketchfab.com/3d-models/the-gate-of-the-sun-d577a51cf9dc41fe8c4483f7f9f9f752",
+    "glb": true,
+    "contour": 0
+  },
+  "BLR": {
+    "titre": "Mir castle, Belarus",
+    "auteur": "omegian",
+    "licence": "CC BY 4.0",
+    "page": "https://sketchfab.com/3d-models/mir-castle-belarus-11b6286ff1424ad3969aeef83aa7b21a",
+    "glb": true,
+    "contour": 0
+  },
+  "ISL": {
+    "titre": "Hallgrímskirkja",
+    "auteur": "OMpPot",
+    "licence": "CC BY-NC 4.0",
+    "licenceModele": "CC BY-NC 4.0",
+    "page": "https://sketchfab.com/3d-models/hallgrimskirkja-0ccdf6428af545f2adec1e11681572e5",
+    "photo": {
+      "auteur": "Steinninn",
+      "licence": "CC BY 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Hallgrimskirkja_mai_2026.jpg"
+    },
+    "glb": true,
+    "contour": 0
+  },
+  "NOR": {
+    "titre": "Borgund Stavkirke",
+    "auteur": "Snorri",
+    "licence": "CC BY-NC-SA 4.0",
+    "licenceModele": "CC BY-NC",
+    "page": "https://www.thingiverse.com/thing:1816873",
+    "photo": {
+      "auteur": "mendhak",
+      "licence": "CC BY-SA 2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:2018_Borgund_Stave_Church.jpg"
+    },
+    "glb": true,
+    "contour": 0
+  },
+  "PSE:Q172077": {
+    "cca3": "PSE",
+    "qid": "Q172077",
+    "nom": "Dôme du Rocher",
+    "coord": [
+      35.235277777778,
+      31.778055555556
+    ],
+    "titre": "Dôme du Rocher (modèle fait pour Countrizz, d’après les relevés de Dehio)",
+    "auteur": "Countrizz",
+    "licence": "CC BY-SA 4.0",
+    "licenceModele": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Exterior_of_the_Dome_of_the_Rock,_Jerusalem5.jpg",
+    "photo": {
+      "auteur": "Diego Delso",
+      "licence": "CC BY-SA 3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Exterior_of_the_Dome_of_the_Rock,_Jerusalem5.jpg"
+    },
+    "glb": true,
+    "contour": 0
+  },
+  "ESP:Q47476": {
+    "cca3": "ESP",
+    "qid": "Q47476",
+    "nom": "fontaine des Lions (Alhambra)",
+    "coord": [
+      -3.58821,
+      37.17634
+    ],
+    "titre": "Palacio de la Alhambra - Fuente",
+    "auteur": "EternalEchoesVR",
+    "licence": "CC BY 4.0",
+    "page": "https://sketchfab.com/3d-models/palacio-de-la-alhambra-fuente-b7bdacc4201347cfafe0e92c0b3f94c7",
     "glb": true,
     "contour": 0
   }

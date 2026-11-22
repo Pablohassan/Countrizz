@@ -25,13 +25,19 @@ import { normaliser, palette, simplifier } from './lib/repeindre';
  * Pas pour la photogrammétrie dense : Decimate y fait des trous (cathédrale de Cologne, armée de terre cuite, 18/11).
  */
 /**
+ * `retirer` (22/11) : noms des pièces glTF à supprimer (signature flottante de l'auteur) ; `coupe` [z, x0, x1, y0, y1] : sol
+ * coupé sous z, emprise gardée entre x0–x1 et y0–y1, en parts de l'emprise (terrain d'une photogrammétrie). Faits dans
+ * Blender (blender/preparer.py), avant `blender` ; `souder` : sommets confondus fusionnés dans le Decimate de `blender`, sans
+ * quoi il efface les pièces dont aucun triangle ne partage de sommet (deuxième tour du Koweït).
+ */
+/**
  * `peint` (18/11) : modèle sans texture peint d'après une photo par le skill texturer-modele-3d (StableGen + Fibo 2.0 sur la
  * Spark A), sa sortie copiée dans `.cache/peints/<clé>.glb` ; pas de téléchargement. `photo` : attribution de la photo de
  * référence ; `licence` : celle du modèle publié (photo CC BY-SA → CC BY-SA 4.0). Cache absent : le .glb publié est gardé.
  */
 interface Peint { photo: { auteur: string; licence: string; page: string }; licence: string }
 /** Clé « CCA3 » : le monument du pays (lieux.json) ; « CCA3:QID » : un monument de plus (18/11, jusqu'à trois par pays), avec `nom` et `coord`. */
-interface Source { titre: string; auteur: string; licence: string; page: string; glb?: string; sketchfab?: string; garder?: boolean; peint?: Peint; blender?: number; texture?: number; nom?: string; coord?: [number, number]; tourne: number; teintes?: number; budget?: number; recolore?: Record<string, string>; pli?: number; contour?: number; relief?: number; disque?: number }
+interface Source { titre: string; auteur: string; licence: string; page: string; glb?: string; sketchfab?: string; garder?: boolean; peint?: Peint; retirer?: string[]; coupe?: [number, number, number, number, number]; souder?: boolean; blender?: number; texture?: number; nom?: string; coord?: [number, number]; tourne: number; teintes?: number; budget?: number; recolore?: Record<string, string>; pli?: number; contour?: number; relief?: number; disque?: number }
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const CACHE = path.join(here, '.cache', 'modeles');
@@ -107,9 +113,15 @@ for (const [cle, s] of Object.entries(sources)) {
   const reglages = { ...(s.pli ? { pli: s.pli } : {}), ...(s.contour !== undefined ? { contour: s.contour } : {}) };
   if (s.garder) {
     let source = fichier;
+    if (s.retirer || s.coupe) {
+      const prepare = path.join(CACHE, `${nomFichier}.prepare.glb`);
+      execFileSync(BLENDER, ['--background', '--factory-startup', '--python', path.join(here, 'blender', 'preparer.py'), '--', source, prepare, JSON.stringify({ retirer: s.retirer ?? [], coupe: s.coupe ?? null })], { stdio: 'ignore' });
+      source = prepare;
+    }
     if (s.blender) {
-      source = path.join(CACHE, `${nomFichier}.blender.glb`);
-      execFileSync(BLENDER, ['--background', '--factory-startup', '--python', path.join(here, 'blender', 'decimer.py'), '--', fichier, source, String(s.blender)], { stdio: 'ignore' });
+      const allege = path.join(CACHE, `${nomFichier}.blender.glb`);
+      execFileSync(BLENDER, ['--background', '--factory-startup', '--python', path.join(here, 'blender', 'decimer.py'), '--', source, allege, String(s.blender), ...(s.souder ? ['souder'] : [])], { stdio: 'ignore' });
+      source = allege;
     }
     const r = await optimiser(new Uint8Array(readFileSync(source)), s.budget ?? (s.blender ? s.blender : BUDGET_GLB), s.texture ?? 1024);
     writeFileSync(path.join(SORTIE, `${nomFichier}.glb`), r.glb);

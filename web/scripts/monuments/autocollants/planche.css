@@ -1,0 +1,4 @@
+html,body{margin:0;width:412px;min-height:915px;overflow-y:auto;background:radial-gradient(circle at 50% 40%,#1d2a55,#0b0f26 75%);font:600 9px/1.15 system-ui;color:#f4ecda}
+.g{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:176px;padding:18px 8px}.c{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:10px;text-align:center}
+.auto{filter:drop-shadow(1.2px 0 0 #000) drop-shadow(-1.2px 0 0 #000) drop-shadow(0 1.2px 0 #000) drop-shadow(0 -1.2px 0 #000) drop-shadow(3px 3px 0 #000);transform:rotate(-4deg)}
+.auto img{width:100%;height:100%;display:block}.n{height:22px;opacity:.75;padding:0 4px}

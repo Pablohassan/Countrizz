@@ -1,0 +1,1016 @@
+{
+ "ARE-Q12495": {
+  "modele": "ARE:Q12495",
+  "source": ".cache/modeles/59e6dd74e5f647158de568b5a7f9cab7.glb",
+  "args": [
+   225,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1600,
+   0.3
+  ]
+ },
+ "ARE-Q695604": {
+  "modele": "ARE:Q695604",
+  "source": ".cache/peints/ARE-Q695604.glb",
+  "args": [
+   270,
+   0.04,
+   0,
+   1,
+   0,
+   1,
+   1600,
+   0.3
+  ]
+ },
+ "ARM-Q684072": {
+  "modele": "ARM:Q684072",
+  "source": ".cache/peints/ARM-Q684072.glb",
+  "args": [
+   315,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1600,
+   0.3
+  ]
+ },
+ "AUS-Q45178": {
+  "modele": "AUS:Q45178",
+  "source": ".cache/peints/AUS-Q45178.glb",
+  "args": [
+   315,
+   0.06,
+   0.12,
+   0.88,
+   0.1,
+   0.9,
+   1600,
+   0.3
+  ]
+ },
+ "BEL-Q180901": {
+  "modele": "BEL:Q180901",
+  "source": ".cache/modeles/333d8073ebe949909428c0b9cef02425.glb",
+  "args": [
+   0,
+   0,
+   0,
+   1,
+   0,
+   0.82,
+   1600,
+   0.3
+  ],
+  "env": {
+   "ACIER": "#b4bac2",
+   "ACIER_RUG": "0.08",
+   "ACIER_ENV": "autocollants/environnement-ciel.jpg"
+  }
+ },
+ "BIH": {
+  "modele": "BIH",
+  "source": ".cache/peints/BIH.glb",
+  "args": [
+   90,
+   0.04,
+   0,
+   1,
+   0,
+   1,
+   1600,
+   0.3
+  ]
+ },
+ "BGD-Q799893": {
+  "modele": "BGD:Q799893",
+  "source": ".cache/modeles/3a0f936f276c4875a3bc64c95dd4d51e.glb",
+  "args": [
+   315,
+   0.06,
+   0,
+   1,
+   0,
+   1,
+   1600,
+   0.3
+  ]
+ },
+ "BGR": {
+  "modele": "BGR",
+  "source": ".cache/modeles/d46c08dacb074203bb629503e7025292.glb",
+  "args": [
+   45,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1600,
+   0.3
+  ]
+ },
+ "BGR-Q193241": {
+  "modele": "BGR:Q193241",
+  "source": ".cache/modeles/b07e5e88f4ef4c1987256d91da68a047.glb",
+  "args": [
+   45,
+   0.15,
+   0,
+   1,
+   0,
+   1,
+   1600,
+   0.3
+  ]
+ },
+ "BRA": {
+  "modele": "BRA",
+  "source": ".cache/peints/BRA.glb",
+  "args": [
+   270,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1600,
+   0.3
+  ]
+ },
+ "CAN-Q134883": {
+  "modele": "CAN:Q134883",
+  "source": ".cache/peints/CAN-Q134883.glb",
+  "args": [
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1600,
+   0.3
+  ]
+ },
+ "CHL-Q20350": {
+  "modele": "CHL:Q20350",
+  "source": ".cache/modeles/1de8bfcb4e2e47d6a0c6a4e484001b0e.glb",
+  "args": [
+   300,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1600,
+   0.3
+  ]
+ },
+ "CHN-Q125445": {
+  "modele": "CHN:Q125445",
+  "source": ".cache/peints/CHN-Q125445.glb",
+  "args": [
+   45,
+   0.2,
+   0.28,
+   0.72,
+   0.28,
+   0.72,
+   1600,
+   0.3
+  ]
+ },
+ "CHN-Q80290": {
+  "modele": "CHN:Q80290",
+  "source": ".cache/peints/CHN-Q80290.glb",
+  "args": [
+   315,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1600,
+   0.3
+  ]
+ },
+ "DEU": {
+  "modele": "DEU",
+  "source": ".cache/modeles/012f2cb87cfa47029808063da072ad5c.glb",
+  "args": [
+   270,
+   0,
+   0.3,
+   0.7,
+   0,
+   1,
+   1600,
+   0.3
+  ]
+ },
+ "DEU-Q4152": {
+  "modele": "DEU:Q4152",
+  "source": ".cache/peints/DEU-Q4152.glb",
+  "args": [
+   315,
+   0.55,
+   0,
+   1,
+   0,
+   1,
+   1600,
+   0.3
+  ]
+ },
+ "DEU-Q4176": {
+  "modele": "DEU:Q4176",
+  "source": ".cache/peints/DEU-Q4176.glb",
+  "args": [
+   315,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1600,
+   0.3
+  ]
+ },
+ "EGY": {
+  "modele": "EGY",
+  "source": ".cache/modeles/99bb947b9a9f4884ba249aec1be779eb.glb",
+  "args": [
+   90,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1600,
+   0.3
+  ]
+ },
+ "EGY-Q130958": {
+  "modele": "EGY:Q130958",
+  "source": ".cache/modeles/f169dbe7974648babe327179091e0ee3.glb",
+  "args": [
+   225,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1600,
+   0.3
+  ]
+ },
+ "EGY-Q134140": {
+  "modele": "EGY:Q134140",
+  "source": ".cache/modeles/29bbce1d03be426daae2faad20700fae.glb",
+  "args": [
+   270,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1600,
+   0.3
+  ]
+ },
+ "ESP-Q48435": {
+  "modele": "ESP:Q48435",
+  "source": ".cache/peints/ESP-Q48435.glb",
+  "args": [
+   315,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1600,
+   0.3
+  ]
+ },
+ "ETH": {
+  "modele": "ETH",
+  "source": ".cache/peints/ETH.glb",
+  "args": [
+   315,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1600,
+   0.3
+  ]
+ },
+ "ETH-Q5832": {
+  "modele": "ETH:Q5832",
+  "source": ".cache/modeles/e961c82ad99c4fa2bbe5f82971a6b8d8.glb",
+  "args": [
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1600,
+   0.3
+  ]
+ },
+ "FIN": {
+  "modele": "FIN",
+  "source": ".cache/peints/FIN.glb",
+  "args": [
+   45,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1600,
+   0.3
+  ]
+ },
+ "FJI-Q853256": {
+  "modele": "FJI:Q853256",
+  "source": ".cache/modeles/6fdb127e3eab48eeb26775bbe3362f77.glb",
+  "args": [
+   135,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1600,
+   0.3
+  ]
+ },
+ "FRA": {
+  "modele": "FRA",
+  "source": ".cache/modeles/8553f94d06e24cb4b0fde1080f281674.glb",
+  "args": [
+   300,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1600,
+   0.3
+  ]
+ },
+ "GBR": {
+  "modele": "GBR",
+  "source": ".cache/modeles/58064c3815f34b759a5bbb75fb8d8eb2.glb",
+  "args": [
+   315,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1600,
+   0.3
+  ]
+ },
+ "GBR-Q39671": {
+  "modele": "GBR:Q39671",
+  "source": ".cache/peints/GBR-Q39671.glb",
+  "args": [
+   0,
+   0.12,
+   0,
+   1,
+   0,
+   1,
+   1600,
+   0.9
+  ]
+ },
+ "GEO-Q1152972": {
+  "modele": "GEO:Q1152972",
+  "source": ".cache/modeles/1d158e05cd2245cd8c10ad403813b16e.glb",
+  "args": [
+   315,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1600,
+   0.3
+  ]
+ },
+ "GEO-Q1262226": {
+  "modele": "GEO:Q1262226",
+  "source": ".cache/modeles/8f90d8914ceb403293a36d795916f497.glb",
+  "args": [
+   225,
+   0.1,
+   0,
+   1,
+   0,
+   1,
+   1600,
+   0.3
+  ]
+ },
+ "GRD-Q23831971": {
+  "modele": "GRD:Q23831971",
+  "source": ".cache/peints/GRD-Q23831971.glb",
+  "args": [
+   45,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1600,
+   0.3
+  ]
+ },
+ "GRC": {
+  "modele": "GRC",
+  "source": ".cache/peints/GRC.glb",
+  "args": [
+   60,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1600,
+   0.15
+  ],
+  "env": {
+   "TOIT": "#e8dcc2:0.45",
+   "COLONNES": "#ece2ca:0.45",
+   "FRONTON": "#ece2ca:0.45",
+   "MARGE": "0.12"
+  }
+ },
+ "HRV-Q391973": {
+  "modele": "HRV:Q391973",
+  "source": ".cache/modeles/7dae769f0321475f9ac8264d5d296ba6.glb",
+  "args": [
+   315,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1600,
+   0.3
+  ]
+ },
+ "HUN": {
+  "modele": "HUN",
+  "source": ".cache/peints/HUN.glb",
+  "args": [
+   270,
+   0,
+   0.25,
+   0.75,
+   0,
+   1,
+   1600,
+   0.3
+  ]
+ },
+ "IDN-Q42798": {
+  "modele": "IDN:Q42798",
+  "source": ".cache/peints/IDN-Q42798.glb",
+  "args": [
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1600,
+   0.3
+  ]
+ },
+ "IDN-Q47721": {
+  "modele": "IDN:Q47721",
+  "source": ".cache/modeles/cdd1b1ad94044be58d5fff6ae2485b37.glb",
+  "args": [
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1600,
+   0.3
+  ]
+ },
+ "IND": {
+  "modele": "IND",
+  "source": ".cache/peints/IND.glb",
+  "args": [
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1600,
+   0.3
+  ]
+ },
+ "IRN": {
+  "modele": "IRN",
+  "source": ".cache/modeles/07fc9264fa024bceafcfdf7406949188.glb",
+  "args": [
+   90,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1600,
+   0.3
+  ]
+ },
+ "IRQ": {
+  "modele": "IRQ",
+  "source": ".cache/peints/IRQ.glb",
+  "args": [
+   240,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1600,
+   0.3
+  ]
+ },
+ "IRQ-Q170047": {
+  "modele": "IRQ:Q170047",
+  "source": ".cache/modeles/d8ebe7c756f2414bb70768d936f2d137.glb",
+  "args": [
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1600,
+   0.3
+  ]
+ },
+ "ITA": {
+  "modele": "ITA",
+  "source": ".cache/modeles/e749705838044be78ced42205f9f9dda.glb",
+  "args": [
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1600,
+   0.3
+  ]
+ },
+ "ITA-Q179900": {
+  "modele": "ITA:Q179900",
+  "source": ".cache/peints/ITA-Q179900.glb",
+  "args": [
+   225,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1600,
+   0.3
+  ]
+ },
+ "JOR-Q5788": {
+  "modele": "JOR:Q5788",
+  "source": ".cache/modeles/56138c424a6740339767ce25a8ff2bb1.glb",
+  "args": [
+   270,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1600,
+   0.3
+  ]
+ },
+ "JPN-Q183536": {
+  "modele": "JPN:Q183536",
+  "source": ".cache/modeles/4f667743965e4260b451ad38efcc3712.glb",
+  "args": [
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1600,
+   0.3
+  ]
+ },
+ "JPN-Q188754": {
+  "modele": "JPN:Q188754",
+  "source": ".cache/peints/JPN-Q188754.glb",
+  "args": [
+   270,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1600,
+   0.3
+  ]
+ },
+ "MAR": {
+  "modele": "MAR",
+  "source": ".cache/peints/MAR.glb",
+  "args": [
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1600,
+   0.3
+  ]
+ },
+ "MAR-Q3551": {
+  "modele": "MAR:Q3551",
+  "source": ".cache/modeles/641534ccce9a4b3884b2d8c0aa4f100f.glb",
+  "args": [
+   45,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1600,
+   0.3
+  ]
+ },
+ "MAR-Q41346": {
+  "modele": "MAR:Q41346",
+  "source": ".cache/modeles/83e038c6a8664eb695a2de3ed0310bf6.glb",
+  "args": [
+   225,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1600,
+   0.3
+  ]
+ },
+ "MEX": {
+  "modele": "MEX",
+  "source": ".cache/modeles/99f974856bf0444994bbe080fe9151a6.glb",
+  "args": [
+   45,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1600,
+   0.3
+  ]
+ },
+ "MMR": {
+  "modele": "MMR",
+  "source": ".cache/modeles/ffca3e0400144a48aad10cd314364fd5.glb",
+  "args": [
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1600,
+   0.3
+  ],
+  "env": {
+   "OR": "#e7bf61",
+   "RETIRER": "Object_4"
+  }
+ },
+ "MYS-Q83063": {
+  "modele": "MYS:Q83063",
+  "source": ".cache/modeles/97423ef101ac40d38604e94f72863d00.glb",
+  "args": [
+   270,
+   0.12,
+   0,
+   1,
+   0,
+   1,
+   1600,
+   0.3
+  ]
+ },
+ "NPL": {
+  "modele": "NPL",
+  "source": ".cache/peints/NPL.glb",
+  "args": [
+   0,
+   0.1,
+   0.2,
+   0.8,
+   0.2,
+   0.8,
+   1600,
+   0.3
+  ]
+ },
+ "PAK-Q500983": {
+  "modele": "PAK:Q500983",
+  "source": ".cache/peints/PAK-Q500983.glb",
+  "args": [
+   45,
+   0.05,
+   0,
+   1,
+   0,
+   1,
+   1600,
+   0.3
+  ]
+ },
+ "PRT": {
+  "modele": "PRT",
+  "source": ".cache/peints/PRT.glb",
+  "args": [
+   300,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1600,
+   0.3
+  ]
+ },
+ "ROU": {
+  "modele": "ROU",
+  "source": ".cache/modeles/b90f2e25cfbd47ae9487e7db5a985abb.glb",
+  "args": [
+   315,
+   0.42,
+   0,
+   1,
+   0,
+   1,
+   1600,
+   0.3
+  ]
+ },
+ "PSE": {
+  "modele": "PSE:Q172077",
+  "source": ".cache/peints/PSE-Q172077.glb",
+  "args": [
+   292,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1600,
+   0.15
+  ],
+  "env": {
+   "TOIT_OCT": "#8d97a1:0.8",
+   "TOIT_OCT_Z": "0.26,0.42",
+   "TOIT_OCT_R": "0.55"
+  }
+ },
+ "RUS": {
+  "modele": "RUS",
+  "source": ".cache/modeles/0d82df8af1de4de5b15ab5a63ed64276.glb",
+  "args": [
+   315,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1600,
+   0.3
+  ]
+ },
+ "SAU-Q486080": {
+  "modele": "SAU:Q486080",
+  "source": ".cache/modeles/709a9c6a518945ad9091897d7303d58f.glb",
+  "args": [
+   45,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1600,
+   0.3
+  ]
+ },
+ "SVK-Q593311": {
+  "modele": "SVK:Q593311",
+  "source": ".cache/modeles/0dd9e6273a0d4c5aa7ddcb4342801c68.glb",
+  "args": [
+   45,
+   0.15,
+   0,
+   1,
+   0,
+   1,
+   1600,
+   0.3
+  ]
+ },
+ "SYR-Q5747": {
+  "modele": "SYR:Q5747",
+  "source": ".cache/peints/SYR-Q5747.glb",
+  "args": [
+   315,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1600,
+   0.3
+  ]
+ },
+ "TUR": {
+  "modele": "TUR",
+  "source": ".cache/peints/TUR.glb",
+  "args": [
+   90,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1600,
+   0.3
+  ]
+ },
+ "TWN-Q83101": {
+  "modele": "TWN:Q83101",
+  "source": ".cache/peints/TWN-Q83101.glb",
+  "args": [
+   315,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1600,
+   0.3
+  ]
+ },
+ "USA": {
+  "modele": "USA",
+  "source": ".cache/modeles/e899267a0951468aaa868e5daf22c290.glb",
+  "args": [
+   315,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1600,
+   0.3
+  ]
+ },
+ "USA-Q29294": {
+  "modele": "USA:Q29294",
+  "source": ".cache/modeles/b63f9782e5664e3d97334198627be76a.glb",
+  "args": [
+   315,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1600,
+   0.3
+  ]
+ },
+ "BLR": {
+  "modele": "BLR",
+  "source": ".cache/modeles/11b6286ff1424ad3969aeef83aa7b21a.glb",
+  "args": [
+   300,
+   0.18,
+   0.28,
+   0.84,
+   0.22,
+   0.81,
+   1600,
+   0.3
+  ]
+ },
+ "BOL": {
+  "modele": "BOL",
+  "source": ".cache/modeles/d577a51cf9dc41fe8c4483f7f9f9f752.glb",
+  "args": [
+   195,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1600,
+   0.2
+  ]
+ },
+ "KHM": {
+  "modele": "KHM",
+  "source": ".cache/modeles/08965fc0fd7047bfaa1d05a68e7fc478.glb",
+  "args": [
+   300,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1600,
+   0.3
+  ]
+ },
+ "KWT": {
+  "modele": "KWT",
+  "source": ".cache/modeles/f10f1407389c4c9db6a5f61e35693047.glb",
+  "args": [
+   270,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1600,
+   0.2
+  ]
+ },
+ "ISL": {
+  "modele": "ISL",
+  "source": ".cache/peints/ISL.glb",
+  "args": [
+   270,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1600,
+   0.2
+  ]
+ },
+ "NOR": {
+  "modele": "NOR",
+  "source": ".cache/peints/NOR.glb",
+  "args": [
+   315,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1600,
+   0.3
+  ]
+ },
+ "ESP-Q47476": {
+  "modele": "ESP:Q47476",
+  "source": ".cache/modeles/b7bdacc4201347cfafe0e92c0b3f94c7.glb",
+  "args": [
+   45,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1600,
+   0.35
+  ]
+ }
+}

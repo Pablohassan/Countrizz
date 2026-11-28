@@ -3,7 +3,6 @@ import { attribute, dot, float, mix, normalWorld, select, uniform, vec3 } from '
 import type Node from 'three/src/nodes/core/Node.js';
 import { LineSegmentsGeometry } from 'three/addons/lines/LineSegmentsGeometry.js';
 import { LineSegments2 } from 'three/addons/lines/webgpu/LineSegments2.js';
-import { ConvexHull } from 'three/addons/math/ConvexHull.js';
 import { projectOnScreen } from '../../camera/home';
 import { cross, normalize, toVec, type Vec3 } from '../../geo/vec';
 import type { Accessory, AccessoryContext, AccessoryFrame, AccessoryInstance } from '../accessories';
@@ -40,6 +39,33 @@ export interface MonumentOptions {
    * cachée) — le fil en pointillés passe derrière elle (retour du 28/11 : il passait par-dessus le Parthénon).
    */
   silhouette?: (contour: [number, number][]) => void;
+}
+
+/**
+ * Points extrêmes d'un objet (sommets, transformations comprises) : pour 200 directions réparties sur la sphère, le sommet le
+ * plus avancé. Une enveloppe convexe approchée, sans three/addons (ConvexHull redécoupait le build : +240 ms au démarrage).
+ */
+function extremes(objet: THREE.Object3D): THREE.Vector3[] {
+  objet.updateMatrixWorld(true);
+  const N = 200, dirs: [number, number, number][] = [];
+  for (let i = 0; i < N; i++) {
+    const y = 1 - (2 * (i + 0.5)) / N, r = Math.sqrt(1 - y * y), a = i * Math.PI * (3 - Math.sqrt(5));
+    dirs.push([Math.cos(a) * r, y, Math.sin(a) * r]);
+  }
+  const meilleur = new Float64Array(N).fill(-Infinity), points: (THREE.Vector3 | null)[] = new Array(N).fill(null);
+  const v = new THREE.Vector3();
+  objet.traverse((o) => {
+    const pos = (o as THREE.Mesh).geometry?.attributes?.position;
+    if (!pos) return;
+    for (let k = 0; k < pos.count; k++) {
+      v.fromBufferAttribute(pos, k).applyMatrix4(o.matrixWorld);
+      for (let i = 0; i < N; i++) {
+        const d = dirs[i]!, x = v.x * d[0] + v.y * d[1] + v.z * d[2];
+        if (x > meilleur[i]!) { meilleur[i] = x; points[i] = v.clone(); }
+      }
+    }
+  });
+  return [...new Set(points.filter((q): q is THREE.Vector3 => q !== null))];
 }
 
 /** Enveloppe convexe de points de l'écran (chaîne monotone), dans le sens des aiguilles. */
@@ -120,16 +146,8 @@ export function createMonument(cca3: string, m: Maquette | ModeleGlb, options: M
     const sun = uniform(new THREE.Vector3(0, 1, 0)), haut = uniform(new THREE.Vector3(0, 1, 0));
     const { corps, bb, materiaux, aretes } = 'objet' in m ? habillerGlb(m, MONUMENT.tourne, sun, haut, m.pli ?? PLI_GLB) : papier(m, sun);
     materiaux.forEach((x) => ctx.unveil(x));
-    // sommets de l'enveloppe convexe 3D, dans le repère du parent de `corps` (calculée une fois : quelques centaines de points)
-    const sommets: THREE.Vector3[] = [];
-    if (options.silhouette) {
-      const vus = new Set<THREE.Vector3>();
-      for (const face of new ConvexHull().setFromObject(corps).faces) {
-        let e = face.edge;
-        do { vus.add(e.head().point); e = e.next; } while (e !== face.edge);
-      }
-      sommets.push(...vus);
-    }
+    // points extrêmes de la maquette (enveloppe convexe 3D approchée), dans le repère du parent de `corps`, calculés une fois
+    const sommets = options.silhouette ? extremes(corps) : [];
     const lineGeo = new LineSegmentsGeometry().setPositions(aretes);
     const largeur = m.contour ?? ('objet' in m ? CONTOUR_GLB : CONTOUR);
     const lineMat = new BlendedLineMaterial({ color: 0x000000, linewidth: largeur, worldUnits: false, alphaToCoverage: false });

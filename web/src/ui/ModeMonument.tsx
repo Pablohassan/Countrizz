@@ -167,7 +167,7 @@ export function ModeMonument({ m, lang, pub, seed, globe: g, records, haptics, o
   // le monument posé à côté du pays (retour du 28/11 : il couvrait la Croatie), relié à son lieu par une épingle et un fil
   const [filPose, setFilPose] = useState<FilPose | null>(null);
   const silhouette = useRef<[number, number][]>([]);
-  const poserSol = async (createMonument: typeof import('../globe/monuments/monument').createMonument, mq: Parameters<typeof import('../globe/monuments/monument').createMonument>[1]) => {
+  const poserSol = async (createMonument: typeof import('../globe/GlobeView').createMonument, mq: Parameters<typeof import('../globe/GlobeView').createMonument>[1]) => {
     const cle = manche.cle, l = lieuDe(cle)!;
     const z = zone.current, H = innerHeight, W = innerWidth;
     // taille de départ : la hauteur de la bande ; ajustée à la première image (largeur, balancement compris)
@@ -202,7 +202,7 @@ export function ModeMonument({ m, lang, pub, seed, globe: g, records, haptics, o
     retirer(sol.current); sol.current = null;
     if (pub === 'enfant') {
       // on vole jusqu'au pays ; le monument se déplie à l'arrivée, la question part
-      void Promise.all([chargerMaquette(manche.cle).catch(() => null), import('../globe/monuments/monument'), g.flyTo(rec).arrived]).then(([mq, { createMonument }, arrive]) => {
+      void Promise.all([chargerMaquette(manche.cle).catch(() => null), import('../globe/GlobeView'), g.flyTo(rec).arrived]).then(([mq, { createMonument }, arrive]) => {
         if (!vivant || !arrive) return;
         if (mq) void poserSol(createMonument, mq);
         g.showQuestion();
@@ -212,7 +212,7 @@ export function ModeMonument({ m, lang, pub, seed, globe: g, records, haptics, o
       // le monument apparaît en grand devant la caméra, là où elle est (vue d'ensemble pour la première manche)
       g.clear();
       const pret = etat.i === 0 ? g.overview().arrived : Promise.resolve(true);
-      void Promise.all([chargerMaquette(manche.cle).catch(() => null), import('../globe/monuments/ciel'), pret]).then(([mq, { createMonumentCiel }]) => {
+      void Promise.all([chargerMaquette(manche.cle).catch(() => null), import('../globe/GlobeView'), pret]).then(([mq, { createMonumentCiel }]) => {
         if (!vivant) return;
         if (mq) { const c = createMonumentCiel(mq, () => [zone.current.haut, zone.current.bas]); ciel.current = { off: g.mount(c), fermer: c.fermer }; }
         question();
@@ -245,7 +245,7 @@ export function ModeMonument({ m, lang, pub, seed, globe: g, records, haptics, o
     const t = setTimeout(() => {
       if (pub === 'enfant') { setEtat((e) => ({ ...e, phase: 'revelation' })); return; }
       retirer(ciel.current); ciel.current = null;
-      void Promise.all([chargerMaquette(manche.cle).catch(() => null), import('../globe/monuments/monument'), g.flyTo(rec).arrived]).then(([mq, { createMonument }, arrive]) => {
+      void Promise.all([chargerMaquette(manche.cle).catch(() => null), import('../globe/GlobeView'), g.flyTo(rec).arrived]).then(([mq, { createMonument }, arrive]) => {
         if (!vivant || !arrive) return;
         g.showQuestion();
         g.answer(ok ? 'correct' : 'wrong');

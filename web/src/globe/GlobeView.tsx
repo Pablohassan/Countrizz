@@ -41,6 +41,9 @@ extend(THREE as unknown as Parameters<typeof extend>[0]);
  */
 export { createHomePlane, ESCALES, markGeometry } from './plane/plane';
 export { createMonument } from './monuments/monument';
+// mode Monuments (bêta) : chargés comme useMonument, par ce module ; importés à part, ils redécoupaient le build en deux
+// gros fichiers (28/11 : +240 ms avant la première image de l'intro en Fast 4G)
+export { createMonumentCiel } from './monuments/ciel';
 export { chargerMaquette, tirerMonument } from './monuments/charger';
 
 export interface GlobeHandle {

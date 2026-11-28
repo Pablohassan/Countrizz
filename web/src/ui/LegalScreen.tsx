@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { eoxAttribution } from '../globe/credits';
+import { mentionsMonuments } from '../globe/monuments/mentions';
 import type { Messages } from '../i18n';
 import './screens.css';
 
@@ -19,6 +20,7 @@ export function LegalScreen({ m, onBack }: { m: Messages; onBack(): void }) {
       <div className="mentions-panneau">
         <p>{eoxAttribution()}</p>
         {files.map((f, i) => <pre key={i}>{f}</pre>)}
+        <pre>{['Modèles 3D des monuments', ...mentionsMonuments()].join('\n')}</pre>
       </div>
     </div>
   );

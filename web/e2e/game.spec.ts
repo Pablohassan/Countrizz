@@ -208,7 +208,7 @@ test.describe('bureau, anglais, clavier', () => {
   test.use({ viewport: { width: 1440, height: 900 }, hasTouch: false });
   test('touches 1-4 rappelées sur les boutons ; on répond au clavier', async ({ page }) => {
     await openHome(page, '&graine=13');
-    await page.getByRole('button', { name: 'EN' }).click();
+    await page.getByRole('button', { name: 'EN', exact: true }).click();
     await startGame(page, /Country/);
     await page.waitForFunction(() => window.__game?.state.screen === 'question', null, { timeout: 120_000 });
     await expect(page.getByRole('heading', { name: 'Which country is this?' })).toBeVisible();
@@ -222,7 +222,7 @@ test.describe('bureau, anglais, clavier', () => {
 
   test('partie complète en anglais, au clavier, mode Capital', async ({ page }) => {
     await openHome(page, '&partie=1500&graine=17');
-    await page.getByRole('button', { name: 'EN' }).click();
+    await page.getByRole('button', { name: 'EN', exact: true }).click();
     await startGame(page, /Capital/);
     for (;;) {
       await page.waitForFunction(() => ['question', 'end'].includes(window.__game?.state.screen ?? ''), null, { timeout: 120_000 });

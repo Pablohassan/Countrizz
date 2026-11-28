@@ -1,6 +1,7 @@
-import { useState, type CSSProperties } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import type { Lang, Mode } from '../game/types';
 import { MODES } from '../game/types';
+import { TEMPS, type Public } from './public-monuments';
 import { NAME_MAX, normalizeName } from '../game/prefs';
 import type { ScoreBook } from '../game/scores';
 import type { Messages } from '../i18n';
@@ -50,6 +51,8 @@ interface Props {
   onBack(): void;
   /** Le mode choisi, l'accueil sort (0,3 s) pendant que le vol part. */
   sortie: boolean;
+  /** BÊTA (28/11) : le mode Monuments, quatrième bouton marqué « bêta » ; il ouvre le choix Enfant ou Adulte. */
+  onMonuments?(p: Public): void;
 }
 
 /**
@@ -58,8 +61,11 @@ interface Props {
  * seul choix retirait l'avion et les repères d'un coup) : les commandes glissent, les trois modes arrivent à leur place,
  * « ‹ Retour » les referme. Commandes en relief de pâte, comme le titre (retouche du 20/10).
  */
-export function Home({ lang, m, name, onLang, onName, logo, entree, canPlay, onPlay, onScores, onAbout, choix, best, onChoose, onBack, sortie }: Props) {
+export function Home({ lang, m, name, onLang, onName, logo, entree, canPlay, onPlay, onScores, onAbout, choix, best, onChoose, onBack, sortie, onMonuments }: Props) {
   const [draft, setDraft] = useState(name);
+  // le choix Enfant / Adulte du mode Monuments, à la place des modes ; « ‹ Retour » y revient aux modes
+  const [publics, setPublics] = useState(false);
+  useEffect(() => { if (!choix) setPublics(false); }, [choix]);
   const [apparition] = useState(entree);
   const commit = () => { const n = normalizeName(draft, ''); setDraft(n); onName(n); };
   const cls = `accueil accueil--${apparition}${logo.visible ? ' accueil--visible' : ''}${choix ? ' accueil--choix' : ''}${sortie ? ' accueil--sortie' : ''}`;
@@ -70,7 +76,7 @@ export function Home({ lang, m, name, onLang, onName, logo, entree, canPlay, onP
           <button key={l} type="button" aria-pressed={lang === l} onClick={() => onLang(l)}>{l.toUpperCase()}</button>
         ))}
       </div>
-      <button type="button" className="ecran-retour accueil-retour" inert={!choix || sortie} onClick={onBack}><span>{m.mode.back}</span></button>
+      <button type="button" className="ecran-retour accueil-retour" inert={!choix || sortie} onClick={() => (publics ? setPublics(false) : onBack())}><span>{m.mode.back}</span></button>
       <LogoTitle angle={logo.angle} visible={logo.visible} entree={apparition === 'fondu' ? 'fondu' : apparition === 'pop' ? 'pop' : 'deja'} sur={logo.sur} fondu={logo.fondu} />
       <div className="accueil-commandes" inert={choix || sortie}>
         <label className="accueil-nom">
@@ -93,7 +99,12 @@ export function Home({ lang, m, name, onLang, onName, logo, entree, canPlay, onP
         </div>
       </div>
       <div className="accueil-modes" inert={!choix || sortie}>
-        {MODES.map((mode, k) => (
+        {publics && onMonuments ? (['enfant', 'adulte'] as const).map((p, k) => (
+          <button key={p} type="button" className="mode-bouton mode-bouton--public" style={{ '--k': k } as CSSProperties} onClick={() => onMonuments(p)}>
+            <span className="mode-nom"><span>{p === 'enfant' ? (lang === 'fr' ? 'Enfant' : 'Kids') : (lang === 'fr' ? 'Adulte' : 'Adults')}</span></span>
+            <span className="record"><small>{TEMPS[p] / 1000} s {lang === 'fr' ? 'par monument' : 'per landmark'}</small></span>
+          </button>
+        )) : MODES.map((mode, k) => (
           <button key={mode} type="button" className="mode-bouton" style={{ '--k': k } as CSSProperties} onClick={() => onChoose(mode)}>
             <span className="mode-nom">
               <span>{m.modes[mode]}</span>
@@ -104,6 +115,12 @@ export function Home({ lang, m, name, onLang, onName, logo, entree, canPlay, onP
               : <span className="record"><small>{m.mode.record}</small> {best[mode]}</span>}
           </button>
         ))}
+        {!publics && onMonuments && (
+          <button type="button" className="mode-bouton mode-bouton--beta" style={{ '--k': MODES.length } as CSSProperties} onClick={() => setPublics(true)}>
+            <span className="mode-nom"><span>{lang === 'fr' ? 'Monuments' : 'Landmarks'}</span></span>
+            <span className="mode-beta">{lang === 'fr' ? 'bêta' : 'beta'}</span>
+          </button>
+        )}
       </div>
       <InstallOffer m={m} />
     </div>

@@ -3,8 +3,9 @@ import { attribute, dot, float, mix, normalWorld, select, uniform, vec3 } from '
 import type Node from 'three/src/nodes/core/Node.js';
 import { LineSegmentsGeometry } from 'three/addons/lines/LineSegmentsGeometry.js';
 import { LineSegments2 } from 'three/addons/lines/webgpu/LineSegments2.js';
+import { ConvexHull } from 'three/addons/math/ConvexHull.js';
 import { projectOnScreen } from '../../camera/home';
-import { normalize, toVec, type Vec3 } from '../../geo/vec';
+import { cross, normalize, toVec, type Vec3 } from '../../geo/vec';
 import type { Accessory, AccessoryContext, AccessoryFrame, AccessoryInstance } from '../accessories';
 import { BlendedLineMaterial } from '../lines';
 import { TOON } from '../plane/paper';
@@ -27,7 +28,48 @@ export interface MonumentOptions {
   still?: number;
   /** Part de la hauteur de la vue (sonde : juger le modèle en grand) ; par défaut `MONUMENT.part`. */
   part?: number;
+  /**
+   * BÊTA (28/11, mode Monuments) : décalage à l'écran (px) de la base, rendu par l'appelant d'après la base projetée et
+   * les débords de la maquette autour d'elle ; la maquette se pose là (à côté du pays), avant le recadrage.
+   */
+  decale?: (base: [number, number], boite: { gauche: number; droite: number; haut: number; bas: number }) => [number, number];
+  /** BÊTA (28/11, mode Monuments) : balancement lent sur son axe, ±`balance` rad, une fois dépliée. */
+  balance?: number;
+  /**
+   * BÊTA (28/11, mode Monuments) : à chaque image, le contour de la maquette à l'écran (enveloppe convexe, px ; vide quand elle est
+   * cachée) — le fil en pointillés passe derrière elle (retour du 28/11 : il passait par-dessus le Parthénon).
+   */
+  silhouette?: (contour: [number, number][]) => void;
 }
+
+/** Enveloppe convexe de points de l'écran (chaîne monotone), dans le sens des aiguilles. */
+function enveloppe(pts: [number, number][]): [number, number][] {
+  const p = [...pts].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  if (p.length < 3) return p;
+  const x = (o: [number, number], a: [number, number], b: [number, number]) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+  const bas: [number, number][] = [], haut: [number, number][] = [];
+  for (const q of p) { while (bas.length >= 2 && x(bas[bas.length - 2]!, bas[bas.length - 1]!, q) <= 0) bas.pop(); bas.push(q); }
+  for (const q of p.reverse()) { while (haut.length >= 2 && x(haut[haut.length - 2]!, haut[haut.length - 1]!, q) <= 0) haut.pop(); haut.push(q); }
+  return [...bas.slice(0, -1), ...haut.slice(0, -1)];
+}
+
+/** Point à mi-chemin entre la caméra et le sol, sous le pixel `px` (mode Monuments, 28/11 : la maquette décalée flotte là). */
+function devantCamera(p: AccessoryFrame['pose'], v: AccessoryFrame['viewport'], px: [number, number]): Vec3 {
+  const camera: Vec3 = [p.dir[0] * (1 + p.altitude), p.dir[1] * (1 + p.altitude), p.dir[2] * (1 + p.altitude)];
+  const fwd0: Vec3 = [-p.dir[0], -p.dir[1], -p.dir[2]];
+  const right = normalize(cross(fwd0, p.up)), up0 = cross(right, fwd0);
+  const cp = Math.cos(p.pitch), sp = Math.sin(p.pitch);
+  const fwd: Vec3 = [fwd0[0] * cp + up0[0] * sp, fwd0[1] * cp + up0[1] * sp, fwd0[2] * cp + up0[2] * sp];
+  const up: Vec3 = [up0[0] * cp - fwd0[0] * sp, up0[1] * cp - fwd0[1] * sp, up0[2] * cp - fwd0[2] * sp];
+  const tanV = Math.tan((v.fovYDeg * Math.PI) / 360), tanH = tanV * (v.width / v.height);
+  const nx = (px[0] - v.width / 2) / (v.width / 2), ny = -(px[1] - v.height / 2) / (v.height / 2) - p.axisY;
+  const d = normalize([fwd[0] + right[0] * nx * tanH + up[0] * ny * tanV, fwd[1] + right[1] * nx * tanH + up[1] * ny * tanV, fwd[2] + right[2] * nx * tanH + up[2] * ny * tanV]);
+  const D = p.altitude * 0.5;
+  return [camera[0] + d[0] * D, camera[1] + d[1] * D, camera[2] + d[2] * D];
+}
+
+/** s : un aller-retour du balancement (essai du 28/11). */
+const BALANCE_S = 10;
 
 /** px : contours de la maquette (l'avion : 1,9 aux bords). */
 const CONTOUR = 1.6;
@@ -78,6 +120,16 @@ export function createMonument(cca3: string, m: Maquette | ModeleGlb, options: M
     const sun = uniform(new THREE.Vector3(0, 1, 0)), haut = uniform(new THREE.Vector3(0, 1, 0));
     const { corps, bb, materiaux, aretes } = 'objet' in m ? habillerGlb(m, MONUMENT.tourne, sun, haut, m.pli ?? PLI_GLB) : papier(m, sun);
     materiaux.forEach((x) => ctx.unveil(x));
+    // sommets de l'enveloppe convexe 3D, dans le repère du parent de `corps` (calculée une fois : quelques centaines de points)
+    const sommets: THREE.Vector3[] = [];
+    if (options.silhouette) {
+      const vus = new Set<THREE.Vector3>();
+      for (const face of new ConvexHull().setFromObject(corps).faces) {
+        let e = face.edge;
+        do { vus.add(e.head().point); e = e.next; } while (e !== face.edge);
+      }
+      sommets.push(...vus);
+    }
     const lineGeo = new LineSegmentsGeometry().setPositions(aretes);
     const largeur = m.contour ?? ('objet' in m ? CONTOUR_GLB : CONTOUR);
     const lineMat = new BlendedLineMaterial({ color: 0x000000, linewidth: largeur, worldUnits: false, alphaToCoverage: false });
@@ -89,10 +141,18 @@ export function createMonument(cca3: string, m: Maquette | ModeleGlb, options: M
     // contour 0 : pas de traits du tout
     contour.visible = largeur > 0;
 
+    // le balancement tourne autour du milieu de l'emprise (la charnière est au bord arrière)
+    const interieur = new THREE.Group(), pivot = new THREE.Group();
+    interieur.add(corps, contour);
+    pivot.add(interieur);
+    const cx = (bb.min.x + bb.max.x) / 2, cz = (bb.min.z + bb.max.z) / 2;
+    pivot.position.set(cx, 0, cz);
+    interieur.position.set(-cx, 0, -cz);
     const root = new THREE.Group();
-    root.add(corps, contour);
+    root.add(pivot);
     root.visible = false;
     const basis = new THREE.Matrix4(), vx = new THREE.Vector3(), vy = new THREE.Vector3(), vz = new THREE.Vector3(), cam = new THREE.Vector3();
+    const w = new THREE.Vector3(), toArr = (v: THREE.Vector3): Vec3 => [v.x, v.y, v.z];
 
     const update = (f: AccessoryFrame) => {
       const t = f.nowMs / 1000;
@@ -105,14 +165,20 @@ export function createMonument(cca3: string, m: Maquette | ModeleGlb, options: M
       const c: Vec3 = [f.pose.dir[0] * (1 + f.pose.altitude), f.pose.dir[1] * (1 + f.pose.altitude), f.pose.dir[2] * (1 + f.pose.altitude)];
       // monument au bord de l'écran ou sous l'interface : la base glisse à l'écran jusqu'à ce que la maquette dépliée tienne
       // dans la zone libre (recadrage), puis redescend sur le sol (près du limbe, un glissement dans le plan du sol raccourcit)
-      let s = g;
-      const base = projectOnScreen(f.pose, f.viewport, [g[0] * lift, g[1] * lift, g[2] * lift]);
-      if (base) {
+      let s = g, devant: Vec3 | null = null;
+      const vraie = projectOnScreen(f.pose, f.viewport, [g[0] * lift, g[1] * lift, g[2] * lift]);
+      if (vraie) {
         const S = (options.part ?? MONUMENT.part) * f.viewport.height, fin = MONUMENT.inclinaison;
-        const [dx, dy] = recadrage([base[0], base[1]], { gauche: -bb.min.x * S, droite: bb.max.x * S, haut: Math.sin(fin) * bb.max.y * S, bas: Math.cos(fin) * bb.max.z * S }, f.viewport, f.safe ?? null, f.evite ?? null);
-        if (dx !== 0 || dy !== 0) s = solSous(f.pose, f.viewport, [base[0] + dx, base[1] + dy], lift) ?? g;
+        const boite = { gauche: -bb.min.x * S, droite: bb.max.x * S, haut: Math.sin(fin) * bb.max.y * S, bas: Math.cos(fin) * bb.max.z * S };
+        const [ox, oy] = options.decale?.([vraie[0], vraie[1]], boite) ?? [0, 0];
+        const base: [number, number] = [vraie[0] + ox, vraie[1] + oy];
+        // décalée par l'appelant (essai) : il la place lui-même, hors de la zone libre du pays
+        const [dx, dy] = options.decale ? [0, 0] : recadrage(base, boite, f.viewport, f.safe ?? null, f.evite ?? null);
+        if (options.decale) devant = devantCamera(f.pose, f.viewport, base);
+        else if (ox + dx !== 0 || oy + dy !== 0) s = solSous(f.pose, f.viewport, [base[0] + dx, base[1] + dy], lift) ?? g;
       }
-      const p: Vec3 = [s[0] * lift, s[1] * lift, s[2] * lift];
+      // décalée (essai) : en l'air devant le globe, sous le pixel visé — posée au sol près de l'horizon, la Terre la cachait en partie
+      const p: Vec3 = devant ?? [s[0] * lift, s[1] * lift, s[2] * lift];
       const r = repere(normalize([c[0] - p[0], c[1] - p[1], c[2] - p[2]]), f.pose.up, angle);
       basis.makeBasis(vx.set(...r.x), vy.set(...r.y), vz.set(...r.z));
       root.quaternion.setFromRotationMatrix(basis);
@@ -120,11 +186,23 @@ export function createMonument(cca3: string, m: Maquette | ModeleGlb, options: M
       root.scale.setScalar(tailleMonde(Math.hypot(c[0] - p[0], c[1] - p[1], c[2] - p[2]), f.viewport, options.part) * (options.still === undefined ? ouvert : 1));
       // derrière la Terre (pays au limbe) ou replié : caché
       root.visible = c[0] * g[0] + c[1] * g[1] + c[2] * g[2] > 1 && angle > 0.01;
+      if (options.balance) {
+        const u = Math.min(1, Math.max(0, (t - depuis - MONUMENT.deplie) / 1.2));
+        pivot.rotation.y = options.balance * u * u * (3 - 2 * u) * Math.sin(((t - depuis - MONUMENT.deplie) / BALANCE_S) * Math.PI * 2);
+      }
       haut.value.set(...r.y);
       root.updateMatrixWorld(true);
       // contours poussés vers la caméra : ils passent devant le papier (comme l'avion)
-      corps.worldToLocal(cam.set(...c));
+      interieur.worldToLocal(cam.set(...c));
       contour.position.copy(cam.normalize().multiplyScalar(0.01));
+      if (options.silhouette) {
+        const ecran: [number, number][] = [];
+        if (root.visible) for (const q of sommets) { const e = projectOnScreen(f.pose, f.viewport, toArr(w.copy(q).applyMatrix4(interieur.matrixWorld))); if (e) ecran.push(e); }
+        const env = enveloppe(ecran);
+        // élargie de 2 px : le trait du contour déborde un peu du papier
+        const mx = env.reduce((a, q) => a + q[0], 0) / (env.length || 1), my = env.reduce((a, q) => a + q[1], 0) / (env.length || 1);
+        options.silhouette(env.map(([x, y]) => { const d = Math.hypot(x - mx, y - my) || 1; return [x + ((x - mx) / d) * 2, y + ((y - my) / d) * 2]; }));
+      }
     };
 
     return {

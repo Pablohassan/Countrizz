@@ -33,6 +33,7 @@ import { e2eOverrides, hooksEnabled, newSeed } from './hooks';
 import { useGame } from './useGame';
 import { useMonument } from './useMonument';
 import { PAYS_MAQUETTES } from '../globe/monuments/charger';
+import { ModeMonument, type Public } from '../ui/ModeMonument';
 
 const storage = ((): KeyValueStorage | null => { try { return localStorage; } catch { return null; } })();
 declare global { interface Window { __plane?: HomePlane } }
@@ -121,6 +122,13 @@ export function App() {
   // une erreur du globe pendant une partie la quitte (décision 6 du plan 2A-5) ; une perte du GPU recréée ne la touche pas
   useEffect(() => { if (globeError && inGame) game.dispatch({ type: 'QUIT' }); }, [globeError, inGame]); // eslint-disable-line react-hooks/exhaustive-deps
   const seed = () => newSeed(overrides.seed);
+  // BÊTA (28/11) : le mode Monuments, quatrième mode de l'accueil, Enfant ou Adulte
+  const [essai, setEssai] = useState<{ pub: Public; seed: number } | null>(null);
+  const quitterEssai = () => {
+    setEssai(null);
+    const g = globe.current;
+    if (g) { g.setSafeArea(null); g.clear(); g.home(); g.setIdleSpin(HOME_SPIN_DEG_PER_S); }
+  };
   // l'écran d'erreur est seul sur le globe grisé (maquette D16) : les autres écrans reviennent avec « Réessayer »
   const errorShown = globeError !== null && phase === 'accueil';
   // calques de l'accueil : À propos, puis mentions et licences
@@ -179,7 +187,7 @@ export function App() {
     const t = setTimeout(() => setSortie(false), 320);
     return () => clearTimeout(t);
   }, [sortie]);
-  const accueilMonte = s.screen === 'home' || s.screen === 'mode' || sortie;
+  const accueilMonte = (s.screen === 'home' || s.screen === 'mode' || sortie) && !essai;
   const homeNext = accueilMonte && !overlay && globeReady && !globeError;
   // repères et bulles : dès le fondu, en fondu avec le globe (ils surgissaient à sa fin, 24/10)
   const homeVisible = phase !== 'intro' && homeShown && homeNext;
@@ -228,7 +236,12 @@ export function App() {
           onChoose={(mode) => game.dispatch({ type: 'CHOOSE_MODE', mode, seed: seed() })} onBack={() => game.dispatch({ type: 'BACK' })}
           canPlay={canPlay} onPlay={() => game.dispatch({ type: 'PLAY' })} onScores={() => game.dispatch({ type: 'SHOW_SCORES' })} onAbout={() => setOverlay('about')}
           onLang={(l) => { setLang(l); writePref(storage, PREF_KEYS.lang, l); }}
-          onName={(n) => { setName(n); writePref(storage, PREF_KEYS.name, n); }} />
+          onName={(n) => { setName(n); writePref(storage, PREF_KEYS.name, n); }}
+          onMonuments={(pub) => setEssai({ pub, seed: seed() })} />
+      )}
+      {essai && globe.current && (
+        <ModeMonument m={m} lang={lang} pub={essai.pub} seed={essai.seed} globe={globe.current} records={game.records} haptics={haptics}
+          onQuit={quitterEssai} newSeed={seed} />
       )}
       {s.screen === 'home' && overlay === 'about' && (
         <AboutScreen m={m} haptics={haptics} onBack={() => setOverlay(null)} onLegal={() => setOverlay('legal')}

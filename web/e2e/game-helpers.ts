@@ -15,7 +15,7 @@ export async function openHome(page: Page, query = '') {
 /** De l'accueil au 3-2-1 dans le mode dont le bouton porte ce texte. */
 export async function startGame(page: Page, mode: RegExp) {
   await page.getByRole('button', { name: /^(Jouer|Play)/ }).click();
-  await expect(page.locator('.mode-bouton')).toHaveCount(3);
+  await expect(page.locator('.mode-bouton')).toHaveCount(4); // trois modes, plus Monuments (bêta, 28/11)
   await page.locator('.mode-bouton', { hasText: mode }).click();
 }
 

@@ -37,7 +37,7 @@ test('partie complète en mode Pays, téléphone, français : premier vol, quest
   await page.getByRole('button', { name: '‹ Retour' }).click();   // des scores, l'accueil (24/10)
   await expect(page.locator('.accueil .accueil-titre')).toBeVisible();
   await page.getByRole('button', { name: /^(Jouer|Play)/ }).click();
-  await expect(page.locator('.accueil--choix .mode-bouton')).toHaveCount(3);
+  await expect(page.locator('.accueil--choix .mode-bouton')).toHaveCount(4); // trois modes, plus Monuments (bêta, 28/11)
   await page.getByRole('button', { name: '‹ Retour' }).click();
   await expect(page.getByRole('button', { name: /^(Jouer|Play)/ })).toBeVisible();
   expect(errors).toEqual([]);
@@ -390,7 +390,7 @@ for (const viewport of [{ width: 412, height: 915 }, { width: 390, height: 844 }
       const largeur = () => page.evaluate(() => document.documentElement.scrollWidth);
       expect(await largeur(), 'accueil').toBeLessThanOrEqual(viewport.width);
       await page.getByRole('button', { name: /^(Jouer|Play)/ }).click();
-      await expect(page.locator('.mode-bouton')).toHaveCount(3);
+      await expect(page.locator('.mode-bouton')).toHaveCount(4); // trois modes, plus Monuments (bêta, 28/11)
       expect(await largeur(), 'choix du mode').toBeLessThanOrEqual(viewport.width);
     });
   });

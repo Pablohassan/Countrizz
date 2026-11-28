@@ -1,0 +1,52 @@
+/* BÊTA (28/11) : le mode Monuments (ModeMonument.tsx). */
+/* L'épingle sur le vrai lieu et le fil en pointillés jusqu'au monument (styles des autocollants, prototypes/maquettes6.py). */
+.emm > .emm-fil { position: absolute; inset: 0; pointer-events: none; }
+.emm-fil svg { position: absolute; left: 0; top: 0; overflow: visible; }
+.emm-point { transform-box: fill-box; transform-origin: center; animation: emm-pop .22s cubic-bezier(.3, .7, .4, 1) both; }
+.emm-epingle { position: absolute; width: 8px; height: 8px; margin: -6.5px 0 0 -6.5px; border-radius: 50%; background: #fff8e7; border: 2.5px solid #000; box-shadow: 2px 2px 0 #000; animation: emm-pop .2s cubic-bezier(.3, .7, .4, 1) both; }
+@keyframes emm-pop { 0% { transform: scale(0); } 60% { transform: scale(1.25); } 100% { transform: scale(1); } }
+.emm .jeu-voile { height: 340px; }
+.emm-manche { position: absolute; top: calc(24px + env(safe-area-inset-top, 0px)); left: 0; right: 0; text-align: center; pointer-events: none;
+  color: var(--creme); font: 13px var(--cartoon); text-shadow: 2px 2px 0 #000; opacity: .9; }
+.emm-grille { display: flex; flex-direction: column; gap: 12px; transition: opacity .2s; }
+.emm-grille--cachee { visibility: hidden; }
+.emm-indice { margin: -6px 0 0; text-align: center; color: var(--creme); font: 14px var(--cartoon); text-shadow: 2px 2px 0 #000; }
+.emm-indice b { color: var(--jaune); font-weight: 400; }
+
+/* La carte de la révélation, par-dessus la grille (même place, elle déborde vers le haut si le texte est long). */
+.emm-carte { position: absolute; left: 0; right: 0; bottom: calc(34px + env(safe-area-inset-bottom, 0px)); box-sizing: border-box; padding: 14px 16px 14px;
+  background: var(--creme); color: var(--nuit); border: 3px solid #000; border-radius: 14px; box-shadow: 6px 6px 0 #000;
+  display: flex; flex-direction: column; gap: 6px; animation: emm-carte .35s cubic-bezier(.2, .9, .3, 1.25) both; }
+@keyframes emm-carte { from { opacity: 0; transform: translateY(30px) scale(.94); } }
+.emm-verdict { margin: 0; font: 15px var(--cartoon); }
+.emm-verdict--ok { color: #1f9a37; }
+.emm-verdict--ko { color: #d2342d; }
+.emm-nom { margin: 0; font: 22px/1.1 var(--cartoon); color: var(--violet); }
+.emm-pays { margin: 0; display: flex; align-items: center; gap: 8px; font: 15px var(--cartoon); }
+.emm-pays img { height: 18px; border-radius: 2px; box-shadow: 0 0 0 1.5px #000; }
+.emm-texte { margin: 2px 0 4px; font: 500 15px/1.35 system-ui, sans-serif; color: #2b2c4f; }
+.emm-suivant { position: relative; align-self: flex-end; overflow: hidden; padding: 9px 20px; background: var(--violet); color: #fff; border: 2px solid #000; border-radius: 10px;
+  box-shadow: 4px 4px 0 #000; font: 15px var(--cartoon); cursor: pointer; }
+.emm-suivant > span { position: relative; }
+/* le bouton se remplit pendant la révélation : quand il est plein, on passe à la suite */
+.emm-suivant > i { position: absolute; inset: 0; background: rgba(255, 255, 255, .28); transform-origin: left; animation: emm-remplit var(--duree, 8s) linear both; }
+@keyframes emm-remplit { from { transform: scaleX(0); } }
+.emm-suivant:active { translate: 3px 3px; box-shadow: 1px 1px 0 #000; }
+.emm-suivant--sec { background: var(--nuit); color: var(--jaune); }
+
+/* Fin : le carnet de voyage des dix monuments. */
+.emm-fin { position: absolute; left: 16px; right: 16px; top: calc(120px + env(safe-area-inset-top, 0px)); padding: 18px; background: var(--creme); color: var(--nuit);
+  border: 3px solid #000; border-radius: 16px; box-shadow: 7px 7px 0 #000; animation: emm-carte .4s cubic-bezier(.2, .9, .3, 1.25) both; }
+.emm-fin h2 { margin: 0; font: 24px var(--cartoon); color: var(--violet); text-align: center; }
+.emm-fin-score { margin: 4px 0 10px; text-align: center; font: 18px var(--cartoon); }
+.emm-fin ol { margin: 0 0 14px; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 5px; font: 500 14px/1.25 system-ui, sans-serif; }
+.emm-fin li span { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; border: 2px solid #000; color: #fff; font: 700 12px system-ui; margin-right: 4px; }
+.emm-fin li.ok span { background: #2fbf4a; }
+.emm-fin li.ko span { background: #e8413a; }
+.emm-fin li small { color: #6a6b88; }
+.emm-fin-boutons { display: flex; justify-content: center; gap: 14px; }
+.emm-fin-boutons .emm-suivant { align-self: auto; }
+
+@media (prefers-reduced-motion: reduce) {
+  .emm-carte, .emm-fin, .emm-point, .emm-epingle { animation: none; }
+}

@@ -173,6 +173,8 @@
   box-shadow: inset 0 3px 0 rgb(255 255 255 / .38), inset 0 -5px 9px rgb(30 0 90 / .4), -1px 1px 0 #3d12a6, -2px 2px 0 #360f98, -3px 3px 0 #320e90, -4px 4px 0 #2e0c88, -5px 5px 0 #2a0b80,
     -9px 11px 14px rgb(0 0 0 / .55), 0 0 26px rgb(139 92 255 / .45);
   transition: transform .09s ease-out, box-shadow .09s ease-out; -webkit-tap-highlight-color: transparent; }
+/* BÊTA (28/11) : le mode Monuments, quatrième, avec sa pastille « bêta » à la place du record. */
+.mode-beta { padding: 3px 9px 4px; background: var(--jaune); color: var(--nuit); border: 2px solid #000; border-radius: 8px; box-shadow: -2px 2px 0 #000; font: 14px var(--cartoon); letter-spacing: .5px; }
 .accueil-modes .mode-nom > span:first-child { text-shadow: -1px 1px 0 #3a12a8, -2px 2px 0 #3a12a8, -3px 3px 0 #2d0d8a; }
 .accueil-modes .mode-bouton:active { transform: translate(-4px, 4px) skewX(-15deg); box-shadow: inset 0 3px 0 rgb(255 255 255 / .3), -1px 1px 0 #3d12a6, -2px 2px 0 #2e0c88, -4px 5px 6px rgb(0 0 0 / .55); }
 

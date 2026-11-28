@@ -15,7 +15,7 @@ test('« Jouer » : les trois modes à la place des commandes, dans l’accueil 
   await expect(page.locator('.reperes .mk')).toHaveCount(5);
   await page.getByRole('button', { name: /^(Jouer|Play)/ }).click();
   await expect(page.locator('.accueil.accueil--choix')).toHaveCount(1);
-  await expect(page.locator('.accueil-modes .mode-bouton')).toHaveCount(3);
+  await expect(page.locator('.accueil-modes .mode-bouton')).toHaveCount(4); // trois modes, plus Monuments (bêta, 28/11)
   for (const b of await page.locator('.accueil-modes .mode-bouton').all()) await expect(b).toBeVisible();
   await expect(page.locator('.accueil .accueil-titre')).toBeVisible();
   await expect(page.locator('.reperes .mk')).toHaveCount(5);

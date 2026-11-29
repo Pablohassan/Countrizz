@@ -1,0 +1,806 @@
+<!doctype html>
+<!-- ESSAI JETABLE (29/11, v2) : deux directions artistiques pour les effets de réussite, d'échec et d'encouragement.
+     B « Carnet de voyage » (autocollants découpés, tampons encreurs, étiquette de bagage, cachet de la poste) ;
+     C « Pâte à bonbon » (lettres en relief comme le titre, explosion de BD tramée, confettis physiques, pièce qui vole au score).
+     Servi par le serveur de dev : http://<mac>:5174/essai-effets/index.html ; rien n'est branché dans le jeu. -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Effets Countrizz</title>
+<style>
+@font-face { font-family: 'Chango'; src: url('/fonts/chango-latin.woff2') format('woff2'); font-display: block; }
+:root { --nuit: #16173a; --jaune: #f7dc6f; --violet: #6225e6; --creme: #fff8e7; --vert: #2fbf4a; --rouge: #e8413a; --brun: #8f755a;
+  --cartoon: 'Chango', 'Arial Black', system-ui, sans-serif; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #05061a; color: var(--creme); font-family: system-ui, sans-serif; }
+body { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 6px 0; height: 100dvh; overflow: hidden; }
+.choix, .moments { display: flex; gap: 6px; width: min(100%, 430px); padding: 0 8px; flex: none; }
+.choix button, .moments button { flex: 1; font: 12px var(--cartoon); padding: 8px 4px; border: 2px solid #000; border-radius: 10px; box-shadow: 3px 3px 0 #000; cursor: pointer;
+  background: var(--nuit); color: var(--jaune); }
+.choix button[aria-pressed="true"] { background: var(--violet); color: #fff; }
+.moments button { background: var(--creme); color: var(--nuit); }
+.moments button[data-auto] { background: var(--jaune); flex: .9; }
+.moments button[data-auto][aria-pressed="false"] { background: var(--nuit); color: var(--jaune); }
+.moments button:active, .choix button:active { translate: 2px 2px; box-shadow: 1px 1px 0 #000; }
+
+/* L'écran du jeu (maquette sur une vraie capture) */
+.ecran { position: relative; flex: 1 1 auto; min-height: 0; max-width: 100vw; aspect-ratio: 412 / 915; overflow: hidden; background: url('fond.jpg') center / cover; border-radius: 18px; isolation: isolate; }
+.hud { position: absolute; left: 16px; right: 16px; top: 18px; display: flex; justify-content: space-between; align-items: center; z-index: 2; }
+.hud .quitter { width: 46px; height: 46px; border-radius: 50%; background: var(--nuit); border: 3px solid #000; color: var(--jaune); display: grid; place-items: center; font: 20px system-ui; box-shadow: 3px 3px 0 #000; }
+.hud .sec { font: 24px var(--cartoon); color: var(--jaune); text-shadow: 3px 2px 0 #000; margin-left: 10px; flex: 1; }
+.hud .score { position: relative; background: var(--nuit); color: var(--jaune); border: 3px solid #000; padding: 5px 16px; font: 20px var(--cartoon); transform: skewX(-15deg); box-shadow: 4px 4px 0 #000; }
+.hud .score > span { display: inline-block; transform: skewX(15deg); }
+.jauge { position: absolute; left: 16px; right: 16px; top: 76px; height: 14px; background: rgba(22, 23, 58, .85); border: 2px solid #000; border-radius: 8px; box-shadow: 3px 3px 0 #000; overflow: hidden; z-index: 2; }
+.jauge > i { position: absolute; inset: 0 30% 0 0; background: var(--jaune); border-right: 2px solid #000; transition: right .3s; }
+.bas { position: absolute; left: 14px; right: 18px; bottom: 44px; display: flex; flex-direction: column; gap: 12px; }
+.question { margin: 0; text-align: center; color: var(--jaune); font: 19px var(--cartoon); text-shadow: 4px 2px 1px #000; }
+.reponses { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; }
+.reponse { position: relative; min-height: 56px; padding: 4px 10px; background: var(--violet); color: #fff; border: 2px solid #000; box-shadow: 6px 6px 0 #000; transform: skewX(-15deg);
+  display: grid; place-items: center; font: 15px/1.15 var(--cartoon); transition: opacity .25s, background .15s; }
+.reponse > span { transform: skewX(15deg); }
+.reponse.ok { background: var(--vert); } .reponse.ko { background: var(--rouge); } .reponse.estompe { opacity: .35; }
+.badge { position: absolute; right: -10px; top: -14px; width: 30px; height: 30px; border-radius: 50%; border: 2.5px solid #000; display: grid; place-items: center; color: #fff;
+  font: 700 17px system-ui; box-shadow: 2px 2px 0 #000; transform: skewX(15deg); }
+.badge.v { background: var(--vert); } .badge.x { background: var(--rouge); }
+.calque { position: absolute; inset: 0; pointer-events: none; z-index: 5; }
+.calque > * { position: absolute; }
+canvas.particules { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 6; }
+svg { overflow: visible; }
+
+/* ── C · lettres en pâte (comme le titre) : une couche d'épaisseur et de contour, une couche de bonbon brillant par-dessus ── */
+.mot { left: 0; right: 0; text-align: center; white-space: nowrap; font-family: var(--cartoon); line-height: 1; }
+.mot .l { position: relative; display: inline-block; color: var(--ep); -webkit-text-stroke: 4px #000; paint-order: stroke fill; transform-origin: 50% 90%;
+  text-shadow: 0 1px 0 var(--ep), -1px 2px 0 var(--ep), -1px 3px 0 var(--ep), -2px 4px 0 var(--ep), -2px 5px 0 var(--ep), -3px 6px 0 var(--ep2), -3px 7px 0 var(--ep2), -4px 8px 0 #000, -6px 12px 10px rgba(0,0,0,.55); }
+.mot .l::after { content: attr(data-l); position: absolute; left: 0; top: 0; -webkit-text-stroke: 0; text-shadow: none; color: transparent; background: var(--bonbon); -webkit-background-clip: text; background-clip: text; }
+.mot.jaune { --ep: #b8862b; --ep2: #8f755a; --bonbon: linear-gradient(180deg, #fffdf0 0 9%, #fff2a8 10% 34%, #f7dc6f 35% 58%, #f0a83a 100%); }
+.mot.rouge { --ep: #a3231c; --ep2: #6e1712; --bonbon: linear-gradient(180deg, #fff1ee 0 9%, #ffb3a6 10% 34%, #ff6a5c 35% 58%, #d8332a 100%); }
+.mot.feu { --ep: #b8452b; --ep2: #7a2614; --bonbon: linear-gradient(180deg, #fffbe0 0 9%, #ffe680 10% 30%, #ffb52e 31% 58%, #ff5a2a 100%); }
+.sous { left: 0; right: 0; text-align: center; font: 17px var(--cartoon); color: var(--creme); -webkit-text-stroke: 3px #000; paint-order: stroke fill; text-shadow: -2px 3px 0 #000; }
+.piece { width: 48px; height: 48px; margin: -24px 0 0 -24px; border-radius: 50%; border: 3px solid #000; display: grid; place-items: center; font: 13px var(--cartoon); color: #6b4a12;
+  background: radial-gradient(circle at 35% 30%, #fff6c4 0 12%, #ffd84a 30%, #f0a830 70%, #c77d17 100%); box-shadow: inset 0 -3px 0 rgba(120, 70, 0, .45), inset 0 3px 0 rgba(255,255,255,.6), 2px 3px 0 #000; }
+
+/* ── B · Passeport : un livret qui s'ouvre, le tampon du pays, puis il file dans l'icône du HUD ── */
+.hud-pp { position: relative; width: 30px; height: 38px; margin-right: 12px; border-radius: 4px 6px 6px 4px; border: 2.5px solid #000; box-shadow: 3px 3px 0 #000;
+  background: linear-gradient(150deg, #7a3ff5, #4b16c4); display: grid; place-items: center; }
+.hud-pp::before { content: ''; width: 13px; height: 13px; border-radius: 50%; border: 2px solid #f7dc6f; box-shadow: inset 0 0 0 2px transparent; background: radial-gradient(circle, transparent 3px, #f7dc6f 3px 4px, transparent 4px); }
+.hud-pp b { position: absolute; right: -10px; bottom: -8px; min-width: 20px; height: 20px; padding: 0 4px; border-radius: 10px; background: var(--jaune); color: var(--nuit); border: 2px solid #000; font: 11px/16px var(--cartoon); text-align: center; }
+.passeport { width: 300px; height: 206px; margin: -103px 0 0 -150px; perspective: 1100px; }
+.pp-livre { position: absolute; inset: 0; transform-style: preserve-3d; }
+.pp-fond { position: absolute; inset: 0; border-radius: 12px; border: 2.5px solid #000; background: linear-gradient(150deg, #6a2ff0, #3d12a6); box-shadow: 6px 7px 0 #000; }
+.pp-page { position: absolute; top: 5px; width: 145px; height: 196px; border: 2px solid #000; overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 55%, transparent 0 32px, rgba(98, 37, 230, .12) 32px 34px, transparent 34px),
+    repeating-radial-gradient(circle at 50% 55%, transparent 0 6px, rgba(98, 37, 230, .06) 6px 7px),
+    repeating-linear-gradient(115deg, transparent 0 9px, rgba(98, 37, 230, .045) 9px 10px), #fbf3dc; }
+.pp-page.droite { left: 150px; border-radius: 2px 9px 9px 2px; box-shadow: inset 14px 0 14px -10px rgba(60, 40, 10, .45); }
+.pp-page.gauche { left: 0; top: 0; border-radius: 9px 2px 2px 9px; box-shadow: inset -14px 0 14px -10px rgba(60, 40, 10, .45); }
+.pp-page h6 { margin: 7px 0 0; text-align: center; font: 7.5px var(--cartoon); letter-spacing: 1.5px; color: rgba(61, 18, 166, .55); }
+.pp-couv { position: absolute; left: 150px; top: 0; width: 150px; height: 206px; transform-origin: 0 50%; transform-style: preserve-3d; }
+.pp-couv > div { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.pp-face { border-radius: 4px 12px 12px 4px; border: 2.5px solid #000; background: linear-gradient(150deg, #7a3ff5 0%, #6225e6 45%, #4b16c4 100%);
+  box-shadow: inset 0 3px 0 rgba(255,255,255,.3), inset 6px 0 8px -4px rgba(0,0,0,.5); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: #f7dc6f; }
+.pp-face b { font: 13px var(--cartoon); letter-spacing: 2px; text-shadow: -1px 1px 0 #2d0d8a; }
+.pp-face small { font: 9px var(--cartoon); letter-spacing: 1.5px; opacity: .9; }
+.pp-dos { transform: rotateY(180deg); }
+.pp-dos .pp-page { left: 0; top: 5px; height: 196px; }
+.pp-tampon { position: absolute; }
+
+/* ── Passeport de fin de partie : le récapitulatif des tampons ── */
+.voile-fin { inset: 0; background: rgba(5, 6, 26, .72); }
+.ppg { left: 50%; width: 344px; height: 244px; margin: -122px 0 0 -172px; perspective: 1300px; }
+.ppg .pp-livre { position: absolute; inset: 0; transform-style: preserve-3d; }
+.ppg .pp-page { top: 6px; width: 166px; height: 232px; }
+.ppg .pp-page.droite { left: 172px; }
+.ppg .pp-couv, .ppg .feuille { position: absolute; left: 172px; top: 0; width: 172px; height: 244px; transform-origin: 0 50%; transform-style: preserve-3d; }
+.ppg .feuille { top: 6px; width: 166px; height: 232px; }
+.ppg .pp-couv > div, .ppg .feuille > div { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.ppg .pp-dos, .ppg .f-arriere { transform: rotateY(180deg); }
+.ppg .pp-dos .pp-page, .ppg .feuille .pp-page { left: 0; top: 0; }
+.ppg .pp-couv .pp-dos .pp-page { top: 6px; }
+.identite { position: absolute; inset: 24px 10px 30px; font: 700 8.5px/1.5 system-ui; color: #4a3d6b; }
+.identite .photo { float: left; width: 46px; height: 58px; margin: 0 8px 4px 0; border: 2px solid #000; border-radius: 4px; background: radial-gradient(circle at 50% 40%, #6aa8ff 0 14px, #2a5bd0 15px 16px, #cfe0ff 17px); }
+.identite b { display: block; font: 10px var(--cartoon); color: var(--nuit); }
+.identite .mrz { position: absolute; left: 0; right: 0; bottom: 0; font: 700 7.5px/1.35 ui-monospace, Menlo, monospace; letter-spacing: .5px; color: #4a3d6b; word-break: break-all; }
+.ppg .pp-tampon { transform-origin: 0 0; }
+
+/* passeport v2 : papier de sécurité */
+.ppg .pp-page { background: #f6efdc; box-shadow: inset 0 0 14px rgba(140, 105, 50, .28); }
+.ppg .pp-page.droite { box-shadow: inset 16px 0 16px -12px rgba(70, 45, 10, .5), inset 0 0 14px rgba(140, 105, 50, .25), 1.5px 1px 0 #efe5c9, 3px 2px 0 #e2d4b2, 4.5px 3px 0 #cfbf98; }
+.ppg .pp-page.gauche { box-shadow: inset -16px 0 16px -12px rgba(70, 45, 10, .5), inset 0 0 14px rgba(140, 105, 50, .25), -1.5px 1px 0 #efe5c9, -3px 2px 0 #e2d4b2, -4.5px 3px 0 #cfbf98; }
+.papier { position: absolute; inset: 0; pointer-events: none; }
+.papier .grain { position: absolute; inset: 0; mix-blend-mode: multiply; }
+.papier .micro { position: absolute; left: 6px; right: 6px; font: 600 4.2px/1 ui-monospace, Menlo, monospace; letter-spacing: .6px; color: rgba(90, 60, 160, .55); white-space: nowrap; overflow: hidden; }
+.papier .num { position: absolute; bottom: 6px; font: 700 8px ui-monospace, Menlo, monospace; color: rgba(90, 60, 160, .7); }
+.papier .couture { position: absolute; top: 10px; bottom: 10px; width: 0; border-left: 1.6px dashed rgba(70, 50, 30, .55); }
+</style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <!-- encre d'un tampon : grain troué, bords qui bavent -->
+      <filter id="encre" x="-15%" y="-15%" width="130%" height="130%">
+        <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="4" result="grain"/>
+        <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -4 0 0 0 3.05" result="trous"/>
+        <feComposite in="SourceGraphic" in2="trous" operator="in" result="tache"/>
+        <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="9" result="vague"/>
+        <feDisplacementMap in="tache" in2="vague" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <!-- trame de BD -->
+      <pattern id="trame" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(20)"><circle cx="4.5" cy="4.5" r="2.1" fill="#e98b20"/></pattern>
+      <pattern id="trame-r" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(20)"><circle cx="4.5" cy="4.5" r="2.1" fill="#b62a22"/></pattern>
+      <radialGradient id="estompe"><stop offset=".35" stop-color="#000"/><stop offset="1" stop-color="#fff"/></radialGradient>
+      <mask id="bord-tramé"><circle r="130" fill="url(#estompe)"/></mask>
+      <radialGradient id="soleil" cx="50%" cy="50%"><stop offset="0" stop-color="#fffbe0"/><stop offset=".45" stop-color="#f7dc6f"/><stop offset="1" stop-color="#f0a83a"/></radialGradient>
+      <radialGradient id="braise" cx="50%" cy="50%"><stop offset="0" stop-color="#ffe0d8"/><stop offset=".5" stop-color="#ff7a5c"/><stop offset="1" stop-color="#d8332a"/></radialGradient>
+      <linearGradient id="flamme" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff5a2a"/><stop offset=".55" stop-color="#ffb52e"/><stop offset="1" stop-color="#fff6a0"/></linearGradient>
+      <linearGradient id="reflet" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <!-- encre v2 : densité inégale (zones plus pâles), grain fin, bords qui bavent un peu -->
+      <filter id="encre2" x="-12%" y="-12%" width="124%" height="124%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="11" result="dens"/>
+        <feColorMatrix in="dens" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  .7 0 0 0 .52" result="densite"/>
+        <feTurbulence type="fractalNoise" baseFrequency="1.3" numOctaves="1" seed="3" result="fin"/>
+        <feColorMatrix in="fin" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -3 0 0 0 2.95" result="grain"/>
+        <feComposite in="SourceGraphic" in2="densite" operator="arithmetic" k1="1" result="a"/>
+        <feComposite in="a" in2="grain" operator="in" result="b"/>
+        <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="5" result="v"/>
+        <feDisplacementMap in="b" in2="v" scale="1.1" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <!-- grain du papier -->
+      <filter id="grain-papier"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" seed="2"/><feColorMatrix values="0 0 0 0 .45  0 0 0 0 .35  0 0 0 0 .2  0 0 0 .22 0"/></filter>
+    </defs>
+  </svg>
+  <div class="choix" role="group" aria-label="Style">
+    <button data-v="p" aria-pressed="true">B · Passeport</button>
+    <button data-v="b" aria-pressed="false">B · Carnet</button>
+    <button data-v="c" aria-pressed="false">C · Pâte à bonbon</button>
+  </div>
+  <div class="ecran" id="ecran">
+    <div class="hud"><div class="quitter">✕</div><div class="sec" id="sec">17</div><div class="hud-pp" id="hudpp" title="Passeport"><b id="ppn">6</b></div><div class="score" id="scorebox"><span id="score">★ 40</span></div></div>
+    <div class="jauge"><i id="jauge"></i></div>
+    <div class="bas">
+      <h2 class="question">Quel est ce pays ?</h2>
+      <div class="reponses" id="reponses"></div>
+    </div>
+    <div class="calque" id="calque"></div>
+    <canvas class="particules" id="particules"></canvas>
+  </div>
+  <div class="moments">
+    <button data-auto aria-pressed="true">▶ Auto</button>
+    <button data-m="bon">✓ Juste</button>
+    <button data-m="mauvais">✗ Faux</button>
+    <button data-m="serie">★ Série</button>
+    <button data-m="temps">⏱ Temps</button>
+    <button data-m="fin">📖 Fin</button>
+  </div>
+<script>
+// ───────────────────────── socle ─────────────────────────
+const NOMS = ['Irak', 'Jordanie', 'Syrie', 'Liban'], BON = 1, FAUX = 0;
+const $ = (id) => document.getElementById(id), ecran = $('ecran'), calque = $('calque'), toile = $('particules'), g = toile.getContext('2d');
+let v = 'p', score = 40, tampons = 6, minuteries = [];
+const hasard = (a, b) => a + Math.random() * (b - a);
+const plus_tard = (ms, f) => minuteries.push(setTimeout(f, ms));
+const W = () => ecran.clientWidth, H = () => ecran.clientHeight;
+function ajoute(html, x, y, style = {}) {
+  const d = document.createElement('div'); d.innerHTML = html; d.style.left = x + 'px'; d.style.top = y + 'px';
+  for (const [k, val] of Object.entries(style)) d.style.setProperty(k, val);
+  calque.appendChild(d); return d;
+}
+const boite = (n) => { const r = $('reponses').children[n].getBoundingClientRect(), e = ecran.getBoundingClientRect(); return { x: r.left - e.left, y: r.top - e.top, w: r.width, h: r.height, cx: r.left - e.left + r.width / 2, cy: r.top - e.top + r.height / 2 }; };
+const centreScore = () => { const r = $('scorebox').getBoundingClientRect(), e = ecran.getBoundingClientRect(); return { x: r.left - e.left + r.width / 2, y: r.top - e.top + r.height / 2 }; };
+function grille() {
+  minuteries.forEach(clearTimeout); minuteries = []; particules.length = 0;
+  $('reponses').innerHTML = NOMS.map((n) => `<div class="reponse"><span>${n}</span></div>`).join('');
+  calque.innerHTML = ''; $('jauge').style.right = '30%'; $('sec').textContent = '17';
+}
+function marquer(choisi) {
+  [...$('reponses').children].forEach((b, i) => {
+    if (i === BON) { b.classList.add('ok'); b.insertAdjacentHTML('beforeend', '<span class="badge v">✓</span>'); }
+    else if (i === choisi) { b.classList.add('ko'); b.insertAdjacentHTML('beforeend', '<span class="badge x">✗</span>'); }
+    else b.classList.add('estompe');
+  });
+}
+function tempsFini() { $('jauge').style.right = '100%'; $('sec').textContent = '0'; marquer(-1); }
+// le score compte jusqu'à sa nouvelle valeur et rebondit
+function points(n) {
+  const de = score; score += n; const t0 = performance.now();
+  const pas = () => { const u = Math.min(1, (performance.now() - t0) / 380); $('score').textContent = `★ ${Math.round(de + n * u)}`; if (u < 1) requestAnimationFrame(pas); };
+  pas();
+  $('scorebox').animate([{ scale: 1 }, { scale: 1.28, offset: .3 }, { scale: .94, offset: .65 }, { scale: 1 }], { duration: 420, easing: 'ease-out' });
+}
+function secousse(force = 6, ms = 380) {
+  const k = []; for (let i = 0; i <= 8; i++) { const a = force * (1 - i / 8); k.push({ translate: `${hasard(-a, a)}px ${hasard(-a, a) * .6}px` }); }
+  ecran.animate(k, { duration: ms });
+}
+// vol en arc d'un élément jusqu'au score (Bézier quadratique), puis le score monte
+function volerAuScore(el, de, n, { duree = 650, tours = 0, echelle = .25 } = {}) {
+  const a = centreScore(), c = { x: (de.x + a.x) / 2 + 60, y: Math.min(de.y, a.y) - 90 }, k = [];
+  for (let i = 0; i <= 24; i++) { const t = i / 24, u = 1 - t; const x = u * u * de.x + 2 * u * t * c.x + t * t * a.x, y = u * u * de.y + 2 * u * t * c.y + t * t * a.y;
+    k.push({ left: x + 'px', top: y + 'px', transform: `rotateY(${tours * 360 * t}deg) scale(${1 - (1 - echelle) * t * t})` }); }
+  const anim = el.animate(k, { duration: duree, easing: 'cubic-bezier(.45,.05,.55,.95)', fill: 'forwards' });
+  anim.onfinish = () => { el.remove(); if (n) points(n); };
+}
+
+// ─────────────── particules (confettis, éclats, étincelles) dessinées au contour noir ───────────────
+const particules = [];
+function taille() { const r = window.devicePixelRatio || 1; toile.width = W() * r; toile.height = H() * r; g.setTransform(r, 0, 0, r, 0, 0); }
+function etoile(c, r) { c.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r * .45 : r; c.lineTo(Math.cos(a) * q, Math.sin(a) * q); } c.closePath(); }
+function scintille(c, r) { c.beginPath(); for (let i = 0; i < 8; i++) { const a = -Math.PI / 2 + i * Math.PI / 4, q = i % 2 ? r * .22 : r; c.lineTo(Math.cos(a) * q, Math.sin(a) * q); } c.closePath(); }
+function lance(p) { particules.push({ rot: hasard(0, 6.28), vr: hasard(-8, 8), flip: hasard(0, 6.28), vf: hasard(6, 14), vie: 0, duree: 2.4, g: 900, frein: 1.6, taille: 7, ...p }); }
+function canon(x, y, angle, n, couleurs, force = [650, 1000]) {
+  for (let i = 0; i < n; i++) { const a = angle + hasard(-.32, .32), s = hasard(...force);
+    lance({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, forme: ['papier', 'papier', 'etoile', 'rond'][i % 4], couleur: couleurs[i % couleurs.length], taille: hasard(5, 9), duree: hasard(1.8, 2.6) }); }
+}
+function eclat(x, y, n, forme, couleurs, vitesse = [160, 320], opts = {}) {
+  for (let i = 0; i < n; i++) { const a = (i / n) * 6.28 + hasard(-.25, .25), s = hasard(...vitesse);
+    lance({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, forme, couleur: couleurs[i % couleurs.length], g: 200, frein: 3.2, taille: hasard(6, 11), duree: hasard(.6, .95), ...opts }); }
+}
+let derniere = performance.now();
+function boucle(t) {
+  const dt = Math.min(.05, (t - derniere) / 1000); derniere = t;
+  g.clearRect(0, 0, W(), H());
+  for (let i = particules.length - 1; i >= 0; i--) {
+    const p = particules[i]; p.vie += dt; if (p.vie > p.duree) { particules.splice(i, 1); continue; }
+    p.vx -= p.vx * p.frein * dt; p.vy += p.g * dt - p.vy * p.frein * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.vr * dt; p.flip += p.vf * dt;
+    const fin = Math.min(1, (p.duree - p.vie) / .25), s = p.taille;
+    g.save(); g.translate(p.x, p.y); g.rotate(p.rot); g.globalAlpha = fin;
+    if (p.forme === 'papier') g.scale(1, Math.cos(p.flip));
+    g.fillStyle = p.couleur; g.strokeStyle = '#000'; g.lineWidth = 1.6; g.lineJoin = 'round';
+    if (p.forme === 'papier') { g.beginPath(); g.rect(-s * .6, -s, s * 1.2, s * 2); }
+    else if (p.forme === 'etoile') { g.scale(1, .75 + .25 * Math.cos(p.flip)); etoile(g, s); }
+    else if (p.forme === 'scintille') { const k = .6 + .4 * Math.sin(p.vie * 18); g.scale(k, k); scintille(g, s * 1.3); }
+    else if (p.forme === 'goutte') { g.beginPath(); g.arc(0, 0, s * .45, 0, 6.28); }
+    else { g.beginPath(); g.arc(0, 0, s * .6, 0, 6.28); }
+    g.fill(); if (p.forme !== 'goutte') g.stroke();
+    g.restore();
+  }
+  requestAnimationFrame(boucle);
+}
+
+// ─────────────── formes SVG ───────────────
+// contour festonné (autocollant découpé, rosette)
+function feston(r, n, amp) { let d = ''; for (let i = 0; i <= n * 8; i++) { const a = (i / (n * 8)) * 6.2832, q = r + amp * Math.cos(a * n); d += (i ? 'L' : 'M') + (Math.cos(a) * q).toFixed(1) + ' ' + (Math.sin(a) * q).toFixed(1); } return d + 'Z'; }
+// cercle tracé à la main (feutre) : un peu ovale, qui dépasse son départ
+function cercleMain(w, h) { const pts = []; const t0 = -2.4; for (let i = 0; i <= 30; i++) { const a = t0 + (i / 30) * (6.28 + .55), j = 1 + hasard(-.035, .035) + i * .002;
+  pts.push([Math.cos(a) * w / 2 * j, Math.sin(a) * h / 2 * j]); } return 'M' + pts.map((p) => p.map((x) => x.toFixed(1)).join(' ')).join('L'); }
+// explosion de BD : étoile à pointes irrégulières
+function explosion(r, n) { let d = ''; for (let i = 0; i < n * 2; i++) { const a = (i / (n * 2)) * 6.2832, q = i % 2 ? r * hasard(.62, .72) : r * hasard(.92, 1.06); d += (i ? 'L' : 'M') + (Math.cos(a) * q).toFixed(1) + ' ' + (Math.sin(a) * q).toFixed(1); } return d + 'Z'; }
+function cheminEtoile(r1, r2) { let d = ''; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r2 : r1; d += (i ? 'L' : 'M') + (Math.cos(a) * q).toFixed(1) + ' ' + (Math.sin(a) * q).toFixed(1); } return d + 'Z'; }
+
+// ═════════════════════════ B · CARNET DE VOYAGE ═════════════════════════
+const ENCRE_R = '#e0261c', ENCRE_N = '#fff8e7';
+// autocollant rond « Bon voyage » : bord découpé blanc, anneau violet, drapeau, bandeau
+function autocollantRond(drapeau, texte) {
+  const id = 'c' + Math.random().toString(36).slice(2, 7);
+  return `<svg width="200" height="200" viewBox="-100 -100 200 200" style="display:block">
+    <defs><clipPath id="${id}"><path d="${feston(90, 16, 4)}"/></clipPath><clipPath id="${id}d"><circle r="33" cy="-12"/></clipPath>
+      <path id="${id}t" d="M -62 0 A 62 62 0 1 1 62 0 A 62 62 0 1 1 -62 0"/></defs>
+    <path d="${feston(90, 16, 4)}" fill="#fff" stroke="#000" stroke-width="3.5"/>
+    <circle r="79" fill="var(--violet)" stroke="#000" stroke-width="2"/>
+    <circle r="71" fill="var(--creme)"/>
+    <text font-family="Chango" font-size="10" fill="var(--violet)"><textPath href="#${id}t" textLength="386" lengthAdjust="spacingAndGlyphs">BON VOYAGE ✦ COUNTRIZZ ✦ BON VOYAGE ✦ COUNTRIZZ ✦</textPath></text>
+    <circle r="36" cy="-12" fill="#000"/><image href="/data/flags/${drapeau}.svg" x="-52" y="-45" width="104" height="66" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id}d)"/>
+    <circle r="33" cy="-12" fill="none" stroke="#fff" stroke-width="2.5"/>
+    <path d="M-84 24 L-70 36 L-84 48 L-56 48 L-56 24 Z M84 24 L70 36 L84 48 L56 48 L56 24 Z" fill="#3d12a6" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M-66 18 L66 18 L66 50 L-66 50 Z" fill="var(--violet)" stroke="#000" stroke-width="2.5"/>
+    <text y="42" text-anchor="middle" font-family="Chango" font-size="21" fill="#fff" stroke="#000" stroke-width="4" paint-order="stroke">${texte}</text>
+    <g clip-path="url(#${id})"><rect class="reflet" x="-40" y="-130" width="44" height="260" fill="url(#reflet)" transform="rotate(25) translate(-170 0)"/></g>
+  </svg>`;
+}
+// la pose : l'autocollant arrive incliné en l'air, se plaque, son ombre se resserre ; puis un reflet passe
+function poser(el, rot = -8, delai = 0) {
+  el.animate([
+    { transform: `perspective(600px) translateY(-46px) rotateX(38deg) rotateY(-24deg) rotate(${rot - 14}deg) scale(1.3)`, filter: 'drop-shadow(18px 26px 6px rgba(0,0,0,.35))', opacity: 0 },
+    { opacity: 1, offset: .25 },
+    { transform: `perspective(600px) translateY(0) rotateX(0) rotateY(0) rotate(${rot + 2}deg) scale(.96)`, filter: 'drop-shadow(4px 5px 0 #000)', offset: .7 },
+    { transform: `perspective(600px) rotate(${rot}deg) scale(1)`, filter: 'drop-shadow(5px 6px 0 #000)' },
+  ], { duration: 520, delay: delai, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'both' });
+  const r = el.querySelector('.reflet');
+  if (r) r.animate([{ transform: 'rotate(25deg) translate(-170px, 0)' }, { transform: 'rotate(25deg) translate(170px, 0)' }], { duration: 650, delay: delai + 480, easing: 'ease-in-out', fill: 'both' });
+}
+function tampon(svg, x, y, rot, couleur, delai = 0) {
+  const el = ajoute(`<div style="filter:url(#encre);color:${couleur}">${svg}</div>`, x, y);
+  el.style.transform = `translate(-50%,-50%) rotate(${rot}deg)`;
+  el.animate([{ transform: `translate(-50%,-50%) rotate(${rot - 6}deg) scale(1.7)`, opacity: 0 }, { opacity: .2, offset: .6 },
+    { transform: `translate(-50%,-50%) rotate(${rot}deg) scale(.97)`, opacity: .95, offset: .85 }, { transform: `translate(-50%,-50%) rotate(${rot}deg) scale(1)`, opacity: .92 }],
+    { duration: 260, delay: delai, easing: 'cubic-bezier(.6,0,.9,.6)', fill: 'both' });
+  plus_tard(delai + 220, () => { secousse(3, 220); eclat(x, y, 14, 'goutte', [couleur], [60, 170], { g: 0, frein: 6, duree: .5, taille: hasard(3, 5) }); });
+  return el;
+}
+const tamponRate = () => { const id = 'r' + Math.random().toString(36).slice(2, 7); return `<svg width="156" height="68" viewBox="0 0 156 68">
+  <defs><mask id="${id}"><rect width="156" height="68" fill="#fff"/><rect x="9" y="9" width="138" height="50" rx="5" fill="none" stroke="#000" stroke-width="2.5"/>
+    <text x="78" y="47" text-anchor="middle" font-family="Chango" font-size="31" letter-spacing="5" fill="#000">RATÉ</text></mask></defs>
+  <rect x="2" y="2" width="152" height="64" rx="9" fill="currentColor" mask="url(#${id})"/></svg>`; };
+function cachetPoste() {
+  const id = 'p' + Math.random().toString(36).slice(2, 7);
+  const vagues = [0, 1, 2, 3, 4].map((i) => { let d = `M 100 ${22 + i * 14}`; for (let x = 100; x <= 250; x += 6) d += ` L ${x} ${(22 + i * 14 + Math.sin(x / 9) * 4).toFixed(1)}`; return `<path d="${d}" fill="none" stroke="currentColor" stroke-width="3"/>`; }).join('');
+  return `<svg width="250" height="100" viewBox="0 0 250 100"><defs><path id="${id}" d="M 12 50 A 38 38 0 1 1 88 50 A 38 38 0 1 1 12 50"/></defs>
+    <circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="50" cy="50" r="30" fill="none" stroke="currentColor" stroke-width="2"/>
+    <text font-family="Chango" font-size="9" fill="currentColor"><textPath href="#${id}" textLength="236" lengthAdjust="spacingAndGlyphs">TEMPS ÉCOULÉ ✦ COUNTRIZZ ✦ TEMPS ÉCOULÉ ✦</textPath></text>
+    <text x="50" y="57" text-anchor="middle" font-family="Chango" font-size="19" fill="currentColor">FIN</text>${vagues}</svg>`;
+}
+// étiquette de bagage suspendue à l'épingle du jeu, qui se balance
+function etiquette(x, y, titre, ligne) {
+  const el = ajoute(`<svg width="180" height="150" viewBox="-90 -14 180 150">
+      <path d="M0 0 C 10 24, -12 40, 0 58" fill="none" stroke="#5a4630" stroke-width="2.2"/>
+      <g transform="translate(0 58)">
+        <path d="M-84 14 L-70 0 L70 0 L84 14 L84 70 Q84 76 78 76 L-78 76 Q-84 76 -84 70 Z" fill="var(--creme)" stroke="#000" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M-84 22 L84 22" stroke="var(--violet)" stroke-width="5"/>
+        <circle cy="11" r="5.5" fill="#fff" stroke="#000" stroke-width="2.5"/>
+        <text y="46" text-anchor="middle" font-family="Chango" font-size="12" fill="var(--nuit)">${titre}</text>
+        <text y="64" text-anchor="middle" font-family="system-ui" font-weight="700" font-size="10.5" fill="#5a4630">${ligne}</text>
+      </g>
+      <circle r="6.5" fill="var(--creme)" stroke="#000" stroke-width="2.5"/>
+    </svg>`, x - 90, y - 14, { 'transform-origin': '90px 14px', filter: 'drop-shadow(3px 4px 0 rgba(0,0,0,.85))' });
+  el.animate([{ rotate: '-34deg', opacity: 0 }, { rotate: '24deg', opacity: 1, offset: .18 }, { rotate: '-15deg', offset: .36 }, { rotate: '9deg', offset: .54 }, { rotate: '-5deg', offset: .7 }, { rotate: '2deg', offset: .85 }, { rotate: '0deg' }],
+    { duration: 1700, easing: 'ease-in-out', fill: 'both' });
+  return el;
+}
+// cercle au feutre jaune autour d'une réponse
+function feutre(b, delai) {
+  const w = b.w + 34, h = b.h + 30, d = cercleMain(w, h);
+  const el = ajoute(`<svg width="${w + 20}" height="${h + 20}" viewBox="${-w / 2 - 10} ${-h / 2 - 10} ${w + 20} ${h + 20}"><path d="${d}" fill="none" stroke="#000" stroke-width="7" stroke-linecap="round" transform="translate(2 2)"/><path d="${d}" fill="none" stroke="var(--jaune)" stroke-width="4.5" stroke-linecap="round"/></svg>`, b.cx - w / 2 - 10, b.cy - h / 2 - 10);
+  el.querySelectorAll('path').forEach((p) => { const L = p.getTotalLength(); p.style.strokeDasharray = L; p.animate([{ strokeDashoffset: L }, { strokeDashoffset: 0 }], { duration: 520, delay: delai, easing: 'cubic-bezier(.5,0,.3,1)', fill: 'both' }); });
+}
+function etoileOr(n) {
+  const d = cheminEtoile(29, 13);
+  return `<svg width="64" height="64" viewBox="-32 -32 64 64"><path d="${d}" fill="#ffd84a" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke"/>
+    <path d="${cheminEtoile(34, 17)}" fill="none" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#c77d17" stroke-width="1.5"/>
+    <text y="6" text-anchor="middle" font-family="Chango" font-size="13" fill="#6b4a12">+${n}</text></svg>`;
+}
+function bonusEtoile(b, n, delai) {
+  plus_tard(delai, () => { const el = ajoute(etoileOr(n), b.cx, b.y - 6, { margin: '-32px 0 0 -32px' }); volerAuScore(el, { x: b.cx, y: b.y - 6 }, n, { duree: 700, tours: 1, echelle: .35 }); });
+}
+const B = {
+  bon() {
+    marquer(BON); const b = boite(BON), cx = W() / 2, cy = H() * .37;
+    const el = ajoute(autocollantRond('jor', 'BRAVO !'), cx - 100, cy - 100); poser(el, -8);
+    plus_tard(380, () => eclat(cx, cy, 12, 'scintille', ['#fff', '#ffd84a'], [120, 230], { duree: .8 }));
+    bonusEtoile(b, 10, 250);
+    plus_tard(1500, () => volerAuScore(el, { x: cx - 100, y: cy - 100 }, 0, { duree: 520, echelle: .12 }));
+  },
+  mauvais() {
+    // la case ratée reste violette : c'est le tampon qui la marque
+    marquer(-1); const f = boite(FAUX), b = boite(BON), rate = $('reponses').children[FAUX];
+    rate.classList.remove('estompe'); rate.insertAdjacentHTML('beforeend', '<span class="badge x">✗</span>');
+    tampon(tamponRate(), f.cx, f.cy, -11, ENCRE_R, 60);
+    feutre(b, 420);
+    plus_tard(520, () => etiquette(W() / 2, H() * .3, 'C’était la Jordanie !', 'Presque ! Elle est voisine.'));
+  },
+  serie() {
+    marquer(BON); const b = boite(BON), cy = H() * .38;
+    ['irq', 'lbn', 'jor'].forEach((c, i) => {
+      const x = W() / 2 + (i - 1) * 78, el = ajoute(`<svg width="70" height="50" viewBox="-35 -25 70 50"><rect x="-31" y="-21" width="62" height="42" rx="7" fill="#fff" stroke="#000" stroke-width="3"/><image href="/data/flags/${c}.svg" x="-25" y="-15" width="50" height="30" preserveAspectRatio="xMidYMid slice"/></svg>`, x - 35, cy - 128);
+      poser(el, [-9, 5, -4][i], i * 130);
+      plus_tard(i * 130 + 330, () => eclat(x, cy - 103, 6, 'scintille', ['#fff', '#ffd84a'], [80, 150], { duree: .6 }));
+    });
+    plus_tard(430, () => {
+      const r = ajoute(`<svg width="200" height="200" viewBox="-100 -100 200 200">
+          <path d="M-30 40 L-52 96 L-36 86 L-26 100 L-6 46 Z M30 40 L52 96 L36 86 L26 100 L6 46 Z" fill="var(--violet)" stroke="#000" stroke-width="3" stroke-linejoin="round"/>
+          <path d="${feston(66, 22, 5)}" fill="#ffd84a" stroke="#000" stroke-width="3.5"/><circle r="50" fill="var(--creme)" stroke="#000" stroke-width="2.5"/>
+          <circle r="44" fill="none" stroke="#ffd84a" stroke-width="3" stroke-dasharray="2 5"/>
+          <text y="8" text-anchor="middle" font-family="Chango" font-size="36" fill="var(--violet)" stroke="#000" stroke-width="1.5">×3</text>
+          <text y="30" text-anchor="middle" font-family="Chango" font-size="10.5" fill="var(--nuit)">DE SUITE !</text></svg>`, W() / 2 - 100, cy - 60);
+      poser(r, 6);
+      plus_tard(380, () => eclat(W() / 2, cy + 40, 16, 'scintille', ['#fff', '#ffd84a', '#f7dc6f'], [150, 280], { duree: .9 }));
+    });
+    bonusEtoile(b, 10, 300);
+  },
+  temps() {
+    tempsFini();
+    tampon(cachetPoste(), W() / 2 + 20, H() * .62, -7, ENCRE_N, 80);
+    plus_tard(560, () => etiquette(W() / 2, H() * .2, 'Trop tard !', 'La prochaine sera la bonne.'));
+  },
+};
+
+// ═════════════════════════ C · PÂTE À BONBON ═════════════════════════
+// 29/11 : sans l'explosion en étoile derrière les mots (« trop imposante ») ; boum() gardé hors service
+function mot(texte, couleur, y, taille) {
+  const el = ajoute([...texte].map((c) => c === ' ' ? '<span style="display:inline-block;width:.3em"></span>' : `<span class="l" data-l="${c}">${c}</span>`).join(''), 0, y);
+  el.className = 'mot ' + couleur; el.style.fontSize = taille + 'px';
+  return el;
+}
+// lettres une à une : chute, écrasement, rebond ; puis elles ondulent ; puis elles s'envolent
+function sautent(el, delai = 0, depart = -150) {
+  [...el.querySelectorAll('.l')].forEach((l, i) => {
+    l.animate([
+      { transform: `translateY(${depart}px) scale(.5, 1.35) rotate(${hasard(-25, 25)}deg)`, opacity: 0, easing: 'cubic-bezier(.55,0,1,.45)' },
+      { opacity: 1, offset: .2 },
+      { transform: 'translateY(0) scale(1.32, .66) rotate(0deg)', offset: .5, easing: 'cubic-bezier(.2,.7,.4,1)' },
+      { transform: 'translateY(-22px) scale(.88, 1.16)', offset: .7, easing: 'cubic-bezier(.6,0,.8,.6)' },
+      { transform: 'translateY(0) scale(1.1, .9)', offset: .85 },
+      { transform: 'translateY(0) scale(1, 1)' },
+    ], { duration: 640, delay: delai + i * 55, fill: 'both' });
+    l.animate([{ translate: '0 0' }, { translate: '0 -6px' }, { translate: '0 0' }], { duration: 700, delay: delai + 700 + i * 70, iterations: 2, easing: 'ease-in-out' });
+    l.animate([{ scale: 1, opacity: 1 }, { scale: 1.35, opacity: 1, offset: .4 }, { scale: 0, opacity: 0 }], { duration: 320, delay: delai + 1700 + i * 35, easing: 'ease-in', fill: 'forwards' });
+  });
+}
+function gelee(el, delai) { el.querySelectorAll('.l').forEach((l, i) => l.animate([{ rotate: '0deg' }, { rotate: `${i % 2 ? 9 : -9}deg` }, { rotate: `${i % 2 ? -6 : 6}deg` }, { rotate: '0deg' }], { duration: 520, delay: delai + i * 40, iterations: 2, easing: 'ease-in-out' })); }
+function boum(cx, cy, r, rouge = false, delai = 0) {
+  const d = explosion(r, 13);
+  const el = ajoute(`<svg width="${r * 3}" height="${r * 3}" viewBox="${-r * 1.5} ${-r * 1.5} ${r * 3} ${r * 3}">
+      <g class="traits">${Array.from({ length: 22 }, (_, i) => { const a = i / 22 * 6.28, q1 = r * 1.12, q2 = r * hasard(1.3, 1.48); return `<line x1="${(Math.cos(a) * q1).toFixed(1)}" y1="${(Math.sin(a) * q1).toFixed(1)}" x2="${(Math.cos(a) * q2).toFixed(1)}" y2="${(Math.sin(a) * q2).toFixed(1)}" stroke="#000" stroke-width="${hasard(2, 4).toFixed(1)}" stroke-linecap="round"/>`; }).join('')}</g>
+      <path d="${d}" fill="#000" transform="translate(-6 8)"/>
+      <path d="${d}" fill="url(#${rouge ? 'braise' : 'soleil'})" stroke="#000" stroke-width="5" stroke-linejoin="round"/>
+      <path d="${d}" fill="url(#${rouge ? 'trame-r' : 'trame'})" mask="url(#bord-tramé)" opacity=".85"/>
+      <path d="${explosion(r * .55, 9)}" fill="#fff" opacity=".45"/></svg>`, cx - r * 1.5, cy - r * 1.5);
+  const s = el.querySelector('svg');
+  s.animate([{ transform: 'scale(0) rotate(-30deg)' }, { transform: 'scale(1.18) rotate(6deg)', offset: .45 }, { transform: 'scale(.94) rotate(-2deg)', offset: .7 }, { transform: 'scale(1) rotate(0)' }], { duration: 480, delay: delai, easing: 'ease-out', fill: 'both' });
+  el.animate([{ rotate: '0deg' }, { rotate: '8deg' }], { duration: 1600, delay: delai + 480, easing: 'linear', fill: 'forwards' });
+  el.animate([{ opacity: 1, scale: 1 }, { opacity: 0, scale: 1.3 }], { duration: 260, delay: delai + 1750, fill: 'forwards' });
+  el.querySelector('.traits').animate([{ opacity: 0 }, { opacity: 1, offset: .2 }, { opacity: 0 }], { duration: 420, delay: delai + 60, fill: 'both' });
+  return el;
+}
+function sousTitre(texte, y, delai) {
+  const el = ajoute(texte, 0, y); el.className = 'sous';
+  el.animate([{ transform: 'scale(0) rotate(-6deg)' }, { transform: 'scale(1.15) rotate(2deg)', offset: .6 }, { transform: 'scale(1) rotate(-1deg)' }], { duration: 380, delay: delai, easing: 'ease-out', fill: 'both' });
+  el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 250, delay: delai + 1300, fill: 'forwards' });
+}
+function piece(b, n, delai) {
+  plus_tard(delai, () => {
+    const el = ajoute(`<div class="piece">+${n}</div>`, b.cx, b.y);
+    el.animate([{ transform: 'translateY(0) scale(.3)' }, { transform: 'translateY(-50px) scale(1.15)', offset: .55 }, { transform: 'translateY(-38px) scale(1)' }], { duration: 300, easing: 'ease-out' })
+      .onfinish = () => volerAuScore(el, { x: b.cx, y: b.y - 38 }, n, { duree: 620, tours: 2, echelle: .55 });
+  });
+}
+const BONBONS = ['#f7dc6f', '#6225e6', '#fff8e7', '#2fbf4a', '#ff8a3d', '#a27cff'];
+const C = {
+  bon() {
+    marquer(BON); const b = boite(BON), cy = H() * .37;
+    sautent(mot('SUPER !', 'jaune', cy - 34, 54), 90);
+    plus_tard(200, () => { canon(-10, H() * .72, -1.05, 34, BONBONS); canon(W() + 10, H() * .72, -2.09, 34, BONBONS); });
+    $('reponses').children[BON].animate([{ scale: 1 }, { scale: '1.12 .86' }, { scale: '.95 1.08' }, { scale: 1 }], { duration: 360 });
+    piece(b, 10, 260);
+  },
+  mauvais() {
+    marquer(FAUX); const f = boite(FAUX), cy = H() * .37, bouton = $('reponses').children[FAUX];
+    bouton.animate([{ scale: 1 }, { scale: '1.18 .55', offset: .25 }, { scale: '.9 1.15', offset: .55 }, { scale: '1.04 .96', offset: .8 }, { scale: 1 }], { duration: 520, easing: 'ease-out' });
+    secousse(5, 320);
+    const m = mot('OUPS !', 'rouge', cy - 30, 50); sautent(m, 60, -60); gelee(m, 700);
+    sousTitre('C’était la Jordanie !', cy + 40, 520);
+    // étoiles qui tournent au-dessus de la case ratée (le personnage est sonné)
+    const tete = ajoute('', f.cx, f.y - 8);
+    for (let i = 0; i < 3; i++) {
+      const s = document.createElement('div'); s.innerHTML = `<svg width="22" height="22" viewBox="-11 -11 22 22"><path d="${cheminEtoile(10, 4)}" fill="var(--jaune)" stroke="#000" stroke-width="2"/></svg>`;
+      s.style.cssText = 'position:absolute;left:-11px;top:-11px'; tete.appendChild(s);
+      const k = []; for (let j = 0; j <= 24; j++) { const a = (j / 24) * 6.28 * 2 + i * 2.09; k.push({ transform: `translate(${(Math.cos(a) * 38).toFixed(1)}px, ${(Math.sin(a) * 10).toFixed(1)}px) scale(${(.75 + .25 * Math.sin(a)).toFixed(2)})`, opacity: j > 20 ? (24 - j) / 4 : 1 }); }
+      s.animate(k, { duration: 1700, delay: 300, fill: 'both' });
+    }
+  },
+  serie() {
+    marquer(BON); const b = boite(BON), cy = H() * .36;
+    // flammes derrière le mot
+    const fl = ajoute(`<svg width="360" height="300" viewBox="-180 -280 360 300">${[-150, -100, -52, 0, 52, 100, 150].map((x, i) => { const h = [150, 200, 240, 270, 240, 200, 150][i]; return `<path class="fl" d="M${x} 0 C ${x - 44} -${h * .35}, ${x - 14} -${h * .7}, ${x + (i % 2 ? 10 : -10)} -${h} C ${x + 14} -${h * .7}, ${x + 44} -${h * .35}, ${x} 0 Z" fill="url(#flamme)" stroke="#000" stroke-width="3.5" style="transform-box:fill-box;transform-origin:50% 100%"/>`; }).join('')}</svg>`, W() / 2 - 180, cy - 240);
+    fl.querySelectorAll('.fl').forEach((p, i) => {
+      p.animate([{ transform: 'scale(1, 0)' }, { transform: 'scale(1, 1.1)', offset: .6 }, { transform: 'scale(1, 1)' }], { duration: 380, delay: 100 + i * 40, fill: 'backwards', easing: 'ease-out' });
+      p.animate([{ transform: 'scale(1, 1)' }, { transform: 'scale(.92, 1.12)' }, { transform: 'scale(1.04, .94)' }, { transform: 'scale(1, 1)' }], { duration: 300, delay: 480 + i * 50, iterations: 4 });
+    });
+    fl.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 250, delay: 1800, fill: 'forwards' });
+    sautent(mot('COMBO ×3', 'feu', cy - 14, 44), 120);
+    sousTitre('Tu es en feu !', cy + 50, 700);
+    plus_tard(220, () => { canon(-10, H() * .72, -1.05, 60, BONBONS, [750, 1150]); canon(W() + 10, H() * .72, -2.09, 60, BONBONS, [750, 1150]); });
+    plus_tard(700, () => canon(W() / 2, H() * .8, -1.57, 40, ['#ffd84a', '#ff8a3d', '#fff8e7'], [700, 1050]));
+    piece(b, 10, 260);
+  },
+  temps() {
+    tempsFini(); const cy = H() * .33;
+    const rv = ajoute(`<svg width="120" height="130" viewBox="-60 -70 120 130">
+        <circle cx="-34" cy="-40" r="17" fill="var(--jaune)" stroke="#000" stroke-width="4"/><circle cx="34" cy="-40" r="17" fill="var(--jaune)" stroke="#000" stroke-width="4"/>
+        <path d="M-30 38 L-40 54 M30 38 L40 54" stroke="#000" stroke-width="6" stroke-linecap="round"/>
+        <circle r="44" fill="#000" transform="translate(-5 6)"/><circle r="44" fill="var(--rouge)" stroke="#000" stroke-width="4"/>
+        <circle r="33" fill="var(--creme)" stroke="#000" stroke-width="3"/>
+        <path d="M0 0 L0 -24 M0 0 L15 8" stroke="#000" stroke-width="4.5" stroke-linecap="round"/><circle r="4" fill="#000"/>
+        <path d="M-16 -36 Q-30 -30 -26 -18" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+        <g class="ondes" stroke="#000" stroke-width="4" stroke-linecap="round" fill="none"><path d="M-62 -36 L-74 -44 M-64 -18 L-80 -18 M62 -36 L74 -44 M64 -18 L80 -18"/></g></svg>`, W() / 2 - 60, cy - 160);
+    const s = rv.querySelector('svg');
+    s.animate([{ transform: 'translateY(-200px)' }, { transform: 'translateY(0) scale(1.2, .8)', offset: .6 }, { transform: 'translateY(-14px) scale(.92, 1.08)', offset: .8 }, { transform: 'translateY(0) scale(1)' }], { duration: 520, easing: 'ease-in', fill: 'both' });
+    rv.animate([{ rotate: '-13deg' }, { rotate: '13deg' }], { duration: 70, delay: 520, iterations: 16, direction: 'alternate' });
+    rv.querySelector('.ondes').animate([{ opacity: 0 }, { opacity: 1 }], { duration: 140, delay: 520, iterations: 8, direction: 'alternate', fill: 'both' });
+    rv.animate([{ opacity: 1, scale: 1 }, { opacity: 0, scale: .6 }], { duration: 260, delay: 1800, fill: 'forwards' });
+    plus_tard(560, () => secousse(4, 500));
+    sautent(mot('TROP TARD !', 'rouge', cy + 4, 40), 520, -90);
+    sousTitre('Allez, on se rattrape !', cy + 62, 1000);
+  },
+};
+
+
+// ═════════════════════════ B · PASSEPORT ═════════════════════════
+const AVION = 'M-15 1 L-3 0 L5 -11 L9 -11 L5 0 L12 1 L15 -4 L18 -4 L16 2 L18 8 L15 8 L12 3 L5 4 L9 15 L5 15 L-3 4 L-15 3 Z';
+// tampons : rond « ADMIS » (vert), rectangle « REFUSÉ » (rouge), hexagone « VISA EXPIRÉ » (violet)
+function visa(type, pays, manche = 7) {
+  const id = 'v' + Math.random().toString(36).slice(2, 7);
+  if (type === 'ok') return `<svg width="112" height="112" viewBox="-56 -56 112 112"><defs><path id="${id}" d="M -43 6 A 43 43 0 1 1 43 6"/></defs>
+    <circle r="51" fill="none" stroke="currentColor" stroke-width="4"/><circle r="38" fill="none" stroke="currentColor" stroke-width="1.6"/>
+    <text font-family="Chango" font-size="10" fill="currentColor"><textPath href="#${id}" startOffset="50%" text-anchor="middle">✦ ${pays.toUpperCase()} ✦</textPath></text>
+    <path d="${AVION}" fill="currentColor" transform="translate(0 -12) rotate(-20)"/>
+    <text y="14" text-anchor="middle" font-family="Chango" font-size="14" fill="currentColor" letter-spacing="1">ADMIS</text>
+    <text y="29" text-anchor="middle" font-family="Chango" font-size="7" fill="currentColor" letter-spacing="1">MANCHE ${manche}</text>
+    <path d="M-30 40 L30 40" stroke="currentColor" stroke-width="1.6"/></svg>`;
+  if (type === 'refus') return `<svg width="132" height="78" viewBox="0 0 132 78"><rect x="3" y="3" width="126" height="72" rx="8" fill="none" stroke="currentColor" stroke-width="4.5"/>
+    <rect x="10" y="10" width="112" height="58" rx="4" fill="none" stroke="currentColor" stroke-width="1.6"/>
+    <text x="66" y="40" text-anchor="middle" font-family="Chango" font-size="22" letter-spacing="3" fill="currentColor">REFUSÉ</text>
+    <text x="66" y="58" text-anchor="middle" font-family="Chango" font-size="9.5" letter-spacing="1.5" fill="currentColor">${pays.toUpperCase()}</text></svg>`;
+  return `<svg width="128" height="96" viewBox="-64 -48 128 96"><path d="M-58 0 L-36 -42 L36 -42 L58 0 L36 42 L-36 42 Z" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M-48 0 L-30 -33 L30 -33 L48 0 L30 33 L-30 33 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+    <text y="-12" text-anchor="middle" font-family="Chango" font-size="10" letter-spacing="3" fill="currentColor">VISA</text>
+    <text y="9" text-anchor="middle" font-family="Chango" font-size="18" letter-spacing="1" fill="currentColor">EXPIRÉ</text>
+    <text y="24" text-anchor="middle" font-family="Chango" font-size="7" letter-spacing="1" fill="currentColor">TEMPS ÉCOULÉ</text></svg>`;
+}
+const VERT = '#1d8a3c', ROUGE = '#d0241b', VIOLET = '#4b16c4';
+// le livret : fond, page droite, couverture (sa face intérieure est la page gauche) ; anciens tampons pâlis à gauche
+function livret(gauche) {
+  const el = ajoute(`<div class="pp-livre"><div class="pp-fond"></div>
+      <div class="pp-page droite"><h6>ENTRÉES · VISAS</h6></div>
+      <div class="pp-couv"><div class="pp-face"><svg width="54" height="54" viewBox="-27 -27 54 54"><circle r="22" fill="none" stroke="#f7dc6f" stroke-width="3"/><ellipse rx="10" ry="22" fill="none" stroke="#f7dc6f" stroke-width="2"/><path d="M-22 0 L22 0 M-18 -11 L18 -11 M-18 11 L18 11" stroke="#f7dc6f" stroke-width="2"/></svg><b>PASSEPORT</b><small>COUNTRIZZ</small></div>
+        <div class="pp-dos"><div class="pp-page gauche"><h6>ENTRÉES · VISAS</h6>${gauche}</div></div></div></div>`, W() / 2, H() * .35);
+  el.className = 'passeport'; return el;
+}
+const ancien = (pays, x, y, rot, op = .42) => `<div class="pp-tampon" style="left:${x}px;top:${y}px;transform:scale(.62) rotate(${rot}deg);transform-origin:0 0;opacity:${op};filter:url(#encre);color:${VERT}">${visa('ok', pays)}</div>`;
+// arrivée fermé (décalé pour être centré), ouverture de la couverture ; fermeture puis vol jusqu'à l'icône du HUD
+function ouvrir(pp) {
+  const livre = pp.querySelector('.pp-livre'), couv = pp.querySelector('.pp-couv');
+  livre.animate([{ transform: 'translate(-75px, 330px) rotate(14deg) scale(.8)' }, { transform: 'translate(-75px, -10px) rotate(-3deg) scale(1.03)', offset: .7 }, { transform: 'translate(-75px, 0) rotate(0) scale(1)' }],
+    { duration: 380, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'both' })
+    .onfinish = () => livre.animate([{ transform: 'translateX(-75px)' }, { transform: 'translateX(0)' }], { duration: 420, easing: 'cubic-bezier(.3,.7,.3,1)', fill: 'forwards' });
+  couv.animate([{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(-180deg)' }], { duration: 420, delay: 380, easing: 'cubic-bezier(.3,.7,.3,1)', fill: 'both' });
+}
+function fermer(pp, delai) {
+  const livre = pp.querySelector('.pp-livre'), couv = pp.querySelector('.pp-couv');
+  plus_tard(delai, () => {
+    couv.animate([{ transform: 'rotateY(-180deg)' }, { transform: 'rotateY(0deg)' }], { duration: 340, easing: 'ease-in-out', fill: 'forwards' });
+    livre.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-75px)' }], { duration: 340, easing: 'ease-in-out', fill: 'forwards' }).onfinish = () => {
+      const r = $('hudpp').getBoundingClientRect(), e = ecran.getBoundingClientRect(), dx = r.left - e.left + r.width / 2 - W() / 2, dy = r.top - e.top + r.height / 2 - H() * .35;
+      pp.animate([{ transform: 'translate(0,0) scale(1) rotate(0)' }, { transform: `translate(${dx * .4}px, ${dy * .4 - 60}px) scale(.55) rotate(-10deg)`, offset: .45 }, { transform: `translate(${dx}px, ${dy}px) scale(.1) rotate(-20deg)` }],
+        { duration: 480, easing: 'ease-in', fill: 'forwards' }).onfinish = () => { pp.remove(); $('ppn').textContent = ++tampons; $('hudpp').animate([{ scale: 1 }, { scale: 1.35, rotate: '-8deg' }, { scale: 1 }], { duration: 380 }); };
+    };
+  });
+}
+function frapper(pp, svg, couleur, x, y, rot, delai) {
+  const page = pp.querySelector('.pp-page.droite');
+  plus_tard(delai, () => {
+    const t = document.createElement('div'); t.className = 'pp-tampon'; t.style.cssText = `left:${x}px;top:${y}px;filter:url(#encre);color:${couleur}`; t.innerHTML = svg; page.appendChild(t);
+    t.animate([{ transform: `translate(-50%,-50%) rotate(${rot - 8}deg) scale(1.9)`, opacity: 0 }, { opacity: .25, offset: .55 }, { transform: `translate(-50%,-50%) rotate(${rot}deg) scale(.95)`, opacity: .95, offset: .85 }, { transform: `translate(-50%,-50%) rotate(${rot}deg) scale(1)`, opacity: .9 }],
+      { duration: 240, easing: 'cubic-bezier(.6,0,.9,.6)', fill: 'both' });
+    plus_tard(210, () => { const r = page.getBoundingClientRect(), e = ecran.getBoundingClientRect(); secousse(3, 200);
+      pp.querySelector('.pp-livre').animate([{ translate: '0 0' }, { translate: '0 4px' }, { translate: '0 0' }], { duration: 160 });
+      eclat(r.left - e.left + x, r.top - e.top + y, 12, 'goutte', [couleur], [60, 160], { g: 0, frein: 6, duree: .45, taille: hasard(2.5, 4.5) }); });
+  });
+}
+const P = {
+  bon() {
+    marquer(BON); const b = boite(BON);
+    const pp = livret(ancien('France', 8, 20, -12) + ancien('Japon', 62, 104, 9));
+    ouvrir(pp); frapper(pp, visa('ok', 'Jordanie'), VERT, 76, 106, -9, 820);
+    bonusEtoile(b, 10, 900); fermer(pp, 2000);
+  },
+  mauvais() {
+    marquer(-1); const b = boite(BON), rate = $('reponses').children[FAUX];
+    rate.classList.remove('estompe'); rate.insertAdjacentHTML('beforeend', '<span class="badge x">✗</span>');
+    const pp = livret(ancien('France', 8, 20, -12) + ancien('Japon', 62, 104, 9));
+    ouvrir(pp); frapper(pp, visa('refus', 'Jordanie'), ROUGE, 74, 104, -12, 820);
+    feutre(b, 1000); fermer(pp, 2100);
+  },
+  serie() {
+    marquer(BON); const b = boite(BON);
+    const pp = livret(ancien('Irak', 6, 16, -10, .9) + ancien('Liban', 58, 100, 8, .9));
+    ouvrir(pp);
+    plus_tard(820, () => pp.querySelectorAll('.pp-dos .pp-tampon').forEach((t, i) => t.animate([{ scale: 1 }, { scale: 1.12 }, { scale: 1 }], { duration: 260, delay: i * 180 })));
+    frapper(pp, visa('ok', 'Jordanie'), VERT, 76, 106, -9, 1200);
+    plus_tard(1480, () => {
+      const sceau = document.createElement('div'); sceau.style.cssText = 'position:absolute;left:150px;top:150px;';
+      sceau.innerHTML = `<svg width="96" height="96" viewBox="-48 -48 96 96" style="margin:-48px 0 0 -48px;display:block"><path d="M-14 22 L-26 50 L-18 45 L-12 52 L-2 26 Z M14 22 L26 50 L18 45 L12 52 L2 26 Z" fill="var(--violet)" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="${feston(32, 20, 3)}" fill="#ffd84a" stroke="#000" stroke-width="3"/><circle r="24" fill="#f0b83a" stroke="#8a5a10" stroke-width="1.5"/><text y="8" text-anchor="middle" font-family="Chango" font-size="21" fill="#fff8e7" stroke="#6b4a12" stroke-width="3" paint-order="stroke">×3</text></svg>`;
+      pp.querySelector('.pp-livre').appendChild(sceau); poser(sceau, 8);
+      const r = pp.getBoundingClientRect(), e = ecran.getBoundingClientRect(); plus_tard(330, () => eclat(r.left - e.left + 150, r.top - e.top + 150, 14, 'scintille', ['#fff', '#ffd84a'], [120, 230], { duree: .8 }));
+    });
+    bonusEtoile(b, 10, 1300); fermer(pp, 2500);
+  },
+  temps() {
+    tempsFini();
+    const pp = livret(ancien('France', 8, 20, -12) + ancien('Japon', 62, 104, 9));
+    ouvrir(pp); frapper(pp, visa('expire'), VIOLET, 74, 106, 7, 820); fermer(pp, 2000);
+  },
+};
+
+
+// ═════════ B · PASSEPORT, version du 29/11 : léger à chaque réponse, le livret seulement en fin de partie ═════════
+// un petit tampon part de la réponse et file dans l'icône du passeport (moins d'une seconde)
+function miniTampon(type, pays, de, delai = 0) {
+  plus_tard(delai, () => {
+    const couleur = type === 'ok' ? VERT : type === 'refus' ? ROUGE : VIOLET;
+    const el = ajoute(`<div style="width:74px;height:74px;margin:-37px 0 0 -37px;border-radius:50%;background:#fbf3dc;border:2.5px solid #000;box-shadow:3px 3px 0 #000;display:grid;place-items:center;overflow:hidden">
+        <div style="filter:url(#encre);color:${couleur};transform:scale(${type === 'ok' ? .6 : .5}) rotate(-10deg)">${visa(type, pays)}</div></div>`, de.x, de.y);
+    el.animate([{ transform: 'scale(0) rotate(-30deg)' }, { transform: 'scale(1.15) rotate(6deg)', offset: .6 }, { transform: 'scale(1) rotate(0)' }], { duration: 260, easing: 'ease-out' }).onfinish = () => {
+      const r = $('hudpp').getBoundingClientRect(), e = ecran.getBoundingClientRect(), a = { x: r.left - e.left + r.width / 2, y: r.top - e.top + r.height / 2 }, c = { x: (de.x + a.x) / 2 - 40, y: Math.min(de.y, a.y) - 70 }, k = [];
+      for (let i = 0; i <= 20; i++) { const t = i / 20, u = 1 - t; k.push({ left: (u * u * de.x + 2 * u * t * c.x + t * t * a.x) + 'px', top: (u * u * de.y + 2 * u * t * c.y + t * t * a.y) + 'px', transform: `rotate(${-200 * t}deg) scale(${1 - .8 * t})` }); }
+      el.animate(k, { duration: 520, delay: 140, easing: 'cubic-bezier(.45,.05,.55,.95)', fill: 'forwards' }).onfinish = () => {
+        el.remove(); $('ppn').textContent = ++tampons;
+        $('hudpp').animate([{ scale: 1, rotate: '0deg' }, { scale: 1.4, rotate: '-10deg', offset: .35 }, { scale: .92, rotate: '4deg', offset: .7 }, { scale: 1, rotate: '0deg' }], { duration: 420 });
+        eclat(a.x, a.y, 8, 'scintille', type === 'ok' ? ['#fff', '#ffd84a'] : ['#fff'], [70, 140], { duree: .55 });
+      };
+    };
+  });
+}
+const P2 = {
+  bon() { marquer(BON); const b = boite(BON); miniTampon('ok', 'Jordanie', { x: b.cx, y: b.y - 34 }); bonusEtoile(b, 10, 250); },
+  mauvais() {
+    marquer(-1); const b = boite(BON), f = boite(FAUX), rate = $('reponses').children[FAUX];
+    rate.classList.remove('estompe'); rate.insertAdjacentHTML('beforeend', '<span class="badge x">✗</span>');
+    feutre(b, 120); miniTampon('refus', 'Jordanie', { x: f.cx, y: f.y - 34 }, 80);
+  },
+  serie() {
+    marquer(BON); const b = boite(BON); miniTampon('ok', 'Jordanie', { x: b.cx, y: b.y - 34 }); bonusEtoile(b, 10, 250);
+    plus_tard(820, () => { const r = $('hudpp').getBoundingClientRect(), e = ecran.getBoundingClientRect();
+      const x3 = ajoute(`<div style="padding:3px 9px;background:#ffd84a;border:2.5px solid #000;border-radius:9px;box-shadow:3px 3px 0 #000;font:15px var(--cartoon);color:var(--nuit);white-space:nowrap">×3 de suite !</div>`, r.left - e.left - 40, r.bottom - e.top + 14);
+      poser(x3, -6); plus_tard(1300, () => x3.animate([{ opacity: 1 }, { opacity: 0, translate: '0 -10px' }], { duration: 250, fill: 'forwards' })); });
+  },
+  temps() { tempsFini(); const r = $('reponses').getBoundingClientRect(), e = ecran.getBoundingClientRect(); miniTampon('expire', '', { x: W() / 2, y: r.top - e.top - 40 }); },
+  fin() {
+    const PARTIE = [['France', 1], ['Japon', 1], ['Brésil', 0], ['Jordanie', 1], ['Kenya', 1], ['Islande', 0], ['Mexique', 1], ['Inde', 1], ['Viêt Nam', 1]];
+    const voile = ajoute('', 0, 0); voile.className = 'voile-fin'; voile.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, fill: 'both' });
+    // tampon placé sur une page : 2 colonnes × 2 rangées, un peu de travers
+    const POS = [[2, 24], [70, 52], [18, 132]];
+    const place = (i, k) => ({ x: POS[k][0] + hasard(-3, 3), y: POS[k][1] + hasard(-3, 4), rot: hasard(-13, 11) });
+    const tamponHtml = ([pays, ok], i, k) => { const q = place(i, k);
+      return `<div class="pp-tampon" data-i="${i}" style="left:${q.x}px;top:${q.y}px;transform:scale(.74) rotate(${q.rot}deg);filter:url(#encre2);color:${ok ? ['#1b7a3a', '#1d5fa8', '#7a2f8f', '#2b6b5a'][i % 4] : '#c4221a'};opacity:0">${tamponPays(pays, i + 1, !ok)}</div>`; };
+    const pages = [PARTIE.slice(0, 3), PARTIE.slice(3, 6), PARTIE.slice(6, 9)];
+    const html = (lot, de) => lot.map((t, k) => tamponHtml(t, de + k, k)).join('');
+    const pp = ajoute(`<div class="pp-livre"><div class="pp-fond"></div>
+        <div class="pp-page droite d3">${papier(166, 232, 5, 'd')}<h6>ENTRÉES · VISAS</h6>${html(pages[2], 6)}</div>
+        <div class="feuille"><div class="f-avant"><div class="pp-page droite" style="left:0;top:0">${papier(166, 232, 3, 'd')}<h6>ENTRÉES · VISAS</h6>${html(pages[0], 0)}</div></div>
+          <div class="f-arriere"><div class="pp-page gauche" style="left:0;top:0">${papier(166, 232, 4, 'g')}<h6>ENTRÉES · VISAS</h6>${html(pages[1], 3)}</div></div></div>
+        <div class="pp-couv"><div class="pp-face"><svg width="64" height="64" viewBox="-27 -27 54 54"><circle r="22" fill="none" stroke="#f7dc6f" stroke-width="3"/><ellipse rx="10" ry="22" fill="none" stroke="#f7dc6f" stroke-width="2"/><path d="M-22 0 L22 0 M-18 -11 L18 -11 M-18 11 L18 11" stroke="#f7dc6f" stroke-width="2"/></svg><b>PASSEPORT</b><small>COUNTRIZZ</small></div>
+          <div class="pp-dos"><div class="pp-page gauche">${papier(166, 232, 2, 'g')}<h6>PASSEPORT · COUNTRIZZ</h6><div class="identite"><div class="photo"></div>NOM<b>TOI</b>MODE<b>PAYS</b>DATE<b>29.11.2026</b>N°<b>CTZ 000007</b>
+            <div class="mrz">P&lt;CTZTOI&lt;&lt;COUNTRIZZ&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;<br>CTZ0000075&lt;8&lt;10&lt;80&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</div></div></div></div></div></div>`, 0, H() * .42);
+    pp.className = 'ppg'; pp.style.left = '50%';
+    const livre = pp.querySelector('.pp-livre'), couv = pp.querySelector('.pp-couv'), feuille = pp.querySelector('.feuille');
+    livre.animate([{ transform: 'translate(-86px, 420px) rotate(12deg) scale(.7)' }, { transform: 'translate(-86px, -12px) rotate(-2deg) scale(1.03)', offset: .7 }, { transform: 'translate(-86px, 0) rotate(0) scale(1)' }],
+      { duration: 480, delay: 150, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'both' }).onfinish = () =>
+      livre.animate([{ transform: 'translateX(-86px)' }, { transform: 'translateX(0)' }], { duration: 480, easing: 'cubic-bezier(.3,.7,.3,1)', fill: 'forwards' });
+    couv.animate([{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(-180deg)' }], { duration: 480, delay: 630, easing: 'cubic-bezier(.3,.7,.3,1)', fill: 'both' });
+    // les tampons frappent un par un ; la feuille se tourne après le 4e
+    const frappe = (i, t) => plus_tard(t, () => {
+      const el = pp.querySelector(`.pp-tampon[data-i="${i}"]`), base = el.style.transform;
+      el.animate([{ transform: base + ' scale(1.8)', opacity: 0 }, { transform: base + ' scale(.95)', opacity: .95, offset: .8 }, { transform: base, opacity: .92 }], { duration: 220, easing: 'cubic-bezier(.6,0,.9,.6)', fill: 'forwards' });
+      plus_tard(190, () => { pp.animate([{ translate: '0 0' }, { translate: '0 3px' }, { translate: '0 0' }], { duration: 140 }); const r = el.getBoundingClientRect(), e = ecran.getBoundingClientRect();
+        eclat(r.left - e.left + r.width / 2, r.top - e.top + r.height / 2, 8, 'goutte', [PARTIE[i][1] ? '#1b7a3a' : '#c4221a'], [40, 120], { g: 0, frein: 6, duree: .4, taille: hasard(2.5, 4) }); });
+    });
+    let t = 1250;
+    for (let i = 0; i < 3; i++) frappe(i, t + i * 280);
+    t += 3 * 280 + 250;
+    plus_tard(t, () => feuille.animate([{ transform: 'rotateY(0deg) translateZ(1px)' }, { transform: 'rotateY(-90deg) translateZ(4px)', offset: .5 }, { transform: 'rotateY(-180deg) translateZ(-2px)' }], { duration: 620, easing: 'cubic-bezier(.4,.1,.3,1)', fill: 'forwards' }));
+    t += 700;
+    for (let i = 3; i < 9; i++) frappe(i, t + (i - 3) * 240);
+    t += 6 * 240 + 200;
+    // le sceau du bilan
+    plus_tard(t, () => {
+      const sceau = document.createElement('div'); sceau.style.cssText = 'position:absolute;left:300px;top:196px;';
+      sceau.innerHTML = `<svg width="118" height="118" viewBox="-59 -59 118 118" style="margin:-59px 0 0 -59px;display:block"><path d="M-18 30 L-32 64 L-22 58 L-14 66 L-2 34 Z M18 30 L32 64 L22 58 L14 66 L2 34 Z" fill="var(--violet)" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="${feston(42, 22, 3.5)}" fill="#ffd84a" stroke="#000" stroke-width="3"/><circle r="33" fill="#f0b83a" stroke="#8a5a10" stroke-width="1.5"/>
+        <text y="2" text-anchor="middle" font-family="Chango" font-size="22" fill="#fff8e7" stroke="#6b4a12" stroke-width="3" paint-order="stroke">7/9</text>
+        <text y="20" text-anchor="middle" font-family="Chango" font-size="11" fill="#6b4a12">★ 70</text></svg>`;
+      pp.querySelector('.pp-livre').appendChild(sceau); poser(sceau, -10);
+      const r = pp.getBoundingClientRect(), e = ecran.getBoundingClientRect();
+      plus_tard(350, () => { eclat(r.left - e.left + 300, r.top - e.top + 196, 18, 'scintille', ['#fff', '#ffd84a'], [140, 260], { duree: .9 }); canon(W() / 2, H() * .95, -1.57, 50, ['#ffd84a', '#6225e6', '#fff8e7', '#2fbf4a'], [700, 1000]); });
+    });
+  },
+};
+
+
+// ═════════ passeport v2 : papier guilloché, tampons inspirés des vrais tampons d'entrée de chaque pays ═════════
+function pgcd(a, b) { return b ? pgcd(b, a % b) : a; }
+function guilloche(w, h, graine) {
+  let o = '';
+  const rosace = (cx, cy, R, r, d, coul, ep) => { const tours = r / pgcd(R, r), n = 260 * tours; let dd = '';
+    for (let i = 0; i <= n; i++) { const t = (i / n) * 6.2832 * tours; const x = cx + (R - r) * Math.cos(t) + d * Math.cos(((R - r) / r) * t), y = cy + (R - r) * Math.sin(t) - d * Math.sin(((R - r) / r) * t); dd += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1); }
+    o += `<path d="${dd}" fill="none" stroke="${coul}" stroke-width="${ep}"/>`; };
+  rosace(w / 2, h * .56, 60, 14, 24, 'rgba(98,37,230,.24)', .5);
+  rosace(w / 2, h * .56, 44, 10, 17, 'rgba(18,130,140,.24)', .45);
+  for (let j = 0; j < 9; j++) for (const [y0, A, L, c] of [[22, 3, 11, 'rgba(18,130,140,.14)'], [h - 34, 2.6, 9, 'rgba(98,37,230,.13)']]) {
+    let dd = ''; for (let x = 0; x <= w; x += 2) dd += (x ? 'L' : 'M') + x + ' ' + (y0 + j * 2.4 + A * Math.sin(x / L + j * .55 + graine)).toFixed(1); o += `<path d="${dd}" fill="none" stroke="${c}" stroke-width=".4"/>`; }
+  return `url('data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}">${o}</svg>`)}')`;
+}
+function papier(w, h, num, cote) {
+  return `<div class="papier" style="background-image:${guilloche(w, h, num)}">
+    <svg class="grain" width="${w}" height="${h}"><rect width="${w}" height="${h}" filter="url(#grain-papier)"/></svg>
+    <div class="micro" style="top:17px">${'COUNTRIZZ·PASSEPORT·'.repeat(8)}</div><div class="micro" style="bottom:17px">${'·REPUBLIQUE·DES·VOYAGEURS'.repeat(6)}</div>
+    <div class="num" style="${cote === 'g' ? 'left:8px' : 'right:8px'}">${String(num).padStart(2, '0')}</div>
+    <div class="couture" style="${cote === 'g' ? 'right:3px' : 'left:3px'}"></div></div>`;
+}
+const SANS = "font-family=\"'Arial Narrow','Roboto Condensed','Helvetica Neue',Arial,sans-serif\" font-weight=\"700\"", MONO = "font-family=\"'Courier New',ui-monospace,monospace\" font-weight=\"700\"";
+const etoilesUE = (cx, cy, r) => Array.from({ length: 12 }, (_, i) => { const a = i / 12 * 6.2832; return `<path d="${cheminEtoile(2.4, 1)}" transform="translate(${(cx + Math.cos(a) * r).toFixed(1)} ${(cy + Math.sin(a) * r).toFixed(1)})" fill="currentColor"/>`; }).join('');
+const DATE = (n) => `${String(17 + n).padStart(2, '0')}.11.26`;
+const arc = (id, r, haut = true) => haut ? `<path id="${id}" d="M ${-r} 0 A ${r} ${r} 0 0 1 ${r} 0"/>` : `<path id="${id}" d="M ${-r} 0 A ${r} ${r} 0 0 0 ${r} 0"/>`;
+// chaque dessin : la forme et les mentions typiques du tampon d'entrée du pays (langue, aéroport), pas une copie
+const DESSINS = {
+  schengen: (code, lieu, n) => `<svg width="124" height="80" viewBox="-62 -40 124 80"><rect x="-58" y="-36" width="116" height="72" rx="10" fill="none" stroke="currentColor" stroke-width="3.4"/>
+    <path d="M-10 -30 L-10 30" stroke="currentColor" stroke-width="1.5"/>${etoilesUE(-33, -2, 17)}<text x="-33" y="3" text-anchor="middle" ${SANS} font-size="13" fill="currentColor">${code}</text>
+    <path d="${AVION}" fill="currentColor" transform="translate(8 -21) scale(.55)"/><path d="M20 -21 L36 -21 M31 -25 L36 -21 L31 -17" stroke="currentColor" stroke-width="2" fill="none"/>
+    <text x="24" y="-1" text-anchor="middle" ${SANS} font-size="14" fill="currentColor">${lieu}</text><text x="24" y="15" text-anchor="middle" ${MONO} font-size="10" fill="currentColor">${DATE(n)}</text>
+    <text x="24" y="28" text-anchor="middle" ${MONO} font-size="6.5" fill="currentColor">N° 0${41 + n}7</text></svg>`,
+  japon: (n) => `<svg width="100" height="116" viewBox="-50 -58 100 116"><rect x="-46" y="-54" width="92" height="108" rx="4" fill="none" stroke="currentColor" stroke-width="3"/>
+    <text y="-33" text-anchor="middle" font-family="'Hiragino Mincho ProN','Yu Mincho','Noto Serif JP',serif" font-weight="700" font-size="16" fill="currentColor">上陸許可</text>
+    <text y="-21" text-anchor="middle" ${SANS} font-size="6.4" fill="currentColor">LANDING PERMISSION</text><path d="M-40 -15 L40 -15" stroke="currentColor" stroke-width="1.2"/>
+    <text y="2" text-anchor="middle" ${SANS} font-size="12" fill="currentColor">NARITA (N)</text><text y="18" text-anchor="middle" ${MONO} font-size="9.5" fill="currentColor">${String(17 + n).padStart(2, '0')} NOV 2026</text>
+    <path d="M-40 25 L40 25" stroke="currentColor" stroke-width="1.2"/><text y="35" text-anchor="middle" ${SANS} font-size="5.6" fill="currentColor">Status: Temporary Visitor</text><text y="44" text-anchor="middle" ${SANS} font-size="5.6" fill="currentColor">Duration: 90 days</text></svg>`,
+  bresil: (n) => { const id = 'br' + n; return `<svg width="110" height="110" viewBox="-55 -55 110 110"><defs>${arc(id, 40)}${arc(id + 'b', 42, false)}</defs><circle r="51" fill="none" stroke="currentColor" stroke-width="3.4"/><circle r="34" fill="none" stroke="currentColor" stroke-width="1.4"/>
+    <text ${SANS} font-size="9" fill="currentColor"><textPath href="#${id}" startOffset="50%" text-anchor="middle">POLÍCIA FEDERAL · BRASIL</textPath></text><text ${SANS} font-size="7.5" fill="currentColor"><textPath href="#${id}b" startOffset="50%" text-anchor="middle">AEROPORTO GRU</textPath></text>
+    <text y="-4" text-anchor="middle" ${SANS} font-size="13" fill="currentColor">ENTRADA</text><text y="12" text-anchor="middle" ${MONO} font-size="9" fill="currentColor">${DATE(n)}</text></svg>`; },
+  jordanie: (n) => `<svg width="124" height="84" viewBox="-62 -42 124 84"><rect x="-58" y="-38" width="116" height="76" rx="6" fill="none" stroke="currentColor" stroke-width="3.4"/><rect x="-53" y="-33" width="106" height="66" rx="3" fill="none" stroke="currentColor" stroke-width="1"/>
+    <text y="-19" text-anchor="middle" font-family="'Geeza Pro','Noto Naskh Arabic','Arial',sans-serif" font-weight="700" font-size="10.5" fill="currentColor">المملكة الأردنية الهاشمية</text><path d="M-46 -13 L46 -13" stroke="currentColor" stroke-width="1.2"/>
+    <text y="2" text-anchor="middle" ${SANS} font-size="12.5" fill="currentColor">ENTRY · دخول</text><text y="13" text-anchor="middle" ${SANS} font-size="6.5" fill="currentColor">QUEEN ALIA AIRPORT · QAIA</text>
+    <text y="26" text-anchor="middle" ${MONO} font-size="9.5" fill="currentColor">${DATE(n)}</text></svg>`,
+  kenya: (n) => { const id = 'ke' + n; return `<svg width="124" height="86" viewBox="-62 -43 124 86"><defs><path id="${id}" d="M -48 4 A 48 32 0 0 1 48 4"/></defs><ellipse rx="58" ry="39" fill="none" stroke="currentColor" stroke-width="3.4"/><ellipse rx="44" ry="27" fill="none" stroke="currentColor" stroke-width="1.2"/>
+    <text ${SANS} font-size="8" fill="currentColor"><textPath href="#${id}" startOffset="50%" text-anchor="middle">REPUBLIC OF KENYA · IMMIGRATION</textPath></text>
+    <text y="-1" text-anchor="middle" ${SANS} font-size="13" fill="currentColor">ENTRY</text><text y="10" text-anchor="middle" ${SANS} font-size="6.5" fill="currentColor">J.K.I.A. NAIROBI</text><text y="21" text-anchor="middle" ${MONO} font-size="8.5" fill="currentColor">${DATE(n)}</text></svg>`; },
+  mexique: (n) => `<svg width="122" height="82" viewBox="-61 -41 122 82"><path d="M-46 -37 L46 -37 L57 -26 L57 26 L46 37 L-46 37 L-57 26 L-57 -26 Z" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="round"/>
+    <text y="-24" text-anchor="middle" ${SANS} font-size="5.8" fill="currentColor">INSTITUTO NACIONAL DE MIGRACIÓN</text><path d="M-48 -19 L48 -19" stroke="currentColor" stroke-width="1.2"/>
+    <text y="-1" text-anchor="middle" ${SANS} font-size="15" fill="currentColor">ENTRADA</text><text y="12" text-anchor="middle" ${SANS} font-size="7.5" fill="currentColor">AICM · MEX</text><text y="26" text-anchor="middle" ${MONO} font-size="9" fill="currentColor">${DATE(n)}</text></svg>`,
+  inde: (n) => { const id = 'in' + n; return `<svg width="110" height="110" viewBox="-55 -55 110 110"><defs>${arc(id, 41)}</defs><circle r="51" fill="none" stroke="currentColor" stroke-width="3.4"/><circle r="34" fill="none" stroke="currentColor" stroke-width="1.4"/>
+    <text ${SANS} font-size="9" fill="currentColor"><textPath href="#${id}" startOffset="50%" text-anchor="middle">IMMIGRATION · INDIA</textPath></text>
+    <text y="-6" text-anchor="middle" font-family="'Kohinoor Devanagari','Noto Sans Devanagari',sans-serif" font-weight="700" font-size="12" fill="currentColor">आगमन</text><text y="7" text-anchor="middle" ${SANS} font-size="9.5" fill="currentColor">ARRIVAL</text>
+    <text y="19" text-anchor="middle" ${MONO} font-size="8" fill="currentColor">DEL ${DATE(n)}</text></svg>`; },
+  perou: (n) => `<svg width="122" height="80" viewBox="-61 -40 122 80"><rect x="-57" y="-36" width="114" height="72" rx="16" fill="none" stroke="currentColor" stroke-width="3.4"/>
+    <text y="-19" text-anchor="middle" ${SANS} font-size="8.5" fill="currentColor">MIGRACIONES · PERÚ</text><text y="0" text-anchor="middle" ${SANS} font-size="14" fill="currentColor">ENTRADA</text>
+    <text y="12" text-anchor="middle" ${SANS} font-size="6.5" fill="currentColor">AIJCH · LIMA</text><text y="25" text-anchor="middle" ${MONO} font-size="9" fill="currentColor">${DATE(n)}</text></svg>`,
+  vietnam: (n) => `<svg width="122" height="82" viewBox="-61 -41 122 82"><rect x="-57" y="-37" width="114" height="74" fill="none" stroke="currentColor" stroke-width="3.4"/><rect x="-52" y="-32" width="104" height="64" fill="none" stroke="currentColor" stroke-width="1"/>
+    <text y="-15" text-anchor="middle" ${SANS} font-size="12" fill="currentColor">VIỆT NAM</text><text y="0" text-anchor="middle" ${SANS} font-size="8.5" fill="currentColor">NHẬP CẢNH · ARRIVAL</text>
+    <text y="12" text-anchor="middle" ${SANS} font-size="6.3" fill="currentColor">TÂN SƠN NHẤT · SGN</text><text y="25" text-anchor="middle" ${MONO} font-size="9" fill="currentColor">${DATE(n)}</text></svg>`,
+};
+const TAMPONS_PAYS = { 'France': (n) => DESSINS.schengen('F', 'CDG', n), 'Islande': (n) => DESSINS.schengen('IS', 'KEF', n), 'Japon': DESSINS.japon, 'Brésil': DESSINS.bresil, 'Jordanie': DESSINS.jordanie,
+  'Kenya': DESSINS.kenya, 'Mexique': DESSINS.mexique, 'Inde': DESSINS.inde, 'Pérou': DESSINS.perou, 'Viêt Nam': DESSINS.vietnam };
+// refusé : le tampon du pays, barré, avec la mention « REFUSÉ » frappée par-dessus
+function tamponPays(pays, n, refuse) {
+  const svg = (TAMPONS_PAYS[pays] ?? ((k) => visa('ok', pays, k)))(n);
+  if (!refuse) return svg;
+  return `<div style="position:relative;display:inline-block">${svg}<svg style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-14deg)" width="112" height="40" viewBox="0 0 112 40">
+    <rect x="2" y="2" width="108" height="36" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><text x="56" y="28" text-anchor="middle" ${SANS} font-size="22" letter-spacing="3" fill="currentColor">REFUSÉ</text></svg></div>`;
+}
+// à chaque réponse : le tampon imprimé sur la carte, à côté du pays (côté le plus libre), un peu au-dessus ; puis il file au passeport
+const PAYS_BOITE = { x0: .352, x1: .692, y0: .365, y1: .538 };
+function tamponCarte(type) {
+  const g0 = PAYS_BOITE.x0 * W(), d0 = (1 - PAYS_BOITE.x1) * W(), gauche = g0 >= d0;
+  const x = gauche ? Math.max(66, g0 / 2 + 8) : W() - Math.max(66, d0 / 2 + 8), y = PAYS_BOITE.y0 * H() - 4, rot = gauche ? -9 : 8;
+  const couleur = type === 'ok' ? '#35d05c' : type === 'refus' ? '#ff4b3e' : '#c3a2ff';
+  const svg = type === 'expire' ? visa('expire') : tamponPays('Jordanie', 7, type === 'refus');
+  const el = ajoute(`<div style="filter:url(#encre2) drop-shadow(0 0 1.2px rgba(0,0,0,.9)) drop-shadow(1px 2px 1px rgba(0,0,0,.55));color:${couleur}">${svg}</div>`, x, y);
+  el.style.transform = `translate(-50%,-50%) rotate(${rot}deg)`;
+  el.animate([{ transform: `translate(-50%,-50%) rotate(${rot - 8}deg) scale(1.9)`, opacity: 0 }, { opacity: .3, offset: .55 }, { transform: `translate(-50%,-50%) rotate(${rot}deg) scale(.95)`, opacity: 1, offset: .85 }, { transform: `translate(-50%,-50%) rotate(${rot}deg) scale(1)`, opacity: 1 }],
+    { duration: 250, easing: 'cubic-bezier(.6,0,.9,.6)', fill: 'both' });
+  plus_tard(220, () => { secousse(3, 200); eclat(x, y, 12, 'goutte', [couleur], [60, 170], { g: 0, frein: 6, duree: .45, taille: hasard(2.5, 4.5) }); });
+  plus_tard(1250, () => {
+    const r = $('hudpp').getBoundingClientRect(), e = ecran.getBoundingClientRect(), dx = r.left - e.left + r.width / 2 - x, dy = r.top - e.top + r.height / 2 - y;
+    el.animate([{ transform: `translate(-50%,-50%) rotate(${rot}deg) scale(1)` }, { transform: `translate(calc(-50% + ${dx * .35}px), calc(-50% + ${dy * .35 - 50}px)) rotate(${rot - 60}deg) scale(.7)`, offset: .4 },
+      { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) rotate(${rot - 200}deg) scale(.12)`, opacity: .6 }], { duration: 560, easing: 'ease-in', fill: 'forwards' }).onfinish = () => {
+      el.remove(); $('ppn').textContent = ++tampons; $('hudpp').animate([{ scale: 1, rotate: '0deg' }, { scale: 1.4, rotate: '-10deg', offset: .35 }, { scale: .92, rotate: '4deg', offset: .7 }, { scale: 1, rotate: '0deg' }], { duration: 420 });
+      const a = { x: r.left - e.left + r.width / 2, y: r.top - e.top + r.height / 2 }; eclat(a.x, a.y, 8, 'scintille', ['#fff', '#ffd84a'], [70, 140], { duree: .55 }); };
+  });
+}
+P2.bon = () => { marquer(BON); tamponCarte('ok'); bonusEtoile(boite(BON), 10, 300); };
+P2.mauvais = () => { marquer(-1); const b = boite(BON), rate = $('reponses').children[FAUX]; rate.classList.remove('estompe'); rate.insertAdjacentHTML('beforeend', '<span class="badge x">✗</span>'); feutre(b, 200); tamponCarte('refus'); };
+P2.serie = () => { const f = P2.bon; f();
+  plus_tard(700, () => { const r = $('hudpp').getBoundingClientRect(), e = ecran.getBoundingClientRect();
+    const x3 = ajoute(`<div style="padding:3px 9px;background:#ffd84a;border:2.5px solid #000;border-radius:9px;box-shadow:3px 3px 0 #000;font:15px var(--cartoon);color:var(--nuit);white-space:nowrap">×3 de suite !</div>`, r.left - e.left - 40, r.bottom - e.top + 14);
+    poser(x3, -6); plus_tard(1500, () => x3.animate([{ opacity: 1 }, { opacity: 0, translate: '0 -10px' }], { duration: 250, fill: 'forwards' })); }); };
+P2.temps = () => { tempsFini(); tamponCarte('expire'); };
+
+// ─────────────── commandes ───────────────
+const STYLES = { p: P2, b: B, c: C }, ORDRE = ['bon', 'mauvais', 'serie', 'temps'];
+let auto = true, k = 0, demoT = null;
+const boutonAuto = document.querySelector('[data-auto]');
+function jouer(m) { grille(); taille(); requestAnimationFrame(() => (STYLES[v][m] ?? (() => {}))()); }
+const boutonFin = () => document.querySelector('[data-m="fin"]').style.display = v === 'p' ? '' : 'none';
+function demo() { clearTimeout(demoT); if (!auto) return; jouer(ORDRE[k++ % ORDRE.length]); demoT = setTimeout(demo, 2900); }
+function mettreAuto(x) { auto = x; boutonAuto.setAttribute('aria-pressed', String(x)); if (x) demo(); else clearTimeout(demoT); }
+boutonAuto.onclick = () => mettreAuto(!auto);
+document.querySelectorAll('.moments button[data-m]').forEach((b) => b.onclick = () => { mettreAuto(false); jouer(b.dataset.m); });
+document.querySelectorAll('.choix button').forEach((b) => b.onclick = () => {
+  v = b.dataset.v; document.querySelectorAll('.choix button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); k = 0; grille(); boutonFin(); if (auto) demo();
+});
+addEventListener('resize', taille);
+grille(); taille(); boutonFin(); requestAnimationFrame(boucle);
+document.fonts.ready.then(() => setTimeout(demo, 500));
+window.__effets = { stop: () => mettreAuto(false), choisir: (x) => document.querySelector(`.choix [data-v="${x}"]`).click(), jouer };
+</script>
+</body>
+</html>

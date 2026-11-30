@@ -243,7 +243,7 @@ export function App() {
       )}
       {essai && globe.current && (
         <ModeMonument m={m} lang={lang} pub={essai.pub} seed={essai.seed} globe={globe.current} records={game.records} haptics={haptics}
-          onQuit={quitterEssai} newSeed={seed} />
+          onQuit={quitterEssai} newSeed={seed} name={shownName} />
       )}
       {s.screen === 'home' && overlay === 'about' && (
         <AboutScreen m={m} haptics={haptics} onBack={() => setOverlay(null)} onLegal={() => setOverlay('legal')}

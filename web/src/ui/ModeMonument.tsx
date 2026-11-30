@@ -4,7 +4,7 @@
 // Enfant : on vole jusqu'au monument, il se déplie sur place, on devine son NOM (le pays est donné en indice), 30 s.
 // Adulte : le monument flotte en grand devant la caméra, sans dire où il est ; on devine le PAYS, 20 s ; puis on vole
 // jusqu'à lui et il se déplie sur place. Les deux finissent sur la même carte : nom, pays, une phrase.
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import type { CountryRecord, LngLat } from '../data/types';
 import { createClock, pauseClock, remainingMs, startClock, type Clock } from '../game/clock';
 import { createRng } from '../game/rng';
@@ -15,10 +15,16 @@ import type { Messages } from '../i18n';
 import { isLongLabel } from './answerLabel';
 import type { Haptics } from './haptics';
 import { Hud } from './Hud';
+import type { Rect } from './passeport/placer';
 import { fil } from './fil';
 import { TEXTES } from './textes-monuments';
 import './game.css';
 import './mode-monument.css';
+
+// le passeport (spec 2026-11-29) : chargé à la demande, hors du fichier principal
+const chargerTampon = () => import('./passeport/TamponCarte');
+const TamponCarte = lazy(() => chargerTampon().then((x) => ({ default: x.TamponCarte })));
+const Passeport = lazy(() => import('./passeport/Passeport'));
 
 import { TEMPS, type Public } from './public-monuments';
 
@@ -130,9 +136,11 @@ declare global { interface Window { __essaiMM?: { etat: Etat; manches: Manche[] 
 interface Props {
   m: Messages; lang: Lang; pub: Public; seed: number; globe: GlobeHandle; records: ReadonlyMap<string, CountryRecord>; haptics: Haptics;
   onQuit(): void; newSeed(): number;
+  /** Nom du joueur (page d'identité du passeport de fin). */
+  name: string;
 }
 
-export function ModeMonument({ m, lang, pub, seed, globe: g, records, haptics, onQuit, newSeed }: Props) {
+export function ModeMonument({ m, lang, pub, seed, globe: g, records, haptics, onQuit, newSeed, name }: Props) {
   const [manches, setManches] = useState(() => tirer(records, pub, seed, lang));
   const neuf = (): Etat => ({ i: 0, phase: 'vol', picked: null, clock: createClock(TEMPS[pub], ['flight']), score: 0, bons: [] });
   const [etat, setEtat] = useState<Etat>(neuf);
@@ -277,6 +285,22 @@ export function ModeMonument({ m, lang, pub, seed, globe: g, records, haptics, o
     setEtat(neuf());
   };
 
+  // le passeport : un tampon par révélation (admis, refusé, ou visa expiré si le temps a fini la question)
+  const [envols, setEnvols] = useState<{ i: number; cca3: string; etat: 'admis' | 'refuse' | 'expire' }[]>([]);
+  useEffect(() => { void chargerTampon(); }, []);
+  useEffect(() => {
+    if (etat.phase !== 'revelation') return;
+    setEnvols((l) => (l.some((e) => e.i === etat.i) ? l : [...l, { i: etat.i, cca3: manche.cca3, etat: etat.picked === -1 ? 'expire' : ok ? 'admis' : 'refuse' }]));
+  }, [etat.phase, etat.i]); // eslint-disable-line react-hooks/exhaustive-deps
+  // le tampon évite le monument posé (sa silhouette à l'écran, celle du fil) et la carte de la révélation
+  const obstaclesTampon = (): Rect[] => {
+    const s = silhouette.current, out: Rect[] = [];
+    if (s.length) out.push({ x0: Math.min(...s.map((q) => q[0])), y0: Math.min(...s.map((q) => q[1])), x1: Math.max(...s.map((q) => q[0])), y1: Math.max(...s.map((q) => q[1])) });
+    const c = document.querySelector('.emm-carte')?.getBoundingClientRect();
+    if (c) out.push({ x0: c.left, y0: c.top, x1: c.right, y1: c.bottom });
+    return out;
+  };
+
   const enJeu = etat.phase === 'question' || etat.phase === 'reponse' || etat.phase === 'vol';
   const etats = manche.options.map((_, i) => (etat.picked === null ? '' : i === manche.answer ? ' reponse--ok' : i === etat.picked ? ' reponse--ko' : ' reponse--estompe'));
   const libelles = etat.phase === 'vol' ? manche.options.map(() => ' ') : manche.options;
@@ -286,8 +310,16 @@ export function ModeMonument({ m, lang, pub, seed, globe: g, records, haptics, o
   return (
     <div className="jeu emm">
       <div className="jeu-voile" aria-hidden="true" />
-      {filPose && <FilSol key={`${etat.i}-${filPose.fin.join()}`} globe={g} pose={filPose} silhouette={silhouette} />}
-      <Hud ref={hud} m={m} lang={lang} clock={etat.clock} score={etat.score} plus={etat.phase === 'revelation' && ok} onQuit={onQuit} />
+      {filPose && etat.phase !== 'fin' && <FilSol key={`${etat.i}-${filPose.fin.join()}`} globe={g} pose={filPose} silhouette={silhouette} />}
+      <Hud ref={hud} m={m} lang={lang} clock={etat.clock} score={etat.score} plus={etat.phase === 'revelation' && ok} onQuit={onQuit}
+        passeport={{ tampons: etat.bons.length - envols.length }} />
+      <Suspense fallback={null}>
+        {envols.map((e) => {
+          const r = records.get(e.cca3);
+          return r && <TamponCarte key={e.i} globe={g} rec={r} etat={e.etat} manche={e.i + 1} lang={lang} delai={1300} obstacles={obstaclesTampon}
+            onArrive={() => setEnvols((l) => l.filter((x) => x.i !== e.i))} />;
+        })}
+      </Suspense>
       <div className="emm-manche" aria-hidden="true">{pub === 'enfant' ? 'Enfant' : 'Adulte'} · {Math.min(etat.i + 1, manches.length)} / {manches.length}</div>
       <div ref={bas} className={`jeu-bas${etat.phase === 'vol' ? ' jeu-bas--vol' : ''}`}>
         <div className={`emm-grille${enJeu ? '' : ' emm-grille--cachee'}`}>
@@ -320,12 +352,11 @@ export function ModeMonument({ m, lang, pub, seed, globe: g, records, haptics, o
       {etat.phase === 'fin' && (
         <div className="emm-fin">
           <h2>{etat.bons.filter(Boolean).length} / {manches.length} monuments</h2>
-          <p className="emm-fin-score">★ {etat.score}</p>
-          <ol>
-            {manches.map((x, i) => (
-              <li key={x.cle} className={etat.bons[i] ? 'ok' : 'ko'}><span>{etat.bons[i] ? '✓' : '✗'}</span> {x.nom} <small>· {records.get(x.cca3)!.name[lang]}</small></li>
-            ))}
-          </ol>
+          <Suspense fallback={null}>
+            <Passeport m={m} lang={lang} rounds={manches.slice(0, etat.bons.length).map((x, i) => ({ cca3: x.cca3, ok: etat.bons[i]! }))} records={records}
+              name={name} mode={`Monuments · ${pub === 'enfant' ? 'Enfant' : 'Adulte'}`} date={new Date()} score={etat.score} correct={etat.bons.filter(Boolean).length}
+              total={etat.bons.length} record={false} />
+          </Suspense>
           <div className="emm-fin-boutons">
             <button type="button" className="emm-suivant" onClick={rejouer}><span>Rejouer</span></button>
             <button type="button" className="emm-suivant emm-suivant--sec" onClick={onQuit}><span>Accueil</span></button>

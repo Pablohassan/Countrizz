@@ -269,7 +269,8 @@ test.describe('bureau, mise en page', () => {
       rejouer: !!document.querySelector<HTMLButtonElement>('.fin-rejouer:not(:disabled)'),
     }, null, { polling: 'raf', timeout: 120_000 })).jsonValue();
     expect(debut).toEqual({ rejouer: true });
-    const mode = await box(page.locator('.fin-mode')), pp = await box(page.locator('.passeport .pp-fond'));
+    // la place du passeport dans la page (le livret lui-même entre en glissant de 420 px : sa boîte bouge pendant l'animation)
+    const mode = await box(page.locator('.fin-mode')), pp = await box(page.locator('.fin-passeport'));
     const rejouer = page.getByRole('button', { name: 'Rejouer' });
     expect(pp.y).toBeGreaterThanOrEqual(mode.y + mode.height);
     expect((await box(rejouer)).y).toBeGreaterThanOrEqual(pp.y + pp.height);

@@ -47,3 +47,11 @@ export async function empriseEcran(globe: GlobeHandle, rec: CountryRecord): Prom
   const data = await lireSdf(`/data/${rec.patch.sdf}`);
   return empriseDepuis(rec.patch, data, (p) => globe.project(p), rec.beacon);
 }
+
+/**
+ * L'emprise sans exception : une image du pays introuvable (hors ligne, revue finale du 30/11) donne `null` — le tampon se
+ * clôt quand même et le compteur du passeport monte ; sans cela, il restait faux d'une unité jusqu'à la fin de la partie.
+ */
+export async function empriseSure(f: () => Promise<Rect | null>): Promise<Rect | null> {
+  try { return await f(); } catch { return null; }
+}

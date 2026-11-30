@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { CountryRecord } from '../../data/types';
 import type { Lang } from '../../game/types';
 import type { GlobeHandle } from '../../globe/GlobeView';
-import { empriseEcran } from './emprise';
+import { empriseEcran, empriseSure } from './emprise';
 import { placerTampon, type Rect } from './placer';
 import { tamponSvg, visaExpireSvg } from './tampon';
 import { tamponDe } from './tampons';
@@ -36,7 +36,7 @@ export function TamponCarte({ globe, rec, etat, manche, lang, obstacles = () => 
   // la place : emprise du pays, zone libre entre le HUD et la grille, obstacles
   useEffect(() => {
     let vivant = true;
-    void new Promise((ok) => setTimeout(ok, delai)).then(() => empriseEcran(globe, rec)).then((pays) => {
+    void new Promise((ok) => setTimeout(ok, delai)).then(() => empriseSure(() => empriseEcran(globe, rec))).then((pays) => {
       if (!vivant) return;
       const hud = rect(document.querySelector('.hud')), bas = rect(document.querySelector('.jeu-bas, .emm .jeu-bas'));
       const zone: Rect = { x0: 0, y0: (hud?.y1 ?? 0) + 8, x1: innerWidth, y1: bas?.y0 ?? innerHeight };

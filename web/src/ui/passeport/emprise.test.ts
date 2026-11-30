@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { empriseDepuis } from './emprise';
+import { empriseDepuis, empriseSure } from './emprise';
 import type { LngLat } from '../../data/types';
 
 // patch de 8 × 8 texels centré sur (10°, 20°) ; un carré « dedans » de 4 × 4 texels au milieu
@@ -28,5 +28,12 @@ describe('empriseDepuis', () => {
 
   it('pays derrière l’horizon et balise invisible : rien', () => {
     expect(empriseDepuis(PATCH, sdf(() => true), (p: LngLat) => ({ ...projette(p), visible: false }), [10, 20])).toBeNull();
+  });
+});
+
+describe('empriseSure', () => {
+  it('image du pays introuvable (hors ligne) : pas d’emprise, sans exception — le tampon se clôt et le compteur monte', async () => {
+    await expect(empriseSure(() => Promise.reject(new Error('404')))).resolves.toBeNull();
+    await expect(empriseSure(() => Promise.resolve({ x0: 1, y0: 2, x1: 3, y1: 4 }))).resolves.toEqual({ x0: 1, y0: 2, x1: 3, y1: 4 });
   });
 });

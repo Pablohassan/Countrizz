@@ -6,6 +6,8 @@ export interface Rect { x0: number; y0: number; x1: number; y1: number }
 /** Écart (px) entre le tampon et le pays ou un bord. */
 const MARGE = 6;
 const ECHELLES = [1, 0.75];
+/** px : au-delà, le tampon serait trop loin du pays pour s'y rattacher. */
+const LOIN = 220;
 const coupe = (a: Rect, b: Rect) => a.x0 < b.x1 && a.x1 > b.x0 && a.y0 < b.y1 && a.y1 > b.y0;
 const dans = (a: Rect, z: Rect) => a.x0 >= z.x0 && a.x1 <= z.x1 && a.y0 >= z.y0 && a.y1 <= z.y1;
 
@@ -32,6 +34,21 @@ export function placerTampon(pays: Rect, taille: { w: number; h: number }, zone:
     const r: Rect = { x0: cx - w / 2, y0: cy - h / 2, x1: cx + w / 2, y1: cy + h / 2 };
     if (!dans(r, zone) || coupe(r, pays) || obstacles.some((o) => coupe(r, o))) continue;
     return { cx, cy, echelle, rot };
+  }
+  // repli (30/11, Albanie : l'étiquette au-dessus du pays, côtés trop étroits) : la place libre la plus proche du haut du pays,
+  // cherchée sur une grille de 8 px, à moins de `LOIN` px
+  const ax = (pays.x0 + pays.x1) / 2, ay = pays.y0;
+  for (const echelle of ECHELLES) {
+    let mieux: { cx: number; cy: number; d: number; rot: number } | null = null;
+    for (let cy = zone.y0; cy <= zone.y1; cy += 8) for (let cx = zone.x0; cx <= zone.x1; cx += 8) {
+      const rot = cx < ax ? -9 : 8, a = (9 * Math.PI) / 180, W = taille.w * echelle, H = taille.h * echelle;
+      const w = W * Math.cos(a) + H * Math.sin(a), h = H * Math.cos(a) + W * Math.sin(a);
+      const r: Rect = { x0: cx - w / 2, y0: cy - h / 2, x1: cx + w / 2, y1: cy + h / 2 };
+      const d = Math.hypot(cx - ax, cy - ay);
+      if (d > LOIN || (mieux && d >= mieux.d) || !dans(r, zone) || coupe(r, pays) || obstacles.some((o) => coupe(r, o))) continue;
+      mieux = { cx, cy, d, rot };
+    }
+    if (mieux) return { cx: mieux.cx, cy: mieux.cy, echelle, rot: mieux.rot };
   }
   return null;
 }

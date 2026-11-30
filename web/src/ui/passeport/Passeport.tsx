@@ -110,6 +110,8 @@ export default function Passeport({ m, lang, rounds, records, name, mode, date, 
             </Page>
           </div>
         </div>
+      </div>
+      {/* hors du livret 3D : les feuilles tournées passaient devant lui (30/11) */}
         {etat.sceau && (
           <div className="pp-sceau">
             <svg width="118" height="118" viewBox="-59 -59 118 118" aria-hidden="true">
@@ -120,7 +122,6 @@ export default function Passeport({ m, lang, rounds, records, name, mode, date, 
             </svg>
           </div>
         )}
-      </div>
     </div>
   );
 }

@@ -14,6 +14,9 @@
 .pp-livre { position: absolute; inset: 0; transform-style: preserve-3d; transform: translateX(-86px); transition: transform .48s cubic-bezier(.3, .7, .3, 1); }
 .pp-livre.ouvert { transform: translateX(0); }
 .pp-fond { position: absolute; inset: 0; border-radius: 12px; border: 2.5px solid #000; background: linear-gradient(150deg, #6a2ff0, #3d12a6); box-shadow: 6px 7px 0 #000; }
+/* fermé, seule la moitié droite du fond (sous la couverture) existe ; elle s'étend avec l'ouverture (30/11 : un faux livre ouvert à gauche) */
+.pp-fond { clip-path: inset(-12px -12px -12px 50%); transition: clip-path .48s cubic-bezier(.3, .7, .3, 1); }
+.pp-livre.ouvert .pp-fond { clip-path: inset(-12px -12px -12px -12px); }
 .pp-page { position: absolute; top: 6px; width: 166px; height: 232px; box-sizing: border-box; border: 2px solid #000; overflow: hidden; background: #f6efdc; box-shadow: inset 0 0 14px rgba(140, 105, 50, .28); }
 .pp-page.droite { left: 172px; border-radius: 2px 9px 9px 2px;
   box-shadow: inset 16px 0 16px -12px rgba(70, 45, 10, .5), inset 0 0 14px rgba(140, 105, 50, .25), 1.5px 1px 0 #efe5c9, 3px 2px 0 #e2d4b2, 4.5px 3px 0 #cfbf98; }

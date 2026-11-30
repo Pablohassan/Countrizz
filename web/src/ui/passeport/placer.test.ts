@@ -46,6 +46,19 @@ describe('placerTampon', () => {
     expect(coupe(boite(p), pays)).toBe(false);
   });
 
+  it('étiquette au-dessus du pays et côtés étroits (Albanie, 30/11) : le tampon trouve quand même une place libre proche', () => {
+    const pays = { x0: 130, y0: 330, x1: 200, y1: 470 };
+    const etiquette = { x0: 70, y0: 290, x1: 260, y1: 335 };
+    const p = placerTampon(pays, TAMPON, ZONE, [etiquette]);
+    expect(p).not.toBeNull();
+    expect(coupe(boite(p!), pays)).toBe(false);
+    expect(coupe(boite(p!), etiquette)).toBe(false);
+    expect(dans(boite(p!), ZONE)).toBe(true);
+    // rattaché au pays : son centre à moins de 120 px du bord du pays
+    const dx = Math.max(pays.x0 - p!.cx, 0, p!.cx - pays.x1), dy = Math.max(pays.y0 - p!.cy, 0, p!.cy - pays.y1);
+    expect(Math.hypot(dx, dy)).toBeLessThan(120);
+  });
+
   it('grand pays qui remplit la largeur : au-dessus, réduit au plus à 0,75, ou rien', () => {
     const pays = { x0: 16, y0: 260, x1: 396, y1: 600 };
     const p = placerTampon(pays, TAMPON, ZONE, []);

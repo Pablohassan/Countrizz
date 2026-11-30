@@ -42,9 +42,9 @@
 
 .identite { position: absolute; inset: 24px 10px 30px; font: 700 8.5px/1.5 system-ui, sans-serif; color: #4a3d6b; }
 .identite .photo { float: left; width: 46px; height: 58px; margin: 0 8px 4px 0; border: 2px solid #000; border-radius: 4px; background: radial-gradient(circle at 50% 40%, #6aa8ff 0 14px, #2a5bd0 15px 16px, #cfe0ff 17px); }
-.identite b { display: block; font: 10px var(--cartoon); color: var(--nuit); }
-.identite .mrz { position: absolute; left: 0; right: 0; bottom: 0; font: 700 7.5px/1.35 ui-monospace, Menlo, monospace; letter-spacing: .5px; color: #4a3d6b; word-break: break-all; }
-.pp-record { position: absolute; right: 0; top: 70px; padding: 3px 6px; border: 2.5px solid #b8862b; border-radius: 6px; color: #b8862b; font: 9px var(--cartoon); rotate: -12deg; filter: url(#encre2); }
+.identite b { display: block; font: 10px var(--cartoon); color: var(--nuit); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.identite .mrz { position: absolute; left: 0; right: 0; bottom: 0; font: 700 7px/1.35 ui-monospace, Menlo, monospace; letter-spacing: 0; color: #4a3d6b; white-space: nowrap; overflow: hidden; }
+.pp-record { position: absolute; right: 6px; top: 116px; padding: 3px 6px; border: 2.5px solid #b8862b; border-radius: 6px; color: #b8862b; font: 9px var(--cartoon); rotate: -12deg; filter: url(#encre2); }
 
 .pp-tampon { position: absolute; line-height: 0; transform-origin: 0 0; filter: url(#encre2); }
 .pp-tampon[data-vu] { animation: pp-frappe .22s cubic-bezier(.6, 0, .9, .6) both; }

@@ -1,6 +1,6 @@
 # Countrizz — le passeport : effets de réponse et récapitulatif de fin
 
-**Date** : 29/11/2026 · **Statut** : à approuver · **Prototype validé** : `web/public/essai-effets/index.html`, onglet « B · Passeport » (essai jetable servi par le serveur de dev, non commité ; copie de référence `2026-11-29-countrizz-passeport-prototype.html` à côté de cette spec)
+**Date** : 29/11/2026 · **Statut** : approuvé le 30/11/2026 · **Prototype validé** : `web/public/essai-effets/index.html`, onglet « B · Passeport » (essai jetable servi par le serveur de dev, non commité ; copie de référence `2026-11-29-countrizz-passeport-prototype.html` à côté de cette spec)
 
 ## Intention
 
@@ -57,8 +57,10 @@ Choisi par l'utilisateur le 29/11 après trois tours de prototypes. Rejeté en c
 
 - **Familles de tampons** : une douzaine de gabarits (Schengen avec cercle d'étoiles et code pays ; rond « police aux frontières » ; ovale ; rectangle à double filet ; hexagone ; japonais vertical…), remplis par pays depuis une table `tampons.json` : `famille`, `mots` (« entrée » dans la langue et l'écriture du pays), `lieu` (aéroport principal, code IATA), `encre`. Table produite par script (Wikidata pour l'aéroport et la langue), **relue** comme les phrases du mode Monuments.
 - Polices des écritures locales : polices système (Hiragino, Noto, Geeza Pro…) ; repli latin si le glyphe manque.
-- Le passeport de fin passe **avant** l'écran de fin actuel (carte crème du score), qui reste pour Rejouer / Changer de mode / Scores — à confirmer par l'utilisateur.
-- Mode Monuments (bêta) : même tampon à la révélation ; son carnet de fin devient le passeport — à confirmer.
+## Décidé le 30/11 (réponses de l'utilisateur)
+
+- **Le passeport remplace la carte crème de l'écran de fin** ; les boutons (Rejouer, Changer de mode, Scores) se placent **dessous** (« les boutons devraient se positionner dessous »). Titre « Temps écoulé ! » et ligne mode/joueur au-dessus ; score et bonnes réponses sur le sceau du bilan ; « Nouveau record » devient un tampon doré sur la page d'identité ; « ancien record » et « score non enregistré » en petit sous les boutons. Les boutons apparaissent dès l'ouverture du passeport (on peut rejouer sans attendre le bilan).
+- **Mode Monuments (bêta)** : même tampon à la révélation, et son carnet de fin devient le passeport (« oui ça me paraît bien »).
 
 ## Tests
 

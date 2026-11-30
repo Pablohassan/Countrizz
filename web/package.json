@@ -38,7 +38,8 @@
     "intro:planche": "tsx scripts/intro/planche.ts",
     "intro:avancement": "tsx scripts/intro/avancement.ts",
     "intro:encode": "tsx scripts/intro/encode.ts",
-    "intro:keys": "tsx scripts/intro/export-keys.ts"
+    "intro:keys": "tsx scripts/intro/export-keys.ts",
+    "tampons": "tsx scripts/tampons/generer.ts"
   },
   "dependencies": {
     "@react-three/fiber": "9.8.1",

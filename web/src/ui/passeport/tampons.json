@@ -1,0 +1,1607 @@
+{
+ "AFG": {
+  "famille": "hexagone",
+  "titre": "AFGHANISTAN",
+  "mot": "ورود",
+  "motLatin": "ENTRY",
+  "lieu": "KABUL · KBL",
+  "encre": "#7a2f8f"
+ },
+ "AGO": {
+  "famille": "police",
+  "titre": "REPÚBLICA DE ANGOLA",
+  "mot": "ENTRADA",
+  "motLatin": "ENTRADA",
+  "lieu": "QUATRO DE FEVEREIRO · LAD",
+  "encre": "#2b6b5a"
+ },
+ "ALB": {
+  "famille": "police",
+  "titre": "REPUBLIKA E SHQIPËRISË",
+  "mot": "HYRJE",
+  "motLatin": "HYRJE",
+  "lieu": "TIRANA NËNË TEREZA · TIA",
+  "encre": "#1d5fa8"
+ },
+ "AND": {
+  "famille": "police",
+  "titre": "PRINCIPAT D'ANDORRA",
+  "mot": "ENTRADA",
+  "motLatin": "ENTRADA",
+  "lieu": "ANDORRA LA VELLA HELIPORT · ALV",
+  "encre": "#1d5fa8"
+ },
+ "ARE": {
+  "famille": "double",
+  "titre": "الإمارات العربية المتحدة",
+  "mot": "دخول",
+  "motLatin": "ENTRY",
+  "lieu": "ZAYED · AUH",
+  "encre": "#1b7a3a"
+ },
+ "ARG": {
+  "famille": "coins",
+  "titre": "REPÚBLICA ARGENTINA",
+  "mot": "ENTRADA",
+  "motLatin": "ENTRADA",
+  "lieu": "MINISTRO PISTARINI · EZE",
+  "encre": "#7a2f8f"
+ },
+ "ARM": {
+  "famille": "hexagone",
+  "titre": "ՀԱՅԱՍՏԱՆ",
+  "mot": "ՄՈՒՏՔ",
+  "motLatin": "ENTRY",
+  "lieu": "ZVARTNOTS · EVN",
+  "encre": "#1b7a3a"
+ },
+ "ATG": {
+  "famille": "coins",
+  "titre": "ANTIGUA AND BARBUDA",
+  "mot": "ARRIVAL",
+  "motLatin": "ARRIVAL",
+  "lieu": "V. C. BIRD · ANU",
+  "encre": "#1b7a3a"
+ },
+ "AUS": {
+  "famille": "police",
+  "titre": "AUSTRALIA",
+  "mot": "ARRIVAL",
+  "motLatin": "ARRIVAL",
+  "lieu": "SYDNEY · SYD",
+  "encre": "#1d5fa8"
+ },
+ "AUT": {
+  "famille": "schengen",
+  "titre": "REPUBLIK ÖSTERREICH",
+  "mot": "EINREISE",
+  "motLatin": "EINREISE",
+  "lieu": "WIEN-SCHWECHAT · VIE",
+  "code": "A",
+  "encre": "#1b7a3a"
+ },
+ "AZE": {
+  "famille": "hexagone",
+  "titre": "AZƏRBAYCAN RESPUBLİKASI",
+  "mot": "GİRİŞ",
+  "motLatin": "GİRİŞ",
+  "lieu": "HEYDAR ALIYEV · GYD",
+  "encre": "#1b7a3a"
+ },
+ "BDI": {
+  "famille": "police",
+  "titre": "RÉPUBLIQUE DU BURUNDI",
+  "mot": "ENTRÉE",
+  "motLatin": "ENTRÉE",
+  "lieu": "GITEGA · GID",
+  "encre": "#1d5fa8"
+ },
+ "BEL": {
+  "famille": "schengen",
+  "titre": "KONINKRIJK BELGIË",
+  "mot": "BINNENKOMST",
+  "motLatin": "BINNENKOMST",
+  "lieu": "BRUSSELS · BRU",
+  "code": "B",
+  "encre": "#2b6b5a"
+ },
+ "BEN": {
+  "famille": "police",
+  "titre": "BÉNIN",
+  "mot": "ENTRÉE",
+  "motLatin": "ENTRÉE",
+  "lieu": "CADJEHOUN · COO",
+  "encre": "#1d5fa8"
+ },
+ "BFA": {
+  "famille": "police",
+  "titre": "BURKINA FASO",
+  "mot": "ENTRÉE",
+  "motLatin": "ENTRÉE",
+  "lieu": "OUAGADOUGOU · OUA",
+  "encre": "#2b6b5a"
+ },
+ "BGD": {
+  "famille": "police",
+  "titre": "গণপ্রজাতন্ত্রী বাংলাদেশ",
+  "mot": "আগমন",
+  "motLatin": "ARRIVAL",
+  "lieu": "HAZRAT SHAHJALAL · DAC",
+  "encre": "#1d5fa8"
+ },
+ "BGR": {
+  "famille": "schengen",
+  "titre": "РЕПУБЛИКА БЪЛГАРИЯ",
+  "mot": "ВЛИЗАНЕ",
+  "motLatin": "ENTRY",
+  "lieu": "SOFIA · SOF",
+  "code": "BG",
+  "encre": "#2b6b5a"
+ },
+ "BHR": {
+  "famille": "double",
+  "titre": "البحرين",
+  "mot": "دخول",
+  "motLatin": "ENTRY",
+  "lieu": "BAHRAIN · BAH",
+  "encre": "#1b7a3a"
+ },
+ "BHS": {
+  "famille": "arrondi",
+  "titre": "COMMONWEALTH OF THE BAHAMAS",
+  "mot": "ARRIVAL",
+  "motLatin": "ARRIVAL",
+  "lieu": "LYNDEN PINDLING · NAS",
+  "encre": "#2b6b5a"
+ },
+ "BIH": {
+  "famille": "police",
+  "titre": "BOSNA I HERCEGOVINA",
+  "mot": "ULAZ",
+  "motLatin": "ULAZ",
+  "lieu": "SARAJEVO (SJJ) · SJJ",
+  "encre": "#2b6b5a"
+ },
+ "BLR": {
+  "famille": "hexagone",
+  "titre": "БЕЛАРУСЬ",
+  "mot": "УЕЗД",
+  "motLatin": "ENTRY",
+  "lieu": "MINSK NATIONAL · MSQ",
+  "encre": "#1b7a3a"
+ },
+ "BLZ": {
+  "famille": "coins",
+  "titre": "BELIZE",
+  "mot": "ARRIVAL",
+  "motLatin": "ARRIVAL",
+  "lieu": "PHILIP S. W. GOLDSON · BZE",
+  "encre": "#1b7a3a"
+ },
+ "BOL": {
+  "famille": "arrondi",
+  "titre": "ESTADO PLURINACIONAL DE BOLIVIA",
+  "mot": "ENTRADA",
+  "motLatin": "ENTRADA",
+  "lieu": "JUANA AZURDUY DE PADILLA · SRE",
+  "encre": "#1d5fa8"
+ },
+ "BRA": {
+  "famille": "arrondi",
+  "titre": "REPÚBLICA FEDERATIVA DO BRASIL",
+  "mot": "ENTRADA",
+  "motLatin": "ENTRADA",
+  "lieu": "SÃO PAULO GUARULHOS · GRU",
+  "encre": "#2b6b5a"
+ },
+ "BRB": {
+  "famille": "coins",
+  "titre": "BARBADOS",
+  "mot": "ARRIVAL",
+  "motLatin": "ARRIVAL",
+  "lieu": "GRANTLEY ADAMS · BGI",
+  "encre": "#7a2f8f"
+ },
+ "BRN": {
+  "famille": "hexagone",
+  "titre": "NEGARA BRUNEI DARUSSALAM",
+  "mot": "MASUK",
+  "motLatin": "MASUK",
+  "lieu": "BRUNEI · BWN",
+  "encre": "#7a2f8f"
+ },
+ "BTN": {
+  "famille": "hexagone",
+  "titre": "KINGDOM OF BHUTAN",
+  "mot": "ARRIVAL",
+  "motLatin": "ARRIVAL",
+  "lieu": "PARO · PBH",
+  "encre": "#1b7a3a"
+ },
+ "BWA": {
+  "famille": "ovale",
+  "titre": "REPUBLIC OF BOTSWANA",
+  "mot": "ARRIVAL",
+  "motLatin": "ARRIVAL",
+  "lieu": "SIR SERETSE KHAMA · GBE",
+  "encre": "#1b7a3a"
+ },
+ "CAF": {
+  "famille": "ovale",
+  "titre": "RÉPUBLIQUE CENTRAFRICAINE",
+  "mot": "ENTRÉE",
+  "motLatin": "ENTRÉE",
+  "lieu": "BANGUI M'POKO · BGF",
+  "encre": "#1b7a3a"
+ },
+ "CAN": {
+  "famille": "coins",
+  "titre": "CANADA",
+  "mot": "ENTRÉE",
+  "motLatin": "ENTRÉE",
+  "lieu": "TORONTO PEARSON · YYZ",
+  "encre": "#1b7a3a"
+ },
+ "CHE": {
+  "famille": "schengen",
+  "titre": "SCHWEIZERISCHE EIDGENOSSENSCHAFT",
+  "mot": "EINREISE",
+  "motLatin": "EINREISE",
+  "lieu": "ZÜRICH · ZRH",
+  "code": "CH",
+  "encre": "#1b7a3a"
+ },
+ "CHL": {
+  "famille": "arrondi",
+  "titre": "CHILE",
+  "mot": "ENTRADA",
+  "motLatin": "ENTRADA",
+  "lieu": "ARTURO MERINO BENÍTEZ · SCL",
+  "encre": "#1d5fa8"
+ },
+ "CHN": {
+  "famille": "vertical",
+  "titre": "中华人民共和国",
+  "mot": "入境",
+  "motLatin": "ENTRY",
+  "lieu": "BEIJING CAPITAL · PEK",
+  "encre": "#2b6b5a"
+ },
+ "CIV": {
+  "famille": "ovale",
+  "titre": "RÉPUBLIQUE DE CÔTE D’IVOIRE",
+  "mot": "ENTRÉE",
+  "motLatin": "ENTRÉE",
+  "lieu": "YAMOUSSOUKRO · ASK",
+  "encre": "#1b7a3a"
+ },
+ "CMR": {
+  "famille": "ovale",
+  "titre": "CAMEROUN",
+  "mot": "ENTRÉE",
+  "motLatin": "ENTRÉE",
+  "lieu": "YAOUNDÉ NSIMALEN · NSI",
+  "encre": "#1b7a3a"
+ },
+ "COD": {
+  "famille": "ovale",
+  "titre": "RÉPUBLIQUE DÉMOCRATIQUE DU CONGO",
+  "mot": "ENTRÉE",
+  "motLatin": "ENTRÉE",
+  "lieu": "N'DJILI · FIH",
+  "encre": "#1b7a3a"
+ },
+ "COG": {
+  "famille": "police",
+  "titre": "RÉPUBLIQUE DU CONGO",
+  "mot": "ENTRÉE",
+  "motLatin": "ENTRÉE",
+  "lieu": "MAYA-MAYA · BZV",
+  "encre": "#1d5fa8"
+ },
+ "COL": {
+  "famille": "coins",
+  "titre": "REPÚBLICA DE COLOMBIA",
+  "mot": "ENTRADA",
+  "motLatin": "ENTRADA",
+  "lieu": "EL DORADO · BOG",
+  "encre": "#1b7a3a"
+ },
+ "COM": {
+  "famille": "double",
+  "titre": "القمر",
+  "mot": "دخول",
+  "motLatin": "ENTRY",
+  "lieu": "PRINCE SAID IBRAHIM · HAH",
+  "encre": "#2b6b5a"
+ },
+ "CPV": {
+  "famille": "police",
+  "titre": "REPÚBLICA DE CABO VERDE",
+  "mot": "ENTRADA",
+  "motLatin": "ENTRADA",
+  "lieu": "PRAIA · RAI",
+  "encre": "#2b6b5a"
+ },
+ "CRI": {
+  "famille": "coins",
+  "titre": "COSTA RICA",
+  "mot": "ENTRADA",
+  "motLatin": "ENTRADA",
+  "lieu": "JUAN SANTAMARÍA · SJO",
+  "encre": "#7a2f8f"
+ },
+ "CUB": {
+  "famille": "coins",
+  "titre": "REPÚBLICA DE CUBA",
+  "mot": "ENTRADA",
+  "motLatin": "ENTRADA",
+  "lieu": "JOSÉ MARTÍ · HAV",
+  "encre": "#1b7a3a"
+ },
+ "CYP": {
+  "famille": "hexagone",
+  "titre": "ΚΥΠΡΙΑΚΗ ΔΗΜΟΚΡΑΤΙΑ",
+  "mot": "ΕΙΣΟΔΟΣ",
+  "motLatin": "ENTRY",
+  "lieu": "NICOSIA · NIC",
+  "encre": "#7a2f8f"
+ },
+ "CZE": {
+  "famille": "schengen",
+  "titre": "ČESKÁ REPUBLIKA",
+  "mot": "VSTUP",
+  "motLatin": "VSTUP",
+  "lieu": "VÁCLAV HAVEL PRAGUE · PRG",
+  "code": "CZ",
+  "encre": "#7a2f8f"
+ },
+ "DEU": {
+  "famille": "schengen",
+  "titre": "BUNDESREPUBLIK DEUTSCHLAND",
+  "mot": "EINREISE",
+  "motLatin": "EINREISE",
+  "lieu": "BERLIN BRANDENBURG · BER",
+  "code": "D",
+  "encre": "#1b7a3a"
+ },
+ "DJI": {
+  "famille": "police",
+  "titre": "RÉPUBLIQUE DE DJIBOUTI",
+  "mot": "ENTRÉE",
+  "motLatin": "ENTRÉE",
+  "lieu": "DJIBOUTI-AMBOULI · JIB",
+  "encre": "#1d5fa8"
+ },
+ "DMA": {
+  "famille": "coins",
+  "titre": "COMMONWEALTH OF DOMINICA",
+  "mot": "ARRIVAL",
+  "motLatin": "ARRIVAL",
+  "lieu": "DOUGLAS–CHARLES · DOM",
+  "encre": "#1b7a3a"
+ },
+ "DNK": {
+  "famille": "schengen",
+  "titre": "KONGERIGET DANMARK",
+  "mot": "INDREJSE",
+  "motLatin": "INDREJSE",
+  "lieu": "COPENHAGEN · CPH",
+  "code": "DK",
+  "encre": "#2b6b5a"
+ },
+ "DOM": {
+  "famille": "coins",
+  "titre": "REPÚBLICA DOMINICANA",
+  "mot": "ENTRADA",
+  "motLatin": "ENTRADA",
+  "lieu": "LAS AMÉRICAS · SDQ",
+  "encre": "#7a2f8f"
+ },
+ "DZA": {
+  "famille": "double",
+  "titre": "اَلْجُمهُورِيَّة اَلْجَزَائِرِيَّة اَلدِّيمُقرَاطِيَّة اَلشَّعبِيَّة",
+  "mot": "دخول",
+  "motLatin": "ENTRY",
+  "lieu": "ALGIERS HOUARI BOUMEDIENE · ALG",
+  "encre": "#1d5fa8"
+ },
+ "ECU": {
+  "famille": "arrondi",
+  "titre": "REPÚBLICA DEL ECUADOR",
+  "mot": "ENTRADA",
+  "motLatin": "ENTRADA",
+  "lieu": "MARISCAL SUCRE · UIO",
+  "encre": "#1d5fa8"
+ },
+ "EGY": {
+  "famille": "double",
+  "titre": "جُمهورِيّةُ مِصرَ العَرَبيّةِ",
+  "mot": "دخول",
+  "motLatin": "ENTRY",
+  "lieu": "CAIRO · CAI",
+  "encre": "#1d5fa8"
+ },
+ "ERI": {
+  "famille": "double",
+  "titre": "دولة إرتريا",
+  "mot": "دخول",
+  "motLatin": "ENTRY",
+  "lieu": "ASMARA · ASM",
+  "encre": "#1b7a3a"
+ },
+ "ESP": {
+  "famille": "schengen",
+  "titre": "REINO DE ESPAÑA",
+  "mot": "ENTRADA",
+  "motLatin": "ENTRADA",
+  "lieu": "MADRID-BARAJAS · MAD",
+  "code": "E",
+  "encre": "#7a2f8f"
+ },
+ "EST": {
+  "famille": "schengen",
+  "titre": "EESTI VABARIIK",
+  "mot": "SISSESÕIT",
+  "motLatin": "SISSESÕIT",
+  "lieu": "TALLINN · TLL",
+  "code": "EST",
+  "encre": "#7a2f8f"
+ },
+ "ETH": {
+  "famille": "police",
+  "titre": "ኢትዮጵያ",
+  "mot": "መግቢያ",
+  "motLatin": "ENTRY",
+  "lieu": "ADDIS ABABA BOLE · ADD",
+  "encre": "#2b6b5a"
+ },
+ "FIN": {
+  "famille": "schengen",
+  "titre": "SUOMEN TASAVALTA",
+  "mot": "MAAHANTULO",
+  "motLatin": "MAAHANTULO",
+  "lieu": "HELSINKI · HEL",
+  "code": "FIN",
+  "encre": "#1d5fa8"
+ },
+ "FJI": {
+  "famille": "police",
+  "titre": "REPUBLIC OF FIJI",
+  "mot": "ARRIVAL",
+  "motLatin": "ARRIVAL",
+  "lieu": "NAUSORI · SUV",
+  "encre": "#2b6b5a"
+ },
+ "FRA": {
+  "famille": "schengen",
+  "titre": "RÉPUBLIQUE FRANÇAISE",
+  "mot": "ENTRÉE",
+  "motLatin": "ENTRÉE",
+  "lieu": "PARIS-CHARLES DE GAULLE · CDG",
+  "code": "F",
+  "encre": "#2b6b5a"
+ },
+ "FSM": {
+  "famille": "hexagone",
+  "titre": "FEDERATED STATES OF MICRONESIA",
+  "mot": "ARRIVAL",
+  "motLatin": "ARRIVAL",
+  "lieu": "YAP · YAP",
+  "encre": "#1b7a3a"
+ },
+ "GAB": {
+  "famille": "ovale",
+  "titre": "GABON",
+  "mot": "ENTRÉE",
+  "motLatin": "ENTRÉE",
+  "lieu": "LIBREVILLE · LBV",
+  "encre": "#1b7a3a"
+ },
+ "GBR": {
+  "famille": "police",
+  "titre": "UNITED KINGDOM OF GREAT BRITAIN AND NORTHERN IRELAND",
+  "mot": "ARRIVAL",
+  "motLatin": "ARRIVAL",
+  "lieu": "LONDON HEATHROW · LHR",
+  "encre": "#1d5fa8"
+ },
+ "GEO": {
+  "famille": "police",
+  "titre": "ᲡᲐᲥᲐᲠᲗᲕᲔᲚᲝ",
+  "mot": "შესვლა",
+  "motLatin": "ENTRY",
+  "lieu": "TBILISI · TBS",
+  "encre": "#2b6b5a"
+ },
+ "GHA": {
+  "famille": "ovale",
+  "titre": "GHANA",
+  "mot": "ARRIVAL",
+  "motLatin": "ARRIVAL",
+  "lieu": "ACCRA · ACC",
+  "encre": "#1b7a3a"
+ },
+ "GIN": {
+  "famille": "ovale",
+  "titre": "GUINÉE",
+  "mot": "ENTRÉE",
+  "motLatin": "ENTRÉE",
+  "lieu": "AHMED SÉKOU TOURÉ · CKY",
+  "encre": "#1b7a3a"
+ },
+ "GMB": {
+  "famille": "ovale",
+  "titre": "REPUBLIC OF THE GAMBIA",
+  "mot": "ARRIVAL",
+  "motLatin": "ARRIVAL",
+  "lieu": "BANJUL · BJL",
+  "encre": "#1b7a3a"
+ },
+ "GNB": {
+  "famille": "police",
+  "titre": "GUINÉ-BISSAU",
+  "mot": "ENTRADA",
+  "motLatin": "ENTRADA",
+  "lieu": "OSVALDO VIEIRA · OXB",
+  "encre": "#1d5fa8"
+ },
+ "GNQ": {
+  "famille": "ovale",
+  "titre": "REPÚBLICA DE GUINEA ECUATORIAL",
+  "mot": "ENTRADA",
+  "motLatin": "ENTRADA",
+  "lieu": "MALABO · SSG",
+  "encre": "#7a2f8f"
+ },
+ "GRC": {
+  "famille": "schengen",
+  "titre": "ΕΛΛΗΝΙΚΗ ΔΗΜΟΚΡΑΤΙΑ",
+  "mot": "ΕΙΣΟΔΟΣ",
+  "motLatin": "ENTRY",
+  "lieu": "ATHENS \"ELEFTHERIOS VENIZELOS\" · ATH",
+  "code": "GR",
+  "encre": "#1b7a3a"
+ },
+ "GRD": {
+  "famille": "arrondi",
+  "titre": "GRENADA",
+  "mot": "ARRIVAL",
+  "motLatin": "ARRIVAL",
+  "lieu": "MAURICE BISHOP · GND",
+  "encre": "#2b6b5a"
+ },
+ "GTM": {
+  "famille": "coins",
+  "titre": "GUATEMALA",
+  "mot": "ENTRADA",
+  "motLatin": "ENTRADA",
+  "lieu": "LA AURORA · GUA",
+  "encre": "#1b7a3a"
+ },
+ "GUY": {
+  "famille": "arrondi",
+  "titre": "CO-OPERATIVE REPUBLIC OF GUYANA",
+  "mot": "ARRIVAL",
+  "motLatin": "ARRIVAL",
+  "lieu": "CHEDDI JAGAN · GEO",
+  "encre": "#1d5fa8"
+ },
+ "HND": {
+  "famille": "coins",
+  "titre": "HONDURAS",
+  "mot": "ENTRADA",
+  "motLatin": "ENTRADA",
+  "lieu": "TONCONTÍN · TGU",
+  "encre": "#7a2f8f"
+ },
+ "HRV": {
+  "famille": "schengen",
+  "titre": "REPUBLIKA HRVATSKA",
+  "mot": "ULAZAK",
+  "motLatin": "ULAZAK",
+  "lieu": "ZAGREB · ZAG",
+  "code": "HR",
+  "encre": "#1b7a3a"
+ },
+ "HTI": {
+  "famille": "arrondi",
+  "titre": "HAÏTI",
+  "mot": "ENTRÉE",
+  "motLatin": "ENTRÉE",
+  "lieu": "TOUSSAINT LOUVERTURE · PAP",
+  "encre": "#2b6b5a"
+ },
+ "HUN": {
+  "famille": "schengen",
+  "titre": "MAGYARORSZÁG",
+  "mot": "BELÉPÉS",
+  "motLatin": "BELÉPÉS",
+  "lieu": "BUDAPEST FERENC LISZT · BUD",
+  "code": "H",
+  "encre": "#2b6b5a"
+ },
+ "IDN": {
+  "famille": "police",
+  "titre": "REPUBLIK INDONESIA",
+  "mot": "MASUK",
+  "motLatin": "MASUK",
+  "lieu": "SOEKARNO HATTA · CGK",
+  "encre": "#1d5fa8"
+ },
+ "IND": {
+  "famille": "police",
+  "titre": "भारत गणराज्य",
+  "mot": "आगमन",
+  "motLatin": "ARRIVAL",
+  "lieu": "INDIRA GANDHI · DEL",
+  "encre": "#1d5fa8"
+ },
+ "IRL": {
+  "famille": "police",
+  "titre": "ÉIRE",
+  "mot": "IONTRÁIL",
+  "motLatin": "IONTRÁIL",
+  "lieu": "DUBLIN · DUB",
+  "encre": "#1d5fa8"
+ },
+ "IRN": {
+  "famille": "police",
+  "titre": "جمهوری اسلامی ایران",
+  "mot": "ورود",
+  "motLatin": "ENTRY",
+  "lieu": "TEHRAN IMAM KHOMEINI · IKA",
+  "encre": "#2b6b5a"
+ },
+ "IRQ": {
+  "famille": "double",
+  "titre": "جمهورية العراق",
+  "mot": "دخول",
+  "motLatin": "ENTRY",
+  "lieu": "BAGHDAD · BGW",
+  "encre": "#1b7a3a"
+ },
+ "ISL": {
+  "famille": "schengen",
+  "titre": "LÝÐVELDIÐ ÍSLAND",
+  "mot": "KOMA",
+  "motLatin": "KOMA",
+  "lieu": "KEFLAVÍK · KEF",
+  "code": "IS",
+  "encre": "#7a2f8f"
+ },
+ "ISR": {
+  "famille": "hexagone",
+  "titre": "ישראל",
+  "mot": "כניסה",
+  "motLatin": "ENTRY",
+  "lieu": "BEN GURION · TLV",
+  "encre": "#1b7a3a"
+ },
+ "ITA": {
+  "famille": "schengen",
+  "titre": "REPUBBLICA ITALIANA",
+  "mot": "INGRESSO",
+  "motLatin": "INGRESSO",
+  "lieu": "ROMA FIUMICINO · FCO",
+  "code": "I",
+  "encre": "#7a2f8f"
+ },
+ "JAM": {
+  "famille": "coins",
+  "titre": "JAMAICA",
+  "mot": "ARRIVAL",
+  "motLatin": "ARRIVAL",
+  "lieu": "NORMAN MANLEY · KIN",
+  "encre": "#7a2f8f"
+ },
+ "JOR": {
+  "famille": "double",
+  "titre": "المملكة الأردنية الهاشمية",
+  "mot": "دخول",
+  "motLatin": "ENTRY",
+  "lieu": "QUEEN ALIA · AMM",
+  "encre": "#2b6b5a"
+ },
+ "JPN": {
+  "famille": "vertical",
+  "titre": "日本国",
+  "mot": "上陸許可",
+  "motLatin": "LANDING PERMISSION",
+  "lieu": "TOKYO · HND",
+  "encre": "#1b7a3a"
+ },
+ "KAZ": {
+  "famille": "hexagone",
+  "titre": "ҚАЗАҚСТАН РЕСПУБЛИКАСЫ",
+  "mot": "КІРУ",
+  "motLatin": "ENTRY",
+  "lieu": "NURSULTAN NAZARBAYEV · TSE",
+  "encre": "#1b7a3a"
+ },
+ "KEN": {
+  "famille": "ovale",
+  "titre": "JAMHURI YA KENYA",
+  "mot": "KUINGIA",
+  "motLatin": "KUINGIA",
+  "lieu": "JOMO KENYATTA · NBO",
+  "encre": "#1b7a3a"
+ },
+ "KGZ": {
+  "famille": "hexagone",
+  "titre": "КЫРГЫЗСТАН",
+  "mot": "КИРҮҮ",
+  "motLatin": "ENTRY",
+  "lieu": "MANAS · BSZ",
+  "encre": "#7a2f8f"
+ },
+ "KHM": {
+  "famille": "hexagone",
+  "titre": "ព្រះរាជាណាចក្រកម្ពុជា",
+  "mot": "ចូល",
+  "motLatin": "ENTRY",
+  "lieu": "PHNOM PENH · PNH",
+  "encre": "#1b7a3a"
+ },
+ "KIR": {
+  "famille": "hexagone",
+  "titre": "REPUBLIC OF KIRIBATI",
+  "mot": "ARRIVAL",
+  "motLatin": "ARRIVAL",
+  "lieu": "BONRIKI · TRW",
+  "encre": "#1b7a3a"
+ },
+ "KNA": {
+  "famille": "coins",
+  "titre": "SAINT KITTS AND NEVIS",
+  "mot": "ARRIVAL",
+  "motLatin": "ARRIVAL",
+  "lieu": "ROBERT L. BRADSHAW · SKB",
+  "encre": "#7a2f8f"
+ },
+ "KOR": {
+  "famille": "vertical",
+  "titre": "대한민국",
+  "mot": "입국",
+  "motLatin": "ARRIVAL",
+  "lieu": "INCHEON · ICN",
+  "encre": "#7a2f8f"
+ },
+ "KWT": {
+  "famille": "double",
+  "titre": "دَولَةُ الكُوَيت",
+  "mot": "دخول",
+  "motLatin": "ENTRY",
+  "lieu": "KUWAIT · KWI",
+  "encre": "#1b7a3a"
+ },
+ "LAO": {
+  "famille": "hexagone",
+  "titre": "ສາທາລະນະລັດ ປະຊາທິປະໄຕ ປະຊາຊົນລາວ",
+  "mot": "ຂາເຂົ້າ",
+  "motLatin": "ARRIVAL",
+  "lieu": "WATTAY · VTE",
+  "encre": "#7a2f8f"
+ },
+ "LBN": {
+  "famille": "double",
+  "titre": "الجمهورية اللبنانية",
+  "mot": "دخول",
+  "motLatin": "ENTRY",
+  "lieu": "BEIRUT–RAFIC HARIRI · BEY",
+  "encre": "#1b7a3a"
+ },
+ "LBR": {
+  "famille": "ovale",
+  "titre": "LIBERIA",
+  "mot": "ARRIVAL",
+  "motLatin": "ARRIVAL",
+  "lieu": "ROBERTS · ROB",
+  "encre": "#1b7a3a"
+ },
+ "LBY": {
+  "famille": "double",
+  "titre": "ليبيا",
+  "mot": "دخول",
+  "motLatin": "ENTRY",
+  "lieu": "TRIPOLI · TIP",
+  "encre": "#1d5fa8"
+ },
+ "LCA": {
+  "famille": "coins",
+  "titre": "SAINT LUCIA",
+  "mot": "ARRIVAL",
+  "motLatin": "ARRIVAL",
+  "lieu": "GEORGE F. L. CHARLES · SLU",
+  "encre": "#7a2f8f"
+ },
+ "LIE": {
+  "famille": "schengen",
+  "titre": "FÜRSTENTUM LIECHTENSTEIN",
+  "mot": "EINREISE",
+  "motLatin": "EINREISE",
+  "lieu": "VADUZ · IMMIGRATION",
+  "code": "FL",
+  "encre": "#1b7a3a"
+ },
+ "LKA": {
+  "famille": "hexagone",
+  "titre": "ශ්‍රී ලංකා ප්‍රජාතාන්ත්‍රික සමාජවාදී ජනරජය",
+  "mot": "පැමිණීම",
+  "motLatin": "ARRIVAL",
+  "lieu": "BANDARANAIKE · CMB",
+  "encre": "#7a2f8f"
+ },
+ "LSO": {
+  "famille": "ovale",
+  "titre": "KINGDOM OF LESOTHO",
+  "mot": "ARRIVAL",
+  "motLatin": "ARRIVAL",
+  "lieu": "MOSHOESHOE I · MSU",
+  "encre": "#1b7a3a"
+ },
+ "LTU": {
+  "famille": "schengen",
+  "titre": "LIETUVOS RESPUBLIKA",
+  "mot": "ATVYKIMAS",
+  "motLatin": "ATVYKIMAS",
+  "lieu": "VILNIUS · VNO",
+  "code": "LT",
+  "encre": "#2b6b5a"
+ },
+ "LUX": {
+  "famille": "schengen",
+  "titre": "GRAND-DUCHÉ DE LUXEMBOURG",
+  "mot": "ENTRÉE",
+  "motLatin": "ENTRÉE",
+  "lieu": "LUXEMBOURG · LUX",
+  "code": "L",
+  "encre": "#1d5fa8"
+ },
+ "LVA": {
+  "famille": "schengen",
+  "titre": "LATVIJAS REPUBLIKA",
+  "mot": "IEBRAUKŠANA",
+  "motLatin": "IEBRAUKŠANA",
+  "lieu": "RIGA · RIX",
+  "code": "LV",
+  "encre": "#1d5fa8"
+ },
+ "MAR": {
+  "famille": "double",
+  "titre": "المملكة المغربية",
+  "mot": "دخول",
+  "motLatin": "ENTRY",
+  "lieu": "CASABLANCA MOHAMMED V · CMN",
+  "encre": "#7a2f8f"
+ },
+ "MCO": {
+  "famille": "police",
+  "titre": "MONACO",
+  "mot": "ENTRÉE",
+  "motLatin": "ENTRÉE",
+  "lieu": "MONACO HELIPORT · MCM",
+  "encre": "#2b6b5a"
+ },
+ "MDA": {
+  "famille": "hexagone",
+  "titre": "REPUBLICA MOLDOVA",
+  "mot": "INTRARE",
+  "motLatin": "INTRARE",
+  "lieu": "CHIȘINĂU · KIV",
+  "encre": "#7a2f8f"
+ },
+ "MDG": {
+  "famille": "ovale",
+  "titre": "MADAGASIKARA",
+  "mot": "FIDIRANA",
+  "motLatin": "FIDIRANA",
+  "lieu": "IVATO · TNR",
+  "encre": "#1b7a3a"
+ },
+ "MDV": {
+  "famille": "police",
+  "titre": "MALDIVES",
+  "mot": "ARRIVAL",
+  "motLatin": "ARRIVAL",
+  "lieu": "VELANA · MLE",
+  "encre": "#1d5fa8"
+ },
+ "MEX": {
+  "famille": "coins",
+  "titre": "ESTADOS UNIDOS MEXICANOS",
+  "mot": "ENTRADA",
+  "motLatin": "ENTRADA",
+  "lieu": "INTERNACIONAL BENITO JUÁREZ · MEX",
+  "encre": "#1b7a3a"
+ },
+ "MHL": {
+  "famille": "police",
+  "titre": "MARSHALL ISLANDS",
+  "mot": "ARRIVAL",
+  "motLatin": "ARRIVAL",
+  "lieu": "MARSHALL ISLANDS · MAJ",
+  "encre": "#2b6b5a"
+ },
+ "MKD": {
+  "famille": "hexagone",
+  "titre": "РЕПУБЛИКА СЕВЕРНА МАКЕДОНИЈА",
+  "mot": "ВЛЕЗ",
+  "motLatin": "ENTRY",
+  "lieu": "SKOPJE · SKP",
+  "encre": "#7a2f8f"
+ },
+ "MLI": {
+  "famille": "ovale",
+  "titre": "RÉPUBLIQUE DU MALI",
+  "mot": "ENTRÉE",
+  "motLatin": "ENTRÉE",
+  "lieu": "BAMAKO-SÉNOU · BKO",
+  "encre": "#7a2f8f"
+ },
+ "MLT": {
+  "famille": "schengen",
+  "titre": "REPUBBLIKA TA' MALTA",
+  "mot": "DĦUL",
+  "motLatin": "DĦUL",
+  "lieu": "MALTA · MLA",
+  "code": "M",
+  "encre": "#2b6b5a"
+ },
+ "MMR": {
+  "famille": "hexagone",
+  "titre": "ပြည်ထောင်စုသမ္မတမြန်မာနိုင်ငံတော်",
+  "mot": "ဝင်ရောက်",
+  "motLatin": "ENTRY",
+  "lieu": "NAY PYI TAW · NYT",
+  "encre": "#7a2f8f"
+ },
+ "MNE": {
+  "famille": "hexagone",
+  "titre": "CRNA GORA",
+  "mot": "ULAZAK",
+  "motLatin": "ULAZAK",
+  "lieu": "PODGORICA · TGD",
+  "encre": "#1b7a3a"
+ },
+ "MNG": {
+  "famille": "hexagone",
+  "titre": "МОНГОЛ УЛС",
+  "mot": "ОРОХ",
+  "motLatin": "ENTRY",
+  "lieu": "BUYANT-UKHAA · ULN",
+  "encre": "#7a2f8f"
+ },
+ "MOZ": {
+  "famille": "ovale",
+  "titre": "REPÚBLICA DE MOÇAMBIQUE",
+  "mot": "ENTRADA",
+  "motLatin": "ENTRADA",
+  "lieu": "MAPUTO · MPM",
+  "encre": "#1b7a3a"
+ },
+ "MRT": {
+  "famille": "double",
+  "titre": "الجمهورية الإسلامية الموريتانية",
+  "mot": "دخول",
+  "motLatin": "ENTRY",
+  "lieu": "NOUAKCHOTT OLD · NKC",
+  "encre": "#1d5fa8"
+ },
+ "MUS": {
+  "famille": "police",
+  "titre": "RÉPUBLIQUE DE MAURICE",
+  "mot": "ENTRÉE",
+  "motLatin": "ENTRÉE",
+  "lieu": "SIR SEEWOOSAGUR RAMGOOLAM · MRU",
+  "encre": "#1d5fa8"
+ },
+ "MWI": {
+  "famille": "police",
+  "titre": "MALAWI",
+  "mot": "ARRIVAL",
+  "motLatin": "ARRIVAL",
+  "lieu": "LILONGWE · LLW",
+  "encre": "#1d5fa8"
+ },
+ "MYS": {
+  "famille": "police",
+  "titre": "MALAYSIA",
+  "mot": "MASUK",
+  "motLatin": "MASUK",
+  "lieu": "KUALA LUMPUR · KUL",
+  "encre": "#1d5fa8"
+ },
+ "NAM": {
+  "famille": "ovale",
+  "titre": "NAMIBIA",
+  "mot": "ARRIVAL",
+  "motLatin": "ARRIVAL",
+  "lieu": "WINDHOEK HOSEA KUTAKO · WDH",
+  "encre": "#7a2f8f"
+ },
+ "NER": {
+  "famille": "police",
+  "titre": "RÉPUBLIQUE DU NIGER",
+  "mot": "ENTRÉE",
+  "motLatin": "ENTRÉE",
+  "lieu": "DIORI HAMANI · NIM",
+  "encre": "#1d5fa8"
+ },
+ "NGA": {
+  "famille": "ovale",
+  "titre": "FEDERAL REPUBLIC OF NIGERIA",
+  "mot": "ARRIVAL",
+  "motLatin": "ARRIVAL",
+  "lieu": "NNAMDI AZIKIWE · ABV",
+  "encre": "#1b7a3a"
+ },
+ "NIC": {
+  "famille": "coins",
+  "titre": "REPÚBLICA DE NICARAGUA",
+  "mot": "ENTRADA",
+  "motLatin": "ENTRADA",
+  "lieu": "AUGUSTO C. SANDINO · MGA",
+  "encre": "#1b7a3a"
+ },
+ "NLD": {
+  "famille": "schengen",
+  "titre": "NEDERLAND",
+  "mot": "BINNENKOMST",
+  "motLatin": "BINNENKOMST",
+  "lieu": "AMSTERDAM SCHIPHOL · AMS",
+  "code": "NL",
+  "encre": "#7a2f8f"
+ },
+ "NOR": {
+  "famille": "schengen",
+  "titre": "KONGERIKET NORGE",
+  "mot": "INNREISE",
+  "motLatin": "INNREISE",
+  "lieu": "OSLO · OSL",
+  "code": "N",
+  "encre": "#2b6b5a"
+ },
+ "NPL": {
+  "famille": "hexagone",
+  "titre": "सङ्घीय लोकतान्त्रिक गणतन्त्र नेपाल",
+  "mot": "आगमन",
+  "motLatin": "ARRIVAL",
+  "lieu": "TRIBHUVAN · KTM",
+  "encre": "#7a2f8f"
+ },
+ "NRU": {
+  "famille": "police",
+  "titre": "REPUBLIC OF NAURU",
+  "mot": "ARRIVAL",
+  "motLatin": "ARRIVAL",
+  "lieu": "NAURU · INU",
+  "encre": "#2b6b5a"
+ },
+ "NZL": {
+  "famille": "hexagone",
+  "titre": "NEW ZEALAND",
+  "mot": "ARRIVAL",
+  "motLatin": "ARRIVAL",
+  "lieu": "AUCKLAND · AKL",
+  "encre": "#1b7a3a"
+ },
+ "OMN": {
+  "famille": "double",
+  "titre": "سلطنة عُمان",
+  "mot": "دخول",
+  "motLatin": "ENTRY",
+  "lieu": "MUSCAT · MCT",
+  "encre": "#1b7a3a"
+ },
+ "PAK": {
+  "famille": "hexagone",
+  "titre": "اسلامی جمہوریہ پاكستان",
+  "mot": "آمد",
+  "motLatin": "ARRIVAL",
+  "lieu": "BENAZIR BHUTTO · ISB",
+  "encre": "#7a2f8f"
+ },
+ "PAN": {
+  "famille": "arrondi",
+  "titre": "PANAMÁ",
+  "mot": "ENTRADA",
+  "motLatin": "ENTRADA",
+  "lieu": "TOCUMEN · PTY",
+  "encre": "#2b6b5a"
+ },
+ "PER": {
+  "famille": "arrondi",
+  "titre": "REPÚBLICA DEL PERÚ",
+  "mot": "ENTRADA",
+  "motLatin": "ENTRADA",
+  "lieu": "JORGE CHÁVEZ · LIM",
+  "encre": "#2b6b5a"
+ },
+ "PHL": {
+  "famille": "hexagone",
+  "titre": "REPUBLIKA NG PILIPINAS",
+  "mot": "PAGDATING",
+  "motLatin": "PAGDATING",
+  "lieu": "NINOY AQUINO · MNL",
+  "encre": "#1b7a3a"
+ },
+ "PLW": {
+  "famille": "police",
+  "titre": "REPUBLIC OF PALAU",
+  "mot": "ARRIVAL",
+  "motLatin": "ARRIVAL",
+  "lieu": "ROMAN TMETUCHL · ROR",
+  "encre": "#1d5fa8"
+ },
+ "PNG": {
+  "famille": "police",
+  "titre": "PAPUA NEW GUINEA",
+  "mot": "ARRIVAL",
+  "motLatin": "ARRIVAL",
+  "lieu": "JACKSONS · POM",
+  "encre": "#2b6b5a"
+ },
+ "POL": {
+  "famille": "schengen",
+  "titre": "RZECZPOSPOLITA POLSKA",
+  "mot": "WJAZD",
+  "motLatin": "WJAZD",
+  "lieu": "WARSAW CHOPIN · WAW",
+  "code": "PL",
+  "encre": "#2b6b5a"
+ },
+ "PRK": {
+  "famille": "vertical",
+  "titre": "조선민주주의인민공화국",
+  "mot": "입국",
+  "motLatin": "ENTRY",
+  "lieu": "PYONGYANG · FNJ",
+  "encre": "#2b6b5a"
+ },
+ "PRT": {
+  "famille": "schengen",
+  "titre": "PORTUGAL",
+  "mot": "ENTRADA",
+  "motLatin": "ENTRADA",
+  "lieu": "HUMBERTO DELGADO · LIS",
+  "code": "P",
+  "encre": "#7a2f8f"
+ },
+ "PRY": {
+  "famille": "arrondi",
+  "titre": "PARAGUAY",
+  "mot": "ENTRADA",
+  "motLatin": "ENTRADA",
+  "lieu": "SILVIO PETTIROSSI · ASU",
+  "encre": "#1d5fa8"
+ },
+ "PSE": {
+  "famille": "double",
+  "titre": "دولة فلسطين",
+  "mot": "دخول",
+  "motLatin": "ENTRY",
+  "lieu": "IMMIGRATION",
+  "encre": "#7a2f8f"
+ },
+ "QAT": {
+  "famille": "double",
+  "titre": "قطر",
+  "mot": "دخول",
+  "motLatin": "ENTRY",
+  "lieu": "HAMAD · DOH",
+  "encre": "#1b7a3a"
+ },
+ "ROU": {
+  "famille": "schengen",
+  "titre": "ROMÂNIA",
+  "mot": "INTRARE",
+  "motLatin": "INTRARE",
+  "lieu": "HENRI COANDĂ · OTP",
+  "code": "RO",
+  "encre": "#1b7a3a"
+ },
+ "RUS": {
+  "famille": "hexagone",
+  "titre": "РОССИЙСКАЯ ФЕДЕРАЦИЯ",
+  "mot": "ВЪЕЗД",
+  "motLatin": "ENTRY",
+  "lieu": "SHEREMETYEVO · SVO",
+  "encre": "#1b7a3a"
+ },
+ "RWA": {
+  "famille": "ovale",
+  "titre": "REPUBULIKA Y'U RWANDA",
+  "mot": "KWINJIRA",
+  "motLatin": "KWINJIRA",
+  "lieu": "KIGALI · KGL",
+  "encre": "#1b7a3a"
+ },
+ "SAU": {
+  "famille": "double",
+  "titre": "الْمَمْلَكَةُ الْعَرَبِيَّةُ السُّعُودِيَّة",
+  "mot": "دخول",
+  "motLatin": "ENTRY",
+  "lieu": "KING KHALID · RUH",
+  "encre": "#1d5fa8"
+ },
+ "SDN": {
+  "famille": "double",
+  "titre": "جمهورية السودان",
+  "mot": "دخول",
+  "motLatin": "ENTRY",
+  "lieu": "KHARTOUM · KRT",
+  "encre": "#2b6b5a"
+ },
+ "SEN": {
+  "famille": "ovale",
+  "titre": "RÉPUBLIQUE DU SÉNÉGAL",
+  "mot": "ENTRÉE",
+  "motLatin": "ENTRÉE",
+  "lieu": "BLAISE DIAGNE · DSS",
+  "encre": "#1b7a3a"
+ },
+ "SGP": {
+  "famille": "hexagone",
+  "titre": "REPUBLIK SINGAPURA",
+  "mot": "MASUK",
+  "motLatin": "MASUK",
+  "lieu": "SINGAPORE CHANGI · SIN",
+  "encre": "#1b7a3a"
+ },
+ "SLB": {
+  "famille": "police",
+  "titre": "SOLOMON ISLANDS",
+  "mot": "ARRIVAL",
+  "motLatin": "ARRIVAL",
+  "lieu": "HONIARA · HIR",
+  "encre": "#2b6b5a"
+ },
+ "SLE": {
+  "famille": "ovale",
+  "titre": "SIERRA LEONE",
+  "mot": "ARRIVAL",
+  "motLatin": "ARRIVAL",
+  "lieu": "LUNGI · FNA",
+  "encre": "#1b7a3a"
+ },
+ "SLV": {
+  "famille": "arrondi",
+  "titre": "EL SALVADOR",
+  "mot": "ENTRADA",
+  "motLatin": "ENTRADA",
+  "lieu": "ILOPANGO · ILS",
+  "encre": "#2b6b5a"
+ },
+ "SMR": {
+  "famille": "hexagone",
+  "titre": "REPUBBLICA DI SAN MARINO",
+  "mot": "INGRESSO",
+  "motLatin": "INGRESSO",
+  "lieu": "CITY OF SAN MARINO · IMMIGRATION",
+  "encre": "#1b7a3a"
+ },
+ "SOM": {
+  "famille": "police",
+  "titre": "SOOMAALIYA",
+  "mot": "GELITAAN",
+  "motLatin": "GELITAAN",
+  "lieu": "ADEN ADDE · MGQ",
+  "encre": "#2b6b5a"
+ },
+ "SRB": {
+  "famille": "police",
+  "titre": "СРБИЈА",
+  "mot": "УЛАЗ",
+  "motLatin": "ENTRY",
+  "lieu": "BELGRADE NIKOLA TESLA · BEG",
+  "encre": "#1d5fa8"
+ },
+ "SSD": {
+  "famille": "ovale",
+  "titre": "REPUBLIC OF SOUTH SUDAN",
+  "mot": "ARRIVAL",
+  "motLatin": "ARRIVAL",
+  "lieu": "JUBA · JUB",
+  "encre": "#1b7a3a"
+ },
+ "STP": {
+  "famille": "police",
+  "titre": "REPÚBLICA DEMOCRÁTICA DE SÃO TOMÉ E PRÍNCIPE",
+  "mot": "ENTRADA",
+  "motLatin": "ENTRADA",
+  "lieu": "SÃO TOMÉ · TMS",
+  "encre": "#1d5fa8"
+ },
+ "SUR": {
+  "famille": "coins",
+  "titre": "SURINAME",
+  "mot": "BINNENKOMST",
+  "motLatin": "BINNENKOMST",
+  "lieu": "JOHAN ADOLF PENGEL · PBM",
+  "encre": "#1b7a3a"
+ },
+ "SVK": {
+  "famille": "schengen",
+  "titre": "SLOVENSKÁ REPUBLIKA",
+  "mot": "VSTUP",
+  "motLatin": "VSTUP",
+  "lieu": "M. R. ŠTEFÁNIK · BTS",
+  "code": "SK",
+  "encre": "#1b7a3a"
+ },
+ "SVN": {
+  "famille": "schengen",
+  "titre": "REPUBLIKA SLOVENIJA",
+  "mot": "VSTOP",
+  "motLatin": "VSTOP",
+  "lieu": "LJUBLJANA JOŽE PUČNIK · LJU",
+  "code": "SLO",
+  "encre": "#1d5fa8"
+ },
+ "SWE": {
+  "famille": "schengen",
+  "titre": "KONUNGARIKET SVERIGE",
+  "mot": "INRESA",
+  "motLatin": "INRESA",
+  "lieu": "STOCKHOLM ARLANDA · ARN",
+  "code": "S",
+  "encre": "#2b6b5a"
+ },
+ "SWZ": {
+  "famille": "ovale",
+  "titre": "KINGDOM OF ESWATINI",
+  "mot": "ARRIVAL",
+  "motLatin": "ARRIVAL",
+  "lieu": "KING MSWATI III · SHO",
+  "encre": "#7a2f8f"
+ },
+ "SYC": {
+  "famille": "police",
+  "titre": "SEYCHELLES",
+  "mot": "ENTRÉE",
+  "motLatin": "ENTRÉE",
+  "lieu": "SEYCHELLES · SEZ",
+  "encre": "#2b6b5a"
+ },
+ "SYR": {
+  "famille": "double",
+  "titre": "الجمهورية العربية السورية",
+  "mot": "دخول",
+  "motLatin": "ENTRY",
+  "lieu": "DAMASCUS · DAM",
+  "encre": "#1b7a3a"
+ },
+ "TCD": {
+  "famille": "police",
+  "titre": "TCHAD",
+  "mot": "ENTRÉE",
+  "motLatin": "ENTRÉE",
+  "lieu": "N'DJAMENA · NDJ",
+  "encre": "#2b6b5a"
+ },
+ "TGO": {
+  "famille": "ovale",
+  "titre": "TOGO",
+  "mot": "ENTRÉE",
+  "motLatin": "ENTRÉE",
+  "lieu": "LOMÉ-TOKOIN · LFW",
+  "encre": "#1b7a3a"
+ },
+ "THA": {
+  "famille": "police",
+  "titre": "ราชอาณาจักรไทย",
+  "mot": "ขาเข้า",
+  "motLatin": "ARRIVAL",
+  "lieu": "SUVARNABHUMI · BKK",
+  "encre": "#2b6b5a"
+ },
+ "TJK": {
+  "famille": "police",
+  "titre": "TAJIKISTAN",
+  "mot": "ARRIVAL",
+  "motLatin": "ARRIVAL",
+  "lieu": "DUSHANBE · DYU",
+  "encre": "#2b6b5a"
+ },
+ "TKM": {
+  "famille": "hexagone",
+  "titre": "TÜRKMENISTAN",
+  "mot": "GIRIŞ",
+  "motLatin": "GIRIŞ",
+  "lieu": "ASHGABAT · ASB",
+  "encre": "#7a2f8f"
+ },
+ "TLS": {
+  "famille": "police",
+  "titre": "TIMOR-LESTE",
+  "mot": "ENTRADA",
+  "motLatin": "ENTRADA",
+  "lieu": "PRESIDENTE NICOLAU LOBATO · DIL",
+  "encre": "#1d5fa8"
+ },
+ "TON": {
+  "famille": "police",
+  "titre": "TONGA",
+  "mot": "ARRIVAL",
+  "motLatin": "ARRIVAL",
+  "lieu": "FUAʻAMOTU · TBU",
+  "encre": "#1d5fa8"
+ },
+ "TTO": {
+  "famille": "arrondi",
+  "titre": "TRINIDAD AND TOBAGO",
+  "mot": "ARRIVAL",
+  "motLatin": "ARRIVAL",
+  "lieu": "PIARCO · POS",
+  "encre": "#1d5fa8"
+ },
+ "TUN": {
+  "famille": "double",
+  "titre": "الجمهورية التونسية",
+  "mot": "دخول",
+  "motLatin": "ENTRY",
+  "lieu": "TUNIS–CARTHAGE · TUN",
+  "encre": "#2b6b5a"
+ },
+ "TUR": {
+  "famille": "police",
+  "titre": "TÜRKİYE CUMHURİYETİ",
+  "mot": "GİRİŞ",
+  "motLatin": "GİRİŞ",
+  "lieu": "İSTANBUL · IST",
+  "encre": "#2b6b5a"
+ },
+ "TUV": {
+  "famille": "police",
+  "titre": "TUVALU",
+  "mot": "ARRIVAL",
+  "motLatin": "ARRIVAL",
+  "lieu": "FUNAFUTI · FUN",
+  "encre": "#2b6b5a"
+ },
+ "TWN": {
+  "famille": "vertical",
+  "titre": "中華民國 (臺灣)",
+  "mot": "入境",
+  "motLatin": "ENTRY",
+  "lieu": "TAOYUAN · TPE",
+  "encre": "#1d5fa8"
+ },
+ "TZA": {
+  "famille": "police",
+  "titre": "JAMHURI YA MUUNGANO WA TANZANIA",
+  "mot": "KUINGIA",
+  "motLatin": "KUINGIA",
+  "lieu": "DODOMA · DOD",
+  "encre": "#1d5fa8"
+ },
+ "UGA": {
+  "famille": "police",
+  "titre": "UGANDA",
+  "mot": "KUINGIA",
+  "motLatin": "KUINGIA",
+  "lieu": "ENTEBBE · EBB",
+  "encre": "#1d5fa8"
+ },
+ "UKR": {
+  "famille": "hexagone",
+  "titre": "УКРАЇНА",
+  "mot": "В'ЇЗД",
+  "motLatin": "ENTRY",
+  "lieu": "BORYSPIL · KBP",
+  "encre": "#1b7a3a"
+ },
+ "UNK": {
+  "famille": "hexagone",
+  "titre": "REPUBLIKA E KOSOVËS",
+  "mot": "HYRJE",
+  "motLatin": "HYRJE",
+  "lieu": "PRISTINA ADEM JASHARI · PRN",
+  "encre": "#7a2f8f"
+ },
+ "URY": {
+  "famille": "coins",
+  "titre": "REPÚBLICA ORIENTAL DEL URUGUAY",
+  "mot": "ENTRADA",
+  "motLatin": "ENTRADA",
+  "lieu": "CARRASCO · MVD",
+  "encre": "#1b7a3a"
+ },
+ "USA": {
+  "famille": "police",
+  "titre": "UNITED STATES OF AMERICA",
+  "mot": "ADMITTED",
+  "motLatin": "ADMITTED",
+  "lieu": "NEW YORK JFK · JFK",
+  "encre": "#1d5fa8"
+ },
+ "UZB": {
+  "famille": "police",
+  "titre": "O‘ZBEKISTON RESPUBLIKASI",
+  "mot": "KIRISH",
+  "motLatin": "KIRISH",
+  "lieu": "TASHKENT · TAS",
+  "encre": "#2b6b5a"
+ },
+ "VAT": {
+  "famille": "police",
+  "titre": "STATO DELLA CITTÀ DEL VATICANO",
+  "mot": "INGRESSO",
+  "motLatin": "INGRESSO",
+  "lieu": "VATICAN CITY · IMMIGRATION",
+  "encre": "#2b6b5a"
+ },
+ "VCT": {
+  "famille": "arrondi",
+  "titre": "SAINT VINCENT AND THE GRENADINES",
+  "mot": "ARRIVAL",
+  "motLatin": "ARRIVAL",
+  "lieu": "ARGYLE · SVD",
+  "encre": "#1d5fa8"
+ },
+ "VEN": {
+  "famille": "arrondi",
+  "titre": "REPÚBLICA BOLIVARIANA DE VENEZUELA",
+  "mot": "ENTRADA",
+  "motLatin": "ENTRADA",
+  "lieu": "SIMÓN BOLÍVAR · CCS",
+  "encre": "#1d5fa8"
+ },
+ "VNM": {
+  "famille": "police",
+  "titre": "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM",
+  "mot": "NHẬP CẢNH",
+  "motLatin": "NHẬP CẢNH",
+  "lieu": "NOI BAI · HAN",
+  "encre": "#2b6b5a"
+ },
+ "VUT": {
+  "famille": "police",
+  "titre": "RÉPUBLIQUE DU VANUATU",
+  "mot": "ENTRÉE",
+  "motLatin": "ENTRÉE",
+  "lieu": "BAUERFIELD · VLI",
+  "encre": "#2b6b5a"
+ },
+ "WSM": {
+  "famille": "police",
+  "titre": "SAMOA",
+  "mot": "ARRIVAL",
+  "motLatin": "ARRIVAL",
+  "lieu": "FALEOLO · APW",
+  "encre": "#2b6b5a"
+ },
+ "YEM": {
+  "famille": "double",
+  "titre": "الجمهورية اليمنية",
+  "mot": "دخول",
+  "motLatin": "ENTRY",
+  "lieu": "SANAA · SAH",
+  "encre": "#2b6b5a"
+ },
+ "ZAF": {
+  "famille": "police",
+  "titre": "REPUBLIC OF SOUTH AFRICA",
+  "mot": "ARRIVAL",
+  "motLatin": "ARRIVAL",
+  "lieu": "OR TAMBO · JNB",
+  "encre": "#1d5fa8"
+ },
+ "ZMB": {
+  "famille": "police",
+  "titre": "ZAMBIA",
+  "mot": "ARRIVAL",
+  "motLatin": "ARRIVAL",
+  "lieu": "KENNETH KAUNDA · LUN",
+  "encre": "#1d5fa8"
+ },
+ "ZWE": {
+  "famille": "ovale",
+  "titre": "ZIMBABWE",
+  "mot": "ARRIVAL",
+  "motLatin": "ARRIVAL",
+  "lieu": "ROBERT GABRIEL MUGABE · HRE",
+  "encre": "#1b7a3a"
+ }
+}

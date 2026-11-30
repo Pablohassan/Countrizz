@@ -34,6 +34,7 @@ import { useGame } from './useGame';
 import { useMonument } from './useMonument';
 import { PAYS_MAQUETTES } from '../globe/monuments/charger';
 import { ModeMonument, type Public } from '../ui/ModeMonument';
+import { Encre } from '../ui/passeport/Encre';
 
 const storage = ((): KeyValueStorage | null => { try { return localStorage; } catch { return null; } })();
 declare global { interface Window { __plane?: HomePlane } }
@@ -214,6 +215,7 @@ export function App() {
 
   return (
     <>
+      <Encre />
       <CodeDuGlobe texts={m.errors} onError={() => setGlobeReady(true)}>
         <Suspense fallback={null}>
           <GlobeView ref={globe} startAtHome active={phase !== 'intro'} warmUp={homeShown}

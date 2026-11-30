@@ -3,8 +3,10 @@ import { placerTampon, type Rect } from './placer';
 
 const ZONE: Rect = { x0: 0, y0: 100, x1: 412, y1: 640 }; // entre le HUD et la grille, Pixel 9
 const TAMPON = { w: 124, h: 84 };
-const boite = (p: { cx: number; cy: number; echelle: number }): Rect => {
-  const w = (TAMPON.w * p.echelle) / 2, h = (TAMPON.h * p.echelle) / 2;
+/** Boîte écran du tampon tel qu'il est dessiné : incliné de `rot` degrés (c'est elle que mesure le navigateur). */
+const boite = (p: { cx: number; cy: number; echelle: number; rot: number }): Rect => {
+  const a = (Math.abs(p.rot) * Math.PI) / 180, W = TAMPON.w * p.echelle, H = TAMPON.h * p.echelle;
+  const w = (W * Math.cos(a) + H * Math.sin(a)) / 2, h = (H * Math.cos(a) + W * Math.sin(a)) / 2;
   return { x0: p.cx - w, y0: p.cy - h, x1: p.cx + w, y1: p.cy + h };
 };
 const coupe = (a: Rect, b: Rect) => a.x0 < b.x1 && a.x1 > b.x0 && a.y0 < b.y1 && a.y1 > b.y0;

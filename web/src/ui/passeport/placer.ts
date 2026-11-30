@@ -17,7 +17,10 @@ export function placerTampon(pays: Rect, taille: { w: number; h: number }, zone:
   const libreG = pays.x0 - zone.x0, libreD = zone.x1 - pays.x1;
   const cotes: ('g' | 'd' | 'haut')[] = libreG >= libreD ? ['g', 'd', 'haut'] : ['d', 'g', 'haut'];
   for (const cote of cotes) for (const echelle of ECHELLES) {
-    const w = taille.w * echelle, h = taille.h * echelle;
+    // la boîte du tampon tel qu'il est dessiné, incliné (29/11 : le rectangle droit mordait sur l'étiquette)
+    const rot = cote === 'g' ? -9 : cote === 'd' ? 8 : -4, a = (Math.abs(rot) * Math.PI) / 180;
+    const W = taille.w * echelle, H = taille.h * echelle;
+    const w = W * Math.cos(a) + H * Math.sin(a), h = H * Math.cos(a) + W * Math.sin(a);
     // à côté : au milieu de la place libre (sans s'éloigner du pays de plus de 40 px), centré sur le bord haut du pays
     let cx = cote === 'g' ? Math.max(zone.x0 + w / 2 + MARGE, pays.x0 - MARGE - w / 2 - Math.min(40, Math.max(0, (libreG - w) / 2 - MARGE)))
       : cote === 'd' ? Math.min(zone.x1 - w / 2 - MARGE, pays.x1 + MARGE + w / 2 + Math.min(40, Math.max(0, (libreD - w) / 2 - MARGE)))
@@ -28,7 +31,7 @@ export function placerTampon(pays: Rect, taille: { w: number; h: number }, zone:
     cy = Math.min(Math.max(cy, zone.y0 + h / 2), zone.y1 - h / 2);
     const r: Rect = { x0: cx - w / 2, y0: cy - h / 2, x1: cx + w / 2, y1: cy + h / 2 };
     if (!dans(r, zone) || coupe(r, pays) || obstacles.some((o) => coupe(r, o))) continue;
-    return { cx, cy, echelle, rot: cote === 'g' ? -9 : cote === 'd' ? 8 : -4 };
+    return { cx, cy, echelle, rot };
   }
   return null;
 }

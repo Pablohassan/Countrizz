@@ -23,10 +23,14 @@ function useNow(active: boolean): number {
   return now;
 }
 
-interface Props { ref?: Ref<HTMLDivElement>; m: Messages; lang: Lang; clock: Clock; score: number; plus: boolean; onQuit(): void }
+interface Props {
+  ref?: Ref<HTMLDivElement>; m: Messages; lang: Lang; clock: Clock; score: number; plus: boolean; onQuit(): void;
+  /** Le passeport (spec 2026-11-29) : tampons reçus, et la vignette d'une série de bonnes réponses. */
+  passeport?: { tampons: number; serie?: string };
+}
 
 /** HUD H2 (D10) : ✕ Quitter, secondes, score ; jauge pleine largeur ; pause = hachures et « ❚❚ » ; « +10 » à la révélation. */
-export function Hud({ ref, m, lang, clock, score, plus, onQuit }: Props) {
+export function Hud({ ref, m, lang, clock, score, plus, onQuit, passeport }: Props) {
   const running = isRunning(clock);
   const { seconds, fraction } = hudTime(clock, useNow(running));
   const mod = running ? (seconds <= URGENT_S ? 'urgent' : '') : 'pause';
@@ -38,6 +42,12 @@ export function Hud({ ref, m, lang, clock, score, plus, onQuit }: Props) {
           aria-label={running ? fill(plural(lang, seconds, m.hud.secondsLeft), { seconds }) : m.hud.paused}>
           {running ? seconds : `❚❚ ${seconds}`}
         </span>
+        {passeport && (
+          <div className="hud-pp" role="img" aria-label={fill(m.passport.label, { n: passeport.tampons })}>
+            <b>{passeport.tampons}</b>
+            {passeport.serie && <span key={passeport.serie} className="hud-serie">{passeport.serie}</span>}
+          </div>
+        )}
         <div className="hud-score" aria-label={`${m.hud.score} ${score}`}>
           <span>★ {score}</span>
           {plus && <span className="hud-plus" aria-hidden="true">+10</span>}

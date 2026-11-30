@@ -8,6 +8,7 @@ export const en: Messages = {
   mode: { back: '‹ Back', player: 'Player:', choose: 'Pick your mode', record: 'Best', new: 'New' },
   hud: { quit: 'Quit', score: 'Score', secondsLeft: { one: '{seconds} second left', other: '{seconds} seconds left' }, paused: 'Game paused' },
   reveal: { label: '{country} · {capital}', correct: 'Right: {answer}', wrong: 'Missed: it was {answer}' },
+  passport: { label: 'Passport: {n} stamps', streak: '{n} in a row!', name: 'NAME', mode: 'MODE', date: 'DATE', number: 'NO.', newRecord: 'NEW RECORD', skip: 'Tap to skip' },
   end: {
     timeUp: 'Time’s up!', modeLine: '{mode} mode · {name}', newRecord: 'New record!', points: { one: 'point', other: 'points' },
     correctOf: { one: '{correct} right answer out of {total}', other: '{correct} right answers out of {total}' }, previousRecord: 'Previous best: {score}', replay: 'Play again',

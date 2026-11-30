@@ -1,0 +1,53 @@
+/* Le passeport (spec 2026-11-29-countrizz-passeport-design.md). */
+
+/* Tampon de la révélation : à l'encre sur la carte, sans fond ; une ombre fine pour le lire sur l'imagerie satellite. */
+.tampon-carte { position: fixed; z-index: 4; pointer-events: none; line-height: 0;
+  filter: url(#encre2) drop-shadow(0 0 1.2px rgba(0, 0, 0, .9)) drop-shadow(1px 2px 1px rgba(0, 0, 0, .55)); }
+
+/* Feutre jaune autour de la bonne réponse. */
+.feutre { position: fixed; z-index: 4; pointer-events: none; overflow: visible; }
+
+/* ── Le passeport de fin (prototype validé le 29/11) ── */
+.passeport { position: relative; width: 344px; height: 244px; margin: 0 auto; perspective: 1300px; transform: scale(var(--k, 1)); transform-origin: 50% 0; cursor: pointer;
+  animation: pp-monte .48s cubic-bezier(.2, .8, .3, 1) .15s both; }
+@keyframes pp-monte { from { translate: 0 420px; rotate: 12deg; scale: .7; } 70% { translate: 0 -12px; rotate: -2deg; } }
+.pp-livre { position: absolute; inset: 0; transform-style: preserve-3d; transform: translateX(-86px); transition: transform .48s cubic-bezier(.3, .7, .3, 1); }
+.pp-livre.ouvert { transform: translateX(0); }
+.pp-fond { position: absolute; inset: 0; border-radius: 12px; border: 2.5px solid #000; background: linear-gradient(150deg, #6a2ff0, #3d12a6); box-shadow: 6px 7px 0 #000; }
+.pp-page { position: absolute; top: 6px; width: 166px; height: 232px; box-sizing: border-box; border: 2px solid #000; overflow: hidden; background: #f6efdc; box-shadow: inset 0 0 14px rgba(140, 105, 50, .28); }
+.pp-page.droite { left: 172px; border-radius: 2px 9px 9px 2px;
+  box-shadow: inset 16px 0 16px -12px rgba(70, 45, 10, .5), inset 0 0 14px rgba(140, 105, 50, .25), 1.5px 1px 0 #efe5c9, 3px 2px 0 #e2d4b2, 4.5px 3px 0 #cfbf98; }
+.pp-page.gauche { left: 0; border-radius: 9px 2px 2px 9px;
+  box-shadow: inset -16px 0 16px -12px rgba(70, 45, 10, .5), inset 0 0 14px rgba(140, 105, 50, .25), -1.5px 1px 0 #efe5c9, -3px 2px 0 #e2d4b2, -4.5px 3px 0 #cfbf98; }
+.pp-page h6 { position: relative; margin: 7px 0 0; text-align: center; font: 7.5px var(--cartoon); letter-spacing: 1.5px; color: rgba(61, 18, 166, .6); }
+.pp-couv, .feuille { position: absolute; left: 172px; top: 0; width: 172px; height: 244px; transform-origin: 0 50%; transform-style: preserve-3d; transition: transform .5s cubic-bezier(.4, .1, .3, 1); }
+.feuille { top: 6px; width: 166px; height: 232px; }
+.pp-couv > div, .feuille > div { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.pp-dos, .f-arriere { transform: rotateY(180deg); }
+.pp-couv .pp-page, .feuille .pp-page { left: 0; top: 0; }
+.pp-couv .pp-dos .pp-page { top: 6px; }
+.pp-face { border-radius: 4px 12px 12px 4px; border: 2.5px solid #000; box-sizing: border-box; background: linear-gradient(150deg, #7a3ff5 0%, #6225e6 45%, #4b16c4 100%);
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, .3), inset 6px 0 8px -4px rgba(0, 0, 0, .5); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: #f7dc6f; }
+.pp-face b { font: 13px var(--cartoon); letter-spacing: 2px; text-shadow: -1px 1px 0 #2d0d8a; }
+.pp-face small { font: 9px var(--cartoon); letter-spacing: 1.5px; }
+
+.papier { position: absolute; inset: 0; pointer-events: none; }
+.papier .grain { position: absolute; inset: 0; mix-blend-mode: multiply; }
+.papier .micro { position: absolute; left: 6px; right: 6px; font: 600 4.2px/1 ui-monospace, Menlo, monospace; letter-spacing: .6px; color: rgba(90, 60, 160, .55); white-space: nowrap; overflow: hidden; }
+.papier .num { position: absolute; bottom: 6px; font: 700 8px ui-monospace, Menlo, monospace; color: rgba(90, 60, 160, .7); }
+.papier .couture { position: absolute; top: 10px; bottom: 10px; width: 0; border-left: 1.6px dashed rgba(70, 50, 30, .55); }
+
+.identite { position: absolute; inset: 24px 10px 30px; font: 700 8.5px/1.5 system-ui, sans-serif; color: #4a3d6b; }
+.identite .photo { float: left; width: 46px; height: 58px; margin: 0 8px 4px 0; border: 2px solid #000; border-radius: 4px; background: radial-gradient(circle at 50% 40%, #6aa8ff 0 14px, #2a5bd0 15px 16px, #cfe0ff 17px); }
+.identite b { display: block; font: 10px var(--cartoon); color: var(--nuit); }
+.identite .mrz { position: absolute; left: 0; right: 0; bottom: 0; font: 700 7.5px/1.35 ui-monospace, Menlo, monospace; letter-spacing: .5px; color: #4a3d6b; word-break: break-all; }
+.pp-record { position: absolute; right: 0; top: 70px; padding: 3px 6px; border: 2.5px solid #b8862b; border-radius: 6px; color: #b8862b; font: 9px var(--cartoon); rotate: -12deg; filter: url(#encre2); }
+
+.pp-tampon { position: absolute; line-height: 0; transform-origin: 0 0; filter: url(#encre2); }
+.pp-tampon[data-vu] { animation: pp-frappe .22s cubic-bezier(.6, 0, .9, .6) both; }
+@keyframes pp-frappe { from { opacity: 0; translate: -10px -10px; scale: 1.8; } 80% { opacity: .95; scale: .95; } }
+.pp-sceau { position: absolute; left: 300px; top: 196px; margin: -59px 0 0 -59px; filter: drop-shadow(5px 6px 0 #000); animation: pp-sceau .52s cubic-bezier(.2, .8, .3, 1) both; }
+@keyframes pp-sceau { from { opacity: 0; transform: perspective(600px) translateY(-46px) rotateX(38deg) rotateY(-24deg) rotate(-24deg) scale(1.3); } 70% { opacity: 1; transform: rotate(-8deg) scale(.96); } to { transform: rotate(-10deg); } }
+
+.passeport.vite, .passeport.vite * { animation-duration: 0s !important; transition-duration: 0s !important; }
+@media (prefers-reduced-motion: reduce) { .passeport, .passeport * { animation: none !important; transition: none !important; } }

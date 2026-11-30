@@ -51,8 +51,9 @@ for (const [cadrage, options] of CADRAGES) {
       await page.locator('.mode-bouton', { hasText: /Capitale/ }).click();
       for (let i = 0; await answer(page, i % 3 !== 2); i++);   // une erreur toutes les trois manches, jusqu'à la fin du chrono
       await expect(page.getByRole('heading', { name: 'Temps écoulé !' })).toBeVisible({ timeout: 120_000 });
-      // le tampon « Nouveau record ! » entre après 0,3 s, d'abord invisible : la capture attend la fin de son entrée
-      await page.waitForFunction(() => document.querySelector('.fin-tampon')?.getAnimations().every((a) => a.playState === 'finished') ?? true);
+      // le passeport de fin (30/11) : un toucher le met dans son état final ; la capture attend la fin du sceau
+      await page.locator('.passeport').click();
+      await page.waitForFunction(() => { const s = document.querySelector('.pp-sceau'); return !!s && s.getAnimations().every((a) => a.playState === 'finished'); });
       await shot(page, `fin-${cadrage}`);
       await page.getByRole('button', { name: 'Scores' }).click();
       await shot(page, `scores-${cadrage}`);

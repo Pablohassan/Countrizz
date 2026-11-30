@@ -18,20 +18,20 @@ const noop = () => {};
 const result = (p: Partial<GameResult>): GameResult => ({ mode: 'country', score: 190, correct: 19, total: 24, record: true, previousBest: 160, rank: 3, saved: true, entry: { name: 'Globetrotteur', score: 190, at: 3 }, ...p });
 
 describe('écrans hors partie (D12, D13 ; le choix du mode D9 vit dans l’accueil : Home.test.ts)', () => {
-  it('fin F1 : score, « 19 bonnes réponses sur 24 », ancien record, tampon, drapeaux (erreurs grisées)', () => {
+  it('fin (passeport, 30/11) : titre, ligne du mode, bilan pour les lecteurs d’écran, passeport puis boutons, ancien record dessous', () => {
     const rounds = [{ cca3: 'FRA', ok: true }, { cca3: 'EST', ok: false }];
     const html = renderToStaticMarkup(createElement(EndScreen, { m: fr, lang: 'fr', name: 'Globetrotteur', result: result({}), rounds, records, onReplay: noop, onChangeMode: noop, onScores: noop }));
     expect(html).toContain('Temps écoulé !');
     expect(html).toContain('Mode Pays · Globetrotteur');
-    expect(html).toContain('<div class="fin-score">190</div>');
     expect(html).toContain('<b>19</b> bonnes réponses sur <b>24</b>');
     expect(html).toContain('Ancien record : 160');
     expect(html).toContain('Nouveau record !');
-    expect(html.match(/class="fin-escale[ "]/g)).toHaveLength(2);
-    expect(html).toContain('fin-escale ko');
+    expect(html.indexOf('fin-passeport')).toBeLessThan(html.indexOf('fin-boutons'));
+    expect(html.indexOf('fin-boutons')).toBeLessThan(html.indexOf('Ancien record'));
+    expect(html).not.toContain('fin-carte');
     expect(html).not.toContain('Ton score ne peut pas');
     const lost = renderToStaticMarkup(createElement(EndScreen, { m: en, lang: 'en', name: 'Globetrotter', result: result({ record: false, previousBest: null, saved: false, score: 10, correct: 1, total: 1 }), rounds: [], records, onReplay: noop, onChangeMode: noop, onScores: noop }));
-    expect(lost).not.toContain('fin-tampon');
+    expect(lost).not.toContain(en.end.newRecord);
     expect(lost).toContain(en.end.notSaved);
     expect(lost).toContain('<b>1</b>');
   });

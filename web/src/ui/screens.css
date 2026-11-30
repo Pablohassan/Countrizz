@@ -105,3 +105,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) { .fin-tampon { animation: none; } .tourne-tel { animation: none; transform: none; } }
+
+/* Fin (spec passeport, 30/11) : le passeport à la place de la carte crème, boutons dessous ; les petites lignes sous les
+   boutons passent sur le fond de nuit. Le passeport (344 px) mord un peu sur les marges latérales des écrans étroits. */
+.fin-passeport { margin: 0 -14px; min-height: 244px; }
+.fin-haut > .fin-ancien, .fin-haut > .fin-perdu { margin: -8px 0 0; text-align: center; color: rgba(255, 248, 231, .75); }

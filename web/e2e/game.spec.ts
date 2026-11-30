@@ -28,9 +28,12 @@ test('partie complète en mode Pays, téléphone, français : premier vol, quest
   for (let i = 0; i < 40 && (await answer(page, i % 2 === 0)); i++);
   await expect(page.getByRole('heading', { name: 'Temps écoulé !' })).toBeVisible({ timeout: 60_000 });
   const s = await gameState(page);
-  await expect(page.locator('.fin-score')).toHaveText(String(s.tally.score));
-  await expect(page.locator('.fin-tampon')).toHaveText('Nouveau record !');
-  await expect(page.locator('.fin-escale')).toHaveCount(s.tally.rounds.length);
+  // le passeport de fin (30/11) : un tampon par manche, le record sur la page d'identité, le score sur le sceau (un toucher saute à la fin)
+  await expect(page.locator('.passeport .pp-tampon')).toHaveCount(s.tally.rounds.length);
+  await expect(page.locator('.passeport .pp-tampon.refuse')).toHaveCount(s.tally.rounds.filter((r) => !r.ok).length);
+  await expect(page.locator('.pp-record')).toHaveText('NOUVEAU RECORD');
+  await page.locator('.passeport').click();
+  await expect(page.locator('.pp-sceau')).toContainText(`★ ${s.tally.score}`);
   await page.getByRole('button', { name: 'Scores' }).click();
   await expect(page.locator('.scores-ligne--toi')).toContainText('· toi');
   await expect(page.getByRole('tab', { name: 'Pays' })).toHaveAttribute('aria-selected', 'true');
@@ -256,14 +259,22 @@ test.describe('bureau, mise en page', () => {
     }
   });
 
-  test('fin : le tampon « Nouveau record ! » ne mord pas sur la ligne du mode (nom par défaut, le plus long)', async ({ page }) => {
+  test('fin : le passeport sous la ligne du mode, les boutons dessous et cliquables dès son ouverture', async ({ page }) => {
     await openHome(page, '&partie=8000&graine=42');
     await startGame(page, /Capitale/);
     while (await answer(page, true));
-    await page.waitForFunction(() => document.querySelector('.fin-tampon')?.getAnimations().every((a) => a.playState === 'finished') ?? false, null, { timeout: 120_000 });
-    const texte = await page.locator('.fin-mode').evaluate((p) => { const r = document.createRange(); r.selectNodeContents(p); const b = r.getBoundingClientRect(); return { left: b.left, right: b.right, bottom: b.bottom }; });
-    const t = await box(page.locator('.fin-tampon'));
-    expect(t.x > texte.right || t.y >= texte.bottom, `tampon ${JSON.stringify(t)} / texte ${JSON.stringify(texte)}`).toBe(true);
+    // à la première image où le passeport existe, « Rejouer » est déjà là et actif (le rendu logiciel des e2e espace ses images
+    // de plus d'une seconde : l'animation d'une partie courte y est souvent finie avant la première, on ne la vérifie pas ici)
+    const debut = await (await page.waitForFunction(() => document.querySelector('.passeport') && {
+      rejouer: !!document.querySelector<HTMLButtonElement>('.fin-rejouer:not(:disabled)'),
+    }, null, { polling: 'raf', timeout: 120_000 })).jsonValue();
+    expect(debut).toEqual({ rejouer: true });
+    const mode = await box(page.locator('.fin-mode')), pp = await box(page.locator('.passeport .pp-fond'));
+    const rejouer = page.getByRole('button', { name: 'Rejouer' });
+    expect(pp.y).toBeGreaterThanOrEqual(mode.y + mode.height);
+    expect((await box(rejouer)).y).toBeGreaterThanOrEqual(pp.y + pp.height);
+    await rejouer.click();
+    await expect(page.locator('.passeport')).toHaveCount(0);
   });
 
   test('souris sur un écran étroit : la touche ne touche pas le libellé', async ({ page }) => {
@@ -344,14 +355,15 @@ test.describe('haptique, par espion', () => {
 
 test.describe('mouvement réduit', () => {
   test.use({ reducedMotion: 'reduce' });
-  test('grille sans montée et tampon « Nouveau record ! » immobile', async ({ page }) => {
+  test('grille sans montée ; passeport de fin directement dans son état final', async ({ page }) => {
     await openHome(page, '&partie=20000&graine=2');   // une bonne réponse le temps de cliquer, puis la question suivante finit la partie
     await startGame(page, /Pays/);
     await page.waitForFunction(() => window.__game?.state.screen === 'question', null, { timeout: 120_000 });
     expect(await page.locator('.jeu-bas--monte > .reponses').evaluate((e) => getComputedStyle(e).animationName)).toBe('none');
     expect(await answer(page, true)).toBe(true);
-    await expect(page.locator('.fin-tampon')).toBeVisible({ timeout: 120_000 });
-    expect(await page.locator('.fin-tampon').evaluate((e) => getComputedStyle(e).animationName)).toBe('none');
+    await expect(page.locator('.pp-sceau')).toBeVisible({ timeout: 120_000 });
+    expect(await page.locator('.passeport').evaluate((e) => getComputedStyle(e).animationName)).toBe('none');
+    await expect(page.locator('.pp-record')).toBeVisible();
   });
 });
 

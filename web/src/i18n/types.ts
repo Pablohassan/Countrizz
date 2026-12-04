@@ -10,7 +10,7 @@ export interface Messages {
   home: { yourName: string; defaultName: string; play: string; scores: string; about: string; language: string; soon: string; later: string; passport: string };
   /** `videoLabel` : la vidéo pour les lecteurs d'écran (les questions, décoratives, prennent `modes.*` : intro/questions.ts). */
   intro: { skip: string; videoLabel: string };
-  mode: { back: string; player: string; choose: string; record: string; new: string; daily: string; dailySub: string; dailyDone: string };
+  mode: { back: string; player: string; choose: string; record: string; new: string; daily: string; dailySub: string; dailyDone: string; dailyShare: string };
   hud: { quit: string; score: string; secondsLeft: Plural; paused: string; bonus: string };
   reveal: { label: string; correct: string; wrong: string };
   /** Le passeport (spec 2026-11-29) : icône du HUD, série de bonnes réponses, passeport de fin. */

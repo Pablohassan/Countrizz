@@ -64,6 +64,8 @@ describe('accueil : le choix du mode sur place (mise en scène du 24/10)', () =>
     expect(c).toMatch(/class="mode-bouton mode-bouton--defi"[^>]*><span class="mode-nom"><span>Défi du jour<\/span><small class="mode-defi-sous">Capitale · 10 pays<\/small>/);
     expect(c.indexOf('mode-bouton--defi')).toBeLessThan(c.indexOf('class="mode-bouton"'));
     expect(c).not.toContain('✓');
-    expect(home({ choix: true, fait: true })).toContain('✓ 80 pts · Partager');
+    const fait = home({ choix: true, fait: true });
+    expect(fait).toContain('✓ 80 pts');
+    expect(fait).toContain('Fait · toucher pour partager');
   });
 });

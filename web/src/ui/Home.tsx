@@ -116,7 +116,7 @@ export function Home({ lang, m, name, onLang, onName, logo, entree, canPlay, onP
           <button key="defi" type="button" className="mode-bouton mode-bouton--defi" style={{ '--k': 0 } as CSSProperties} onClick={defi.fait ? onPartagerDefi : onDefi}>
             <span className="mode-nom">
               <span>{m.mode.daily}</span>
-              <small className="mode-defi-sous">{fill(m.mode.dailySub, { mode: m.modes[defi.mode] })}</small>
+              <small className="mode-defi-sous">{defi.fait ? m.mode.dailyShare : fill(m.mode.dailySub, { mode: m.modes[defi.mode] })}</small>
             </span>
             {defi.fait && <span className="record">{fill(m.mode.dailyDone, { score: defi.fait.score })}</span>}
           </button>,

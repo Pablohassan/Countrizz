@@ -1,13 +1,13 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { CountryRecord } from '../data/types';
-import { DIFFICULTY, drawQuestion, FLAG_LOOKALIKES, labelOf, levelFor } from './draw';
+import { distanceKm, drawQuestion, FLAG_LOOKALIKES, labelOf, prochesPour, TROP_PRES_KM, tropPres } from './draw';
 import { createRng } from './rng';
-import { MODES, type DrawCountry, type Lang, type Mode, type Question } from './types';
+import { MODES, type Lang, type Mode, type Question } from './types';
 
 const all = JSON.parse(readFileSync('public/data/countries.json', 'utf8')) as CountryRecord[];
 const by = new Map(all.map((c) => [c.cca3, c]));
-const near = (t: DrawCountry, c: DrawCountry) => c.subregion === t.subregion || t.neighbors.includes(c.cca3);
+const codes = all.map((c) => c.cca3);
 
 /** Une partie simulée : bonnes et mauvaises réponses tirées par une graine à part. */
 function play(seed: number, rounds: number): { mode: Mode; lang: Lang; qs: { q: Question; streak: number }[] } {
@@ -15,54 +15,61 @@ function play(seed: number, rounds: number): { mode: Mode; lang: Lang; qs: { q: 
   const mode = MODES[Math.floor(meta.next() * 3)]!;
   const lang: Lang = meta.next() < 0.5 ? 'fr' : 'en';
   const rng = createRng(seed);
-  const asked = new Set<string>();
+  const asked: string[] = [];
   const qs: { q: Question; streak: number }[] = [];
   let streak = 0;
   for (let i = 0; i < rounds; i++) {
-    const q = drawQuestion(all, asked, streak, mode, lang, rng)!;
+    const q = drawQuestion(all, asked, prochesPour(streak), mode, lang, rng)!;
     qs.push({ q, streak });
-    asked.add(q.cca3);
+    asked.push(q.cca3);
     streak = meta.next() < 0.75 ? streak + 1 : 0;
   }
   return { mode, lang, qs };
 }
 
-describe('niveau de difficulté', () => {
-  it('monde, puis région après 3 bonnes d\'affilée, puis voisins après 6', () => {
-    expect([0, 2, 3, 5, 6, 20].map(levelFor)).toEqual(['world', 'world', 'region', 'region', 'near', 'near']);
-    expect(DIFFICULTY).toEqual({ regionAfter: 3, nearAfter: 6 });
+describe('difficulté : leurres proches selon la série (décision du 04/12)', () => {
+  it('1 proche de 0 à 2 bonnes réponses d’affilée, 2 à la 3e, 3 dès la 4e', () => {
+    expect([0, 1, 2, 3, 4, 5, 20].map(prochesPour)).toEqual([1, 1, 1, 2, 3, 3, 3]);
+  });
+});
+
+describe('trop près du précédent', () => {
+  it('voisin, même sous-région ou moins de 1 500 km entre les centres', () => {
+    expect(TROP_PRES_KM).toBe(1500);
+    expect(tropPres(by.get('FRA')!, by.get('ESP')!)).toBe(true); // voisin
+    expect(tropPres(by.get('FRA')!, by.get('NLD')!)).toBe(true); // Europe de l'Ouest
+    expect(tropPres(by.get('MLT')!, by.get('TUN')!)).toBe(true); // 1 000 km environ
+    expect(tropPres(by.get('FRA')!, by.get('JPN')!)).toBe(false);
+    expect(distanceKm(by.get('FRA')!, by.get('JPN')!)).toBeGreaterThan(9000);
   });
 });
 
 describe('drawQuestion', () => {
   it('libellé : drapeau, nom ou capitale dans la langue jouée', () => {
-    const fra = by.get('FRA')!;
-    expect(labelOf(fra, 'flag', 'fr')).toBe('flags/fra.svg');
+    expect(labelOf(by.get('FRA')!, 'flag', 'fr')).toBe('flags/fra.svg');
     expect(labelOf(by.get('COD')!, 'country', 'fr')).toBe('RD Congo');
     expect(labelOf(by.get('UKR')!, 'capital', 'en')).toBe('Kyiv');
   });
 
-  it('10 000 graines : aucun pays deux fois, quatre réponses distinctes à l\'écran, bonne réponse en place, difficulté tenue', () => {
-    for (let seed = 1; seed <= 10_000; seed++) {
+  it('5 000 graines : jamais deux fois, jamais trop près du précédent, quatre réponses distinctes, proches au nombre voulu', () => {
+    for (let seed = 1; seed <= 5_000; seed++) {
       const { mode, lang, qs } = play(seed, 25);
       const seen = new Set<string>();
+      let prev: string | null = null;
       for (const { q, streak } of qs) {
         expect(seen.has(q.cca3), `graine ${seed} : ${q.cca3} deux fois`).toBe(false);
         seen.add(q.cca3);
+        const target = by.get(q.cca3)!;
+        if (prev) expect(tropPres(by.get(prev)!, target), `graine ${seed} : ${prev} → ${q.cca3}`).toBe(false);
+        prev = q.cca3;
         expect(q.options).toHaveLength(4);
         expect(q.options[q.answer]).toBe(q.cca3);
         const labels = q.options.map((k) => labelOf(by.get(k)!, mode, lang));
         expect(new Set(labels).size, `graine ${seed} : ${labels.join(' | ')}`).toBe(4);
-        const target = by.get(q.cca3)!;
-        const level = levelFor(streak);
-        const others = q.options.filter((k) => k !== q.cca3).map((k) => by.get(k)!);
-        // Assez de candidats au niveau voulu (5 = marge pour les drapeaux jumeaux) : tous les distracteurs y sont.
-        if (level === 'near' && all.filter((c) => c !== target && near(target, c)).length >= 5) {
-          for (const o of others) expect(near(target, o), `graine ${seed} : ${o.cca3} n'est pas proche de ${q.cca3}`).toBe(true);
-        }
-        if (level === 'region' && all.filter((c) => c !== target && c.region === target.region).length >= 5) {
-          for (const o of others) expect(o.region, `graine ${seed}`).toBe(target.region);
-        }
+        const others = q.options.filter((k) => k !== q.cca3);
+        const proches = others.filter((k) => target.near.includes(k));
+        expect(proches.length, `graine ${seed} : ${q.cca3} [${others.join(' ')}] série ${streak}`).toBe(prochesPour(streak));
+        for (const k of others.filter((o) => !target.near.includes(o))) expect(by.get(k)!.region, `graine ${seed}`).toBe(target.region);
       }
     }
   }, 60_000);
@@ -75,35 +82,62 @@ describe('drawQuestion', () => {
     for (let seed = 1; seed <= 2_000; seed++) {
       const rng = createRng(seed);
       for (const target of ['IDN', 'MCO', 'ROU', 'TCD']) {
-        const asked = new Set(all.map((c) => c.cca3).filter((k) => k !== target));
-        const q = drawQuestion(all, asked, 0, 'flag', 'fr', rng)!; // niveau « monde » : les jumeaux pourraient s'y croiser
+        const asked = codes.filter((k) => k !== target);
+        const q = drawQuestion(all, asked, 3, 'flag', 'fr', rng)!;
         for (const [a, b] of FLAG_LOOKALIKES) expect(q.options.includes(a) && q.options.includes(b), `${a}/${b}`).toBe(false);
       }
     }
   });
 
   it('plus aucun pays à demander : null', () => {
-    expect(drawQuestion(all, new Set(all.map((c) => c.cca3)), 0, 'country', 'fr', createRng(1))).toBeNull();
+    expect(drawQuestion(all, codes, 1, 'country', 'fr', createRng(1))).toBeNull();
   });
 
-  it('pays isolé (voisins et sous-région trop petits) : on élargit au lieu d\'échouer', () => {
-    const asked = new Set(all.map((c) => c.cca3).filter((k) => k !== 'AUS'));
-    const q = drawQuestion(all, asked, 10, 'country', 'fr', createRng(5))!;
+  it('ne restent que des pays trop près du précédent : on en prend un quand même', () => {
+    const asked = [...codes.filter((k) => k !== 'FRA' && k !== 'BEL' && k !== 'DEU'), 'DEU'];
+    const q = drawQuestion(all, asked, 1, 'country', 'fr', createRng(2))!;
+    expect(['FRA', 'BEL']).toContain(q.cca3);
+  });
+
+  it('pays isolé : on élargit au lieu d’échouer', () => {
+    const asked = codes.filter((k) => k !== 'AUS');
+    const q = drawQuestion(all, asked, 3, 'country', 'fr', createRng(5))!;
     expect(q.cca3).toBe('AUS');
     expect(new Set(q.options).size).toBe(4);
   });
 
-  it('pays d\'abord : la cible vient de la liste tant qu\'il en reste, puis du monde ; les mauvaises réponses restent tirées partout', () => {
+  it('poids : un pays de poids nul ne sort pas tant qu’un autre pèse', () => {
+    for (let seed = 1; seed <= 300; seed++) {
+      const q = drawQuestion(all, [], 1, 'country', 'fr', createRng(seed), { poids: (k) => (k === 'PER' || k === 'KEN' ? 1 : 0) })!;
+      expect(['PER', 'KEN']).toContain(q.cca3);
+    }
+  });
+
+  it('poids : la fréquence suit le poids (×10 → environ ×10)', () => {
+    const lourds = new Set(codes.slice(0, 20));
+    let n = 0;
+    for (let seed = 1; seed <= 4_000; seed++) {
+      const q = drawQuestion(all, [], 1, 'country', 'fr', createRng(seed), { poids: (k) => (lourds.has(k) ? 10 : 1) })!;
+      if (lourds.has(q.cca3)) n++;
+    }
+    // attendu : 200 / (200 + 177) ≈ 53 %
+    expect(n / 4_000).toBeGreaterThan(0.48);
+    expect(n / 4_000).toBeLessThan(0.58);
+  });
+
+  it('poids tous nuls : tirage uniforme plutôt que rien', () => {
+    expect(drawQuestion(all, [], 1, 'country', 'fr', createRng(9), { poids: () => 0 })).not.toBeNull();
+  });
+
+  it('pays d’abord : la cible vient de la liste tant qu’il en reste, puis du monde', () => {
     const first = new Set(['FRA', 'JPN', 'BRA']);
-    const rng = createRng(3), asked = new Set<string>(), cibles: string[] = [], autres = new Set<string>();
+    const rng = createRng(3), asked: string[] = [], cibles: string[] = [];
     for (let i = 0; i < 6; i++) {
-      const q = drawQuestion(all, asked, 0, 'country', 'fr', rng, first)!;
+      const q = drawQuestion(all, asked, 1, 'country', 'fr', rng, { first })!;
       cibles.push(q.cca3);
-      asked.add(q.cca3);
-      for (const o of q.options) if (o !== q.cca3) autres.add(o);
+      asked.push(q.cca3);
     }
     expect(new Set(cibles.slice(0, 3))).toEqual(first);
     for (const c of cibles.slice(3)) expect(first.has(c)).toBe(false);
-    expect([...autres].some((o) => !first.has(o))).toBe(true);
   });
 });

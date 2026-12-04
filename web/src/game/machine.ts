@@ -1,13 +1,16 @@
-import { createClock, pauseClock, remainingMs, resumeClock, startClock, type Clock } from './clock';
-import { drawQuestion } from './draw';
+import { addTime, createClock, pauseClock, remainingMs, resumeClock, startClock, type Clock } from './clock';
+import { drawQuestion, prochesPour } from './draw';
+import { noter, poids, type Memoire } from './memoire';
 import { createRng } from './rng';
-import { emptyTally, GAME_MS, recordAnswer, type Tally } from './rules';
+import { BONUS_MS, emptyTally, GAME_MS, pointsPour, recordAnswer, type Tally } from './rules';
 import type { DrawCountry, Lang, Mode, Question } from './types';
 
 /** Écrans du parcours (spec 2A §2) ; « À propos », erreurs et « Tourne ton téléphone » sont des calques de l'interface. */
 export type Screen = 'home' | 'mode' | 'flight' | 'question' | 'reveal' | 'end' | 'scores';
 
 export const REVEAL_MS = 1500;
+/** Défi du jour (spec 2026-12-04 §5) : 10 manches au plus. */
+export const DEFI_MANCHES = 10;
 
 export interface GameState {
   screen: Screen;
@@ -29,6 +32,10 @@ export interface GameState {
   picked: number | null;
   /** Numéro du vol en cours, croissant d'une partie à l'autre (Quitter compris) : ARRIVED doit le rappeler. */
   flight: number;
+  /** Mémoire du mode d'une partie à l'autre (poids du tirage) ; `null` : sans mémoire (défi, tests). */
+  memoire: Memoire | null;
+  /** Défi du jour : son jour (`AAAA-MM-JJ`) ; `null` : partie classique. */
+  defi: string | null;
 }
 
 export type GameEvent =
@@ -36,7 +43,8 @@ export type GameEvent =
   | { type: 'PLAY' }
   | { type: 'BACK' }
   | { type: 'SHOW_SCORES' }
-  | { type: 'CHOOSE_MODE'; mode: Mode; seed: number }
+  | { type: 'CHOOSE_MODE'; mode: Mode; seed: number; memoire?: Memoire }
+  | { type: 'CHOOSE_DEFI'; jour: string; mode: Mode; seed: number }
   | { type: 'ARRIVED'; flight: number; now: number }
   | { type: 'ANSWER'; index: number; now: number }
   | { type: 'REVEAL_DONE'; now: number }
@@ -44,12 +52,12 @@ export type GameEvent =
   | { type: 'PAUSE'; reason: 'hidden' | 'rotate'; now: number }
   | { type: 'RESUME'; reason: 'hidden' | 'rotate'; now: number }
   | { type: 'QUIT' }
-  | { type: 'REPLAY'; seed: number; mode?: Mode }
+  | { type: 'REPLAY'; seed: number; mode?: Mode; memoire?: Memoire }
   | { type: 'CHANGE_MODE' };
 
 export const initialState = (lang: Lang): GameState => ({
   screen: 'home', lang, mode: null, seed: 0, rngState: 0, asked: [], question: null, streak: 0,
-  tally: emptyTally(), clock: createClock(GAME_MS), arrived: false, picked: null, flight: 0,
+  tally: emptyTally(), clock: createClock(GAME_MS), arrived: false, picked: null, flight: 0, memoire: null, defi: null,
 });
 
 const IN_GAME: readonly Screen[] = ['flight', 'question', 'reveal'];
@@ -60,10 +68,18 @@ const IN_GAME: readonly Screen[] = ['flight', 'question', 'reveal'];
  */
 export function drawNext(countries: DrawCountry[], s: GameState, first?: ReadonlySet<string>): { question: Question; rngState: number } | null {
   if (s.screen !== 'reveal' || !s.mode) return null;
+  if (s.defi && s.tally.rounds.length >= DEFI_MANCHES) return null;
   const rng = createRng(s.rngState);
-  const question = drawQuestion(countries, new Set(s.asked), s.streak, s.mode, s.lang, rng, first);
+  const question = drawQuestion(countries, s.asked, prochesDe(s), s.mode, s.lang, rng, optionsDe(s, first));
   return question ? { question, rngState: rng.state } : null;
 }
+
+/** Leurres proches : selon la série, ou au défi selon le numéro de la manche (mêmes questions pour tous). */
+const prochesDe = (s: Pick<GameState, 'defi' | 'streak' | 'tally'>) => prochesPour(s.defi ? s.tally.rounds.length : s.streak);
+const optionsDe = (s: Pick<GameState, 'memoire'>, first?: ReadonlySet<string>) => {
+  const m = s.memoire;
+  return { first, poids: m ? (cca3: string) => poids(m, cca3) : undefined };
+};
 
 /**
  * `gameMs` : durée nette d'une partie (60 s ; plus courte seulement par le crochet `?partie=` des e2e) ; `first` : pays
@@ -74,14 +90,14 @@ export function createGame(countries: DrawCountry[], gameMs: number = GAME_MS, f
    * Nouvelle partie : première manche tirée, son vol part tout de suite ; il tient lieu de 3-2-1 (retiré le 24/10 : il
    * doublait le vol, chacun sur son horloge). Chrono pas encore lancé, en pause « vol » : il démarre à l'arrivée.
    */
-  function newGame(s: GameState, mode: Mode, seed: number): GameState {
+  function newGame(s: GameState, mode: Mode, seed: number, memoire: Memoire | null, defi: string | null): GameState {
     const rng = createRng(seed);
-    const question = drawQuestion(countries, new Set(), 0, mode, s.lang, rng, first);
+    const question = drawQuestion(countries, [], prochesPour(0), mode, s.lang, rng, optionsDe({ memoire }, first));
     if (!question) throw new Error('jeu : aucun pays à demander');
     return {
       ...s, screen: 'flight', mode, seed, rngState: rng.state, asked: [question.cca3], question, streak: 0,
       tally: emptyTally(), clock: createClock(gameMs, ['flight']), arrived: false, picked: null,
-      flight: s.flight + 1,
+      flight: s.flight + 1, memoire, defi,
     };
   }
 
@@ -99,7 +115,9 @@ export function createGame(countries: DrawCountry[], gameMs: number = GAME_MS, f
         if (s.screen === 'scores') return { ...s, screen: 'home' };
         return s;
       case 'CHOOSE_MODE':
-        return s.screen === 'mode' ? newGame(s, e.mode, e.seed) : s;
+        return s.screen === 'mode' ? newGame(s, e.mode, e.seed, e.memoire ?? null, null) : s;
+      case 'CHOOSE_DEFI':
+        return s.screen === 'mode' ? newGame(s, e.mode, e.seed, null, e.jour) : s;
       case 'ARRIVED':
         if (e.flight !== s.flight) return s; // un vol remplacé (partie quittée, manche suivante) n'arrive plus
         if (s.screen !== 'flight') return s;
@@ -110,9 +128,13 @@ export function createGame(countries: DrawCountry[], gameMs: number = GAME_MS, f
         // Réponse arrivée après zéro (TICK pas encore reçu) : la question en cours n'est pas comptée.
         if (remainingMs(s.clock, e.now) <= 0) return { ...s, screen: 'end', question: null, picked: null };
         const ok = e.index === s.question.answer;
+        const streak = ok ? s.streak + 1 : 0;
+        const paused = pauseClock(s.clock, 'reveal', e.now);
         return {
-          ...s, screen: 'reveal', picked: e.index, streak: ok ? s.streak + 1 : 0,
-          tally: recordAnswer(s.tally, s.question.cca3, ok), clock: pauseClock(s.clock, 'reveal', e.now),
+          ...s, screen: 'reveal', picked: e.index, streak,
+          tally: recordAnswer(s.tally, s.question.cca3, ok, pointsPour(streak)),
+          clock: ok ? addTime(paused, BONUS_MS) : paused,
+          memoire: s.memoire && noter(s.memoire, s.question.cca3, ok),
         };
       }
       case 'REVEAL_DONE': {
@@ -139,7 +161,7 @@ export function createGame(countries: DrawCountry[], gameMs: number = GAME_MS, f
       case 'REPLAY': {
         // Depuis la fin (même mode) ou l'écran des scores (mode de l'onglet ouvert).
         const mode = e.mode ?? s.mode;
-        return (s.screen === 'end' || s.screen === 'scores') && mode ? newGame(s, mode, e.seed) : s;
+        return (s.screen === 'end' || s.screen === 'scores') && mode ? newGame(s, mode, e.seed, e.memoire ?? null, null) : s;
       }
       case 'CHANGE_MODE':
         return s.screen === 'end' ? { ...s, screen: 'mode' } : s;

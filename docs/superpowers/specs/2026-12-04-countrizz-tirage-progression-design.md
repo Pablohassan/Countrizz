@@ -61,7 +61,7 @@ frontière terrestre, 18 à un seul voisin.
 ### Mémoire (`game/memoire.ts`)
 
 - Par mode, `countrizz:vus:<mode>` = `{ n, vus: { cca3: [t, raté 0|1] } }` ; `n` compte les réponses données dans ce mode.
-- `poids` : 1 jamais vu ; sinon `a = n − t` ; raté et `a ≥ 20` → 0,6 ; sinon `max(0,005, min(1, (a / 150)²))`.
+- `poids` : 1 jamais vu ; sinon `a = n − t − 1` (réponses données depuis) ; raté et `a ≥ 20` → 0,6 ; sinon `max(0,005, min(1, (a / 150)²))`.
 - La machine reçoit la mémoire au lancement de la partie (événement) et la tient dans son état (réducteur pur) ;
   `useGame` l'écrit à chaque réponse. Stockage absent ou illisible : mémoire vide, rien ne plante.
 

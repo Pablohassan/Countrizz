@@ -2,7 +2,8 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { CountryRecord } from '../data/types';
 import { remainingMs } from './clock';
-import { createGame, drawNext, initialState, type GameEvent, type GameState } from './machine';
+import { DEFI_MANCHES, createGame, drawNext, initialState, type GameEvent, type GameState } from './machine';
+import { memoireVide, noter, type Memoire } from './memoire';
 
 const countries = JSON.parse(readFileSync('public/data/countries.json', 'utf8')) as CountryRecord[];
 const reduce = createGame(countries);
@@ -37,24 +38,31 @@ describe('machine d\'états du jeu', () => {
     expect(remainingMs(q.clock, 19_000)).toBe(50_000);
   });
 
-  it('bonne réponse : révélation, +10, série +1, chrono en pause ; puis manche suivante en vol', () => {
+  it('bonne réponse : révélation, +10, série +1, +2 s au chrono, chrono en pause ; puis manche suivante en vol', () => {
     const q = run(toQuestion);
     const r = reduce(q, { type: 'ANSWER', index: q.question!.answer, now: 10_000 });
     expect(r.screen).toBe('reveal');
     expect([r.tally.score, r.tally.correct, r.streak, r.picked]).toEqual([10, 1, 1, q.question!.answer]);
-    expect(remainingMs(r.clock, 11_500)).toBe(54_000);
+    expect(remainingMs(r.clock, 11_500)).toBe(56_000);
     const f = reduce(r, { type: 'REVEAL_DONE', now: 11_500 });
     expect(f.screen).toBe('flight');
     expect(f.asked).toHaveLength(2);
     expect(f.question!.cca3).not.toBe(q.question!.cca3);
-    expect(remainingMs(f.clock, 14_000)).toBe(54_000);
+    expect(remainingMs(f.clock, 14_000)).toBe(56_000);
   });
 
-  it('mauvaise réponse : 0 point, série remise à zéro', () => {
+  it('série récompensée : la 5e bonne réponse d’affilée vaut 20 points', () => {
+    const q = run(toQuestion);
+    const r = reduce({ ...q, streak: 4 }, { type: 'ANSWER', index: q.question!.answer, now: 10_000 });
+    expect([r.streak, r.tally.score]).toEqual([5, 20]);
+  });
+
+  it('mauvaise réponse : 0 point, série remise à zéro, pas de temps en plus', () => {
     const q = run(toQuestion);
     const wrong = (q.question!.answer + 1) % 4;
     const r = reduce({ ...q, streak: 5 }, { type: 'ANSWER', index: wrong, now: 10_000 });
     expect([r.tally.score, r.tally.correct, r.tally.rounds.length, r.streak]).toEqual([0, 0, 1, 0]);
+    expect(remainingMs(r.clock, 10_000)).toBe(54_000);
   });
 
   it('temps écoulé pendant une question : fin, la question en cours n\'est pas comptée', () => {
@@ -173,5 +181,63 @@ describe('manche suivante connue dès la révélation (préchargement des photos
     expect(first.has(next.question.cca3)).toBe(true);
     expect(next.question.cca3).not.toBe(s.question!.cca3);
     expect(r(s, { type: 'REVEAL_DONE', now: 6_500 }).question!.cca3).toBe(next.question.cca3);
+  });
+});
+
+describe('mémoire d’une partie à l’autre (spec 2026-12-04 §2)', () => {
+  it('reçue au lancement, tenue à chaque réponse ; sans mémoire : rien', () => {
+    const m = noter(memoireVide(), 'XXX', true);
+    let s = run([{ type: 'PLAY' }, { type: 'CHOOSE_MODE', mode: 'country', seed: 42, memoire: m }, { type: 'ARRIVED', flight: 1, now: 4_000 }]);
+    expect(s.memoire).toEqual(m);
+    const cible = s.question!.cca3;
+    s = reduce(s, { type: 'ANSWER', index: (s.question!.answer + 1) % 4, now: 5_000 });
+    expect(s.memoire!.n).toBe(2);
+    expect(s.memoire!.vus[cible]).toEqual([1, 1]);
+    expect(run(toQuestion).memoire).toBeNull();
+  });
+
+  it('les pays vus à l’instant reviennent très peu : la première manche tombe presque toujours sur les autres', () => {
+    const libres = new Set(countries.slice(0, 10).map((c) => c.cca3));
+    // tous les autres vus à la dernière réponse (poids plancher, 0,005)
+    const m: Memoire = { n: 1_000, vus: Object.fromEntries(countries.filter((c) => !libres.has(c.cca3)).map((c) => [c.cca3, [999, 0] as const])) };
+    let dedans = 0;
+    for (let seed = 1; seed <= 100; seed++) {
+      const s = run([{ type: 'PLAY' }, { type: 'CHOOSE_MODE', mode: 'flag', seed, memoire: m }]);
+      if (libres.has(s.question!.cca3)) dedans++;
+    }
+    expect(dedans).toBeGreaterThanOrEqual(75);
+  });
+});
+
+describe('défi du jour (spec 2026-12-04 §5)', () => {
+  const defi = (seed: number, bonnes: boolean) => {
+    let s = run([{ type: 'PLAY' }, { type: 'CHOOSE_DEFI', jour: '2026-12-04', mode: 'capital', seed }]);
+    const pays: string[][] = [];
+    let t = 0;
+    while (s.screen === 'flight') {
+      s = reduce(s, { type: 'ARRIVED', flight: s.flight, now: (t += 1_000) });
+      pays.push([...s.question!.options]);
+      const i = bonnes ? s.question!.answer : (s.question!.answer + 1) % 4;
+      s = reduce(s, { type: 'ANSWER', index: i, now: (t += 500) });
+      s = reduce(s, { type: 'REVEAL_DONE', now: (t += 100) });
+    }
+    return { s, pays };
+  };
+
+  it('10 manches, puis la fin ; jour et mode gardés', () => {
+    const { s, pays } = defi(7, true);
+    expect(DEFI_MANCHES).toBe(10);
+    expect(pays).toHaveLength(10);
+    expect([s.screen, s.defi, s.mode, s.tally.rounds.length]).toEqual(['end', '2026-12-04', 'capital', 10]);
+  });
+
+  it('mêmes questions et mêmes réponses pour tous, quelles que soient les réponses données', () => {
+    expect(defi(7, true).pays).toEqual(defi(7, false).pays);
+  });
+
+  it('seulement depuis le choix du mode ; Rejouer lance une partie classique', () => {
+    expect(reduce(initialState('fr'), { type: 'CHOOSE_DEFI', jour: '2026-12-04', mode: 'flag', seed: 1 }).screen).toBe('home');
+    const again = reduce(defi(7, true).s, { type: 'REPLAY', seed: 3 });
+    expect([again.screen, again.defi]).toEqual(['flight', null]);
   });
 });

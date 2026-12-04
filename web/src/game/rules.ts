@@ -2,15 +2,20 @@
 export const POINTS_PER_ANSWER = 10;
 export const GAME_MS = 60_000;
 
+/** Série récompensée (spec 2026-12-04 §6) : points doublés dès la 5e bonne réponse d'affilée ; +2 s par bonne réponse. */
+export const SERIE_DOUBLE = 5;
+export const BONUS_MS = 2_000;
+export const pointsPour = (serieApres: number): number => (serieApres >= SERIE_DOUBLE ? 2 : 1) * POINTS_PER_ANSWER;
+
 /** Une manche répondue : le pays et la réponse (la fin de partie montre les drapeaux, erreurs grisées). */
 export interface Round { cca3: string; ok: boolean }
 export interface Tally { score: number; correct: number; rounds: Round[] }
 
 export const emptyTally = (): Tally => ({ score: 0, correct: 0, rounds: [] });
 
-export function recordAnswer(t: Tally, cca3: string, ok: boolean): Tally {
+export function recordAnswer(t: Tally, cca3: string, ok: boolean, points: number = POINTS_PER_ANSWER): Tally {
   return {
-    score: t.score + (ok ? POINTS_PER_ANSWER : 0),
+    score: t.score + (ok ? points : 0),
     correct: t.correct + (ok ? 1 : 0),
     rounds: [...t.rounds, { cca3, ok }],
   };

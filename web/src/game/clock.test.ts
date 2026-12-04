@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createClock, isRunning, pauseClock, remainingMs, resumeClock, startClock } from './clock';
+import { addTime, createClock, isRunning, pauseClock, remainingMs, resumeClock, startClock } from './clock';
 
 describe('chrono net', () => {
   it('ne tourne pas avant le départ', () => {
@@ -43,5 +43,15 @@ describe('chrono net', () => {
     c = resumeClock(c, 'reveal', 7_000);
     c = resumeClock(c, 'reveal', 8_000);
     expect(remainingMs(c, 9_000)).toBe(53_000);
+  });
+});
+
+describe('temps ajouté (série récompensée, 04/12)', () => {
+  it('+2 s : la durée grandit, le temps déjà pris reste', () => {
+    let c = startClock(createClock(60_000), 0);
+    c = pauseClock(c, 'reveal', 10_000);
+    c = addTime(c, 2_000);
+    expect(remainingMs(c, 10_000)).toBe(52_000);
+    expect(c.durationMs).toBe(62_000);
   });
 });

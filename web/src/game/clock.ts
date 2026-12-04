@@ -31,5 +31,8 @@ export function resumeClock(c: Clock, reason: PauseReason, now: number): Clock {
   return { ...c, reasons, runningSince: c.started && reasons.length === 0 ? now : null };
 }
 
+/** Temps ajouté à la partie (+2 s par bonne réponse, spec 2026-12-04 §6). */
+export const addTime = (c: Clock, ms: number): Clock => ({ ...c, durationMs: c.durationMs + ms });
+
 export const remainingMs = (c: Clock, now: number): number => Math.max(0, c.durationMs - used(c, now));
 export const isRunning = (c: Clock): boolean => c.runningSince !== null;

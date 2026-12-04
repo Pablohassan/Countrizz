@@ -7,7 +7,7 @@ export const MODES: readonly Mode[] = ['flag', 'country', 'capital'];
 export type Lang = 'fr' | 'en';
 
 /** Ce dont le tirage a besoin d'un pays. */
-export type DrawCountry = Pick<CountryRecord, 'cca3' | 'region' | 'subregion' | 'neighbors' | 'name' | 'capital' | 'flag'>;
+export type DrawCountry = Pick<CountryRecord, 'cca3' | 'region' | 'subregion' | 'neighbors' | 'near' | 'cap' | 'name' | 'capital' | 'flag'>;
 
 /** Une manche : le pays demandé et quatre réponses (codes cca3) ; `options[answer]` est le pays demandé. */
 export interface Question { cca3: string; options: string[]; answer: number }

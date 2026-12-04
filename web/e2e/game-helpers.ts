@@ -15,8 +15,8 @@ export async function openHome(page: Page, query = '') {
 /** De l'accueil au 3-2-1 dans le mode dont le bouton porte ce texte. */
 export async function startGame(page: Page, mode: RegExp) {
   await page.getByRole('button', { name: /^(Jouer|Play)/ }).click();
-  await expect(page.locator('.mode-bouton')).toHaveCount(4); // trois modes, plus Monuments (bêta, 28/11)
-  await page.locator('.mode-bouton', { hasText: mode }).click();
+  await expect(page.locator('.mode-bouton')).toHaveCount(5); // le défi du jour (04/12), trois modes, Monuments (bêta, 28/11)
+  await page.locator('.mode-bouton:not(.mode-bouton--defi)', { hasText: mode }).click();
 }
 
 /** Attend la question suivante (ou la fin), répond juste (`ok`) ou faux et attend la révélation ; `false` : partie finie. */

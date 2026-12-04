@@ -31,12 +31,12 @@ for (const [cadrage, options] of CADRAGES) {
       await openHome(page, '&graine=42');
       await page.getByRole('button', { name: /^(Jouer|Play)/ }).click();
       await shot(page, `mode-${cadrage}`);
-      await page.locator('.mode-bouton', { hasText: /Drapeau/ }).click();
+      await page.locator('.mode-bouton:not(.mode-bouton--defi)', { hasText: /Drapeau/ }).click();
       await page.waitForFunction(() => window.__game?.state.screen === 'question', null, { timeout: 120_000 });
       await shot(page, `question-drapeau-${cadrage}`);
       await page.getByRole('button', { name: 'Quitter' }).click();
       await page.getByRole('button', { name: /^(Jouer|Play)/ }).click();
-      await page.locator('.mode-bouton', { hasText: /Pays/ }).click();
+      await page.locator('.mode-bouton:not(.mode-bouton--defi)', { hasText: /Pays/ }).click();
       await page.waitForFunction(() => window.__game?.state.screen === 'question', null, { timeout: 120_000 });
       await shot(page, `question-pays-${cadrage}`);
       await holdReveal(page);
@@ -48,7 +48,7 @@ for (const [cadrage, options] of CADRAGES) {
     test(`fin, scores, À propos (${cadrage})`, async ({ page }) => {
       await openHome(page, '&partie=20000&graine=42');
       await page.getByRole('button', { name: /^(Jouer|Play)/ }).click();
-      await page.locator('.mode-bouton', { hasText: /Capitale/ }).click();
+      await page.locator('.mode-bouton:not(.mode-bouton--defi)', { hasText: /Capitale/ }).click();
       for (let i = 0; await answer(page, i % 3 !== 2); i++);   // une erreur toutes les trois manches, jusqu'à la fin du chrono
       await expect(page.getByRole('heading', { name: 'Temps écoulé !' })).toBeVisible({ timeout: 120_000 });
       // le passeport de fin (30/11) : un toucher le met dans son état final ; la capture attend la fin du sceau

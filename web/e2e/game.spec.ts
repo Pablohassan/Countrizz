@@ -11,7 +11,7 @@ test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, locale: 'fr-FR
 test('partie complète en mode Pays, téléphone, français : premier vol, questions, révélation, fin, scores', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(String(e)));
-  await openHome(page, '&partie=20000&graine=42');   // 20 s nettes : sous SwiftShader, un clic attend plusieurs images du globe
+  await openHome(page, '&partie=12000&graine=42');   // 12 s nettes (+2 s par bonne réponse depuis le 04/12) : sous SwiftShader, un clic attend plusieurs images du globe
   await startGame(page, /Pays/);
   expect((await gameState(page)).screen).toBe('flight');   // plus de 3-2-1 : le vol part au choix du mode (24/10)
   await expect(page.locator('.jeu-bas--cache')).toHaveCount(1);   // la grille attend l'arrivée
@@ -40,7 +40,7 @@ test('partie complète en mode Pays, téléphone, français : premier vol, quest
   await page.getByRole('button', { name: '‹ Retour' }).click();   // des scores, l'accueil (24/10)
   await expect(page.locator('.accueil .accueil-titre')).toBeVisible();
   await page.getByRole('button', { name: /^(Jouer|Play)/ }).click();
-  await expect(page.locator('.accueil--choix .mode-bouton')).toHaveCount(4); // trois modes, plus Monuments (bêta, 28/11)
+  await expect(page.locator('.accueil--choix .mode-bouton')).toHaveCount(5); // le défi du jour (04/12), trois modes, Monuments (bêta, 28/11)
   await page.getByRole('button', { name: '‹ Retour' }).click();
   await expect(page.getByRole('button', { name: /^(Jouer|Play)/ })).toBeVisible();
   expect(errors).toEqual([]);
@@ -178,7 +178,7 @@ test('crédit EOX jamais recouvert : accueil, mode, premier vol, question, rév�
   await creditFree(page, 'accueil');
   await page.getByRole('button', { name: /^(Jouer|Play)/ }).click();
   await creditFree(page, 'mode');
-  await page.locator('.mode-bouton', { hasText: /Pays/ }).click();
+  await page.locator('.mode-bouton:not(.mode-bouton--defi)', { hasText: /Pays/ }).click();
   expect((await gameState(page)).screen).toBe('flight');
   await creditFree(page, 'premier vol');
   await page.waitForFunction(() => window.__game?.state.screen === 'question', null, { timeout: 120_000 });
@@ -231,7 +231,9 @@ test.describe('bureau, anglais, clavier', () => {
       await page.waitForFunction(() => ['question', 'end'].includes(window.__game?.state.screen ?? ''), null, { timeout: 120_000 });
       const s = await gameState(page);
       if (s.screen === 'end') break;
-      await page.keyboard.press(`Digit${s.question!.answer + 1}`);
+      // juste à la première, faux ensuite : chaque bonne réponse ajoute 2 s (04/12), toujours juste la partie ne finirait pas
+      const i = s.tally.rounds.length === 0 ? s.question!.answer : (s.question!.answer + 1) % 4;
+      await page.keyboard.press(`Digit${i + 1}`);
       await page.waitForFunction(() => window.__game?.state.screen !== 'question', null, { timeout: 30_000 });
     }
     await expect(page.getByRole('heading', { name: 'Time’s up!' })).toBeVisible();
@@ -250,7 +252,7 @@ test.describe('bureau, mise en page', () => {
     await page.getByRole('button', { name: '‹ Retour' }).click();
     await page.getByRole('button', { name: /^(Jouer|Play)/ }).click();
     expect((await box(page.locator('.accueil-modes'))).width).toBeLessThanOrEqual(480);
-    await page.locator('.mode-bouton', { hasText: /Drapeau/ }).click();
+    await page.locator('.mode-bouton:not(.mode-bouton--defi)', { hasText: /Drapeau/ }).click();
     await page.waitForFunction(() => window.__game?.state.screen === 'question', null, { timeout: 120_000 });
     for (const b of await page.locator('.reponse-drapeau').all()) {
       const t = await box(b.locator('.reponse-touche')), img = await box(b.locator('img'));
@@ -403,7 +405,7 @@ for (const viewport of [{ width: 412, height: 915 }, { width: 390, height: 844 }
       const largeur = () => page.evaluate(() => document.documentElement.scrollWidth);
       expect(await largeur(), 'accueil').toBeLessThanOrEqual(viewport.width);
       await page.getByRole('button', { name: /^(Jouer|Play)/ }).click();
-      await expect(page.locator('.mode-bouton')).toHaveCount(4); // trois modes, plus Monuments (bêta, 28/11)
+      await expect(page.locator('.mode-bouton')).toHaveCount(5); // le défi du jour (04/12), trois modes, Monuments (bêta, 28/11)
       expect(await largeur(), 'choix du mode').toBeLessThanOrEqual(viewport.width);
     });
   });

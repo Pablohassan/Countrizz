@@ -213,7 +213,8 @@
 /* Écrans bas (iPhone SE, barres ouvertes) : commandes resserrées, la carte garde sa place au-dessus des crédits. */
 @media (max-height: 760px) { .accueil-modes { gap: 12px; } .accueil-modes .mode-bouton { padding-top: 9px; padding-bottom: 9px; } }
 @media (max-height: 640px) {
-  .accueil-commandes { gap: 11px; }
+  .accueil-commandes { gap: 8px; }
+  .accueil-passeport { margin: -3px 0 0; font-size: 13px; line-height: 1; }
   .accueil-nom { padding: 15px 12px 10px; }
   .accueil-nom-puits { padding: 6px 10px; }
   .accueil-nom input { font-size: 19px; }

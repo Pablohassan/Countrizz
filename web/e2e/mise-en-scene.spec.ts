@@ -15,7 +15,7 @@ test('« Jouer » : les trois modes à la place des commandes, dans l’accueil 
   await expect(page.locator('.reperes .mk')).toHaveCount(5);
   await page.getByRole('button', { name: /^(Jouer|Play)/ }).click();
   await expect(page.locator('.accueil.accueil--choix')).toHaveCount(1);
-  await expect(page.locator('.accueil-modes .mode-bouton')).toHaveCount(4); // trois modes, plus Monuments (bêta, 28/11)
+  await expect(page.locator('.accueil-modes .mode-bouton')).toHaveCount(5); // le défi du jour (04/12), trois modes, Monuments (bêta, 28/11)
   for (const b of await page.locator('.accueil-modes .mode-bouton').all()) await expect(b).toBeVisible();
   await expect(page.locator('.accueil .accueil-titre')).toBeVisible();
   await expect(page.locator('.reperes .mk')).toHaveCount(5);
@@ -37,7 +37,7 @@ test('partie : le vol tient lieu de 3-2-1, la grille monte à l’arrivée, puis
     const accueil = document.querySelector<HTMLElement>('.accueil')!;
     new MutationObserver(() => { if (accueil.isConnected && accueil.classList.contains('accueil--sortie')) w.__sortie = true; }).observe(accueil, { attributes: true });
   });
-  await page.locator('.accueil-modes .mode-bouton', { hasText: /Pays/ }).click();
+  await page.locator('.accueil-modes .mode-bouton:not(.mode-bouton--defi)', { hasText: /Pays/ }).click();
   await expect.poll(() => page.evaluate(() => (window as unknown as { __sortie: boolean }).__sortie)).toBe(true);
   await expect(page.locator('.accueil')).toHaveCount(0, { timeout: 10_000 });
   expect((await gameState(page)).screen).toBe('flight');

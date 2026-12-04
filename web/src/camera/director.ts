@@ -5,6 +5,8 @@ import { northUp, rotate, toVec, type LngLat } from '../geo/vec';
 
 export interface FrameTarget { areaKm2: number; cap: { center: LngLat; radiusDeg: number } }
 
+export interface CountryFlight { minMs: number; maxMs: number; timeScale: number; peakShare: number }
+
 export interface DirectorOptions {
   viewport: Viewport;
   framing: FramingParams;
@@ -12,6 +14,11 @@ export interface DirectorOptions {
   reducedMotion: boolean;
   /** Point survolé au démarrage, en vue d'ensemble. */
   start: LngLat;
+  /**
+   * Vols entre pays (spec 2026-12-04, vol cinématique) : durée bornée à [minMs ; maxMs], ralentie par `timeScale`, recul au
+   * moins à `peakShare` de l'altitude de vue d'ensemble. Absent : les vols entre pays prennent `flight`.
+   */
+  countryFlight?: CountryFlight;
   /** Démarrer sur la vue d'accueil « lever de Terre » (home.ts) plutôt qu'en vue d'ensemble au-dessus de `start`. */
   startAtHome?: boolean;
 }
@@ -102,7 +109,12 @@ export class CameraDirector {
     this.atHome = false;
     const dir = toVec(target.cap.center);
     const altitude = arrivalAltitude(target, this.viewport, this.framing);
-    return this.flyToPose({ dir, altitude, up: northUp(dir) }, 0, this.axisTarget, arrivalZoom(target, this.viewport, this.framing));
+    const c = this.opts.countryFlight;
+    const flight: Partial<FlightParams> | undefined = c && {
+      minMs: c.minMs, maxMs: c.maxMs, timeScale: c.timeScale,
+      cinematic: { minPeakAltitude: c.peakShare * overviewAltitude(this.viewport, this.framing) },
+    };
+    return this.flyToPose({ dir, altitude, up: northUp(dir) }, 0, this.axisTarget, arrivalZoom(target, this.viewport, this.framing), flight);
   }
 
   /** Remonte à la vue d'ensemble au-dessus du point courant (même ticket que `flyTo`). */
@@ -121,12 +133,13 @@ export class CameraDirector {
     return this.flyToPose({ dir: h.dir, altitude: h.altitude, up: h.up }, h.pitch, 0);
   }
 
-  private flyToPose(to: Pose, toPitch = 0, toAxis = this.axisTarget, zoom?: number): FlightTicket {
+  private flyToPose(to: Pose, toPitch = 0, toAxis = this.axisTarget, zoom?: number, flight?: Partial<FlightParams>): FlightTicket {
     this.flight?.settle(false);
     this.spinDegPerSec = 0;
     this.reframePending = false;
     const plan = planFlight(this.pose, to, {
       ...this.opts.flight,
+      ...flight,
       zoom,
       alphaRad: limitingHalfAngle(this.viewport),
       reducedMotion: this.reducedMotion,

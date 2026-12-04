@@ -341,3 +341,28 @@ describe('arrivée au cadrage serré (spec zoom §2-3)', () => {
     expect(d.update(6600).altitude).toBeCloseTo(arrivalAltitude(vatican, { width: 844, height: 390, fovYDeg: 50 }, FRAMING), 9);
   });
 });
+
+describe('vol cinématique entre pays (spec 2026-12-04)', () => {
+  const country = { minMs: 6300, maxMs: 9000, timeScale: 1 / 0.9, peakShare: 0.75 };
+  const ref = { ...opts, flight: { ...opts.flight, zoomRef: { from: 1.1, to: 3 }, capMs: 6000 } };
+
+  it('flyTo : entre 6,3 et 9 s, recul au moins aux 3/4 de la vue d’ensemble ; la vue d’ensemble garde le vol court', () => {
+    const d = new CameraDirector({ ...ref, countryFlight: country });
+    d.update(0);
+    const t = d.flyTo({ areaKm2: 41285, cap: { center: [8.2, 46.8], radiusDeg: 2 } });   // la Suisse, tout près du départ
+    expect(t.durationMs).toBeGreaterThanOrEqual(6300);
+    expect(t.durationMs).toBeLessThanOrEqual(9000);
+    let top = 0;
+    for (let ms = 0; ms <= t.durationMs; ms += 20) top = Math.max(top, d.update(ms).altitude);
+    expect(top).toBeGreaterThanOrEqual(0.75 * 1.4 * 0.999);
+    const o = d.flyToOverview();
+    expect(o.durationMs).toBeLessThanOrEqual(6000);
+  });
+
+  it('sans réglage pour les pays : le vol d’avant', () => {
+    const a = new CameraDirector(ref), b = new CameraDirector({ ...ref, countryFlight: country });
+    a.update(0); b.update(0);
+    expect(a.flyTo(japan).durationMs).toBeLessThanOrEqual(6000);
+    expect(b.flyTo(japan).durationMs).toBeGreaterThanOrEqual(6300);
+  });
+});

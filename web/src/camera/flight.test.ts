@@ -103,3 +103,51 @@ describe('durée selon le zoom (spec zoom §3)', () => {
     expect(planFlight(a, b, { ...p, zoom: 184, reducedMotion: true }).durationMs).toBe(0);
   });
 });
+
+describe('vol cinématique entre pays (spec vol cinématique, 04/12)', () => {
+  const ref = { from: 1.1, to: 3 };
+  const libre = { ...params, minMs: 0, maxMs: Infinity, zoomRef: ref };
+  const cine = (floor: number) => ({ ...params, zoomRef: ref, minMs: 6300, maxMs: 9000, timeScale: 1 / 0.9, cinematic: { minPeakAltitude: floor } });
+  const top = (f: ReturnType<typeof planFlight>) => Math.max(...sample(f).map((p) => p.altitude));
+  const paris = pose([2.35, 48.85], 0.22), tokyo = pose([139.7, 35.7], 0.39), rome = pose([12.5, 41.9], 0.2);
+
+  it('durée : la naturelle de van Wijk, zoom compris, ralentie à 0,9 puis bornée à [6300 ; 9000] ms — sans plafond de 6 s', () => {
+    const naturel = (a: Pose, b: Pose, zoom: number) => planFlight(a, b, { ...libre, zoom }).durationMs / 0.9;
+    // au milieu des bornes : la durée naturelle telle quelle
+    const z = [1, 1.5, 2, 2.5, 3].find((k) => { const n = naturel(paris, tokyo, k); return n > 6300 && n < 9000; })!;
+    expect(z).toBeDefined();
+    expect(planFlight(paris, tokyo, { ...cine(0), zoom: z }).durationMs).toBeCloseTo(naturel(paris, tokyo, z), 6);
+    // court : 6,3 s au moins ; long et très zoomé : 9 s au plus
+    expect(planFlight(paris, rome, { ...cine(0), zoom: 1.1 }).durationMs).toBe(6300);
+    expect(planFlight(pose([6.1, 49.6], 0.002), pose([174.8, -41.3], 0.001), { ...cine(0), zoom: 3 }).durationMs).toBe(9000);
+    expect(planFlight(paris, tokyo, { ...cine(0), zoom: 3, reducedMotion: true }).durationMs).toBe(0);
+  });
+
+  it('recule au moins jusqu’à la hauteur minimale quand van Wijk resterait plus bas', () => {
+    expect(top(planFlight(paris, rome, params))).toBeLessThan(1);
+    const f = planFlight(paris, rome, cine(1.65));
+    expect(top(f)).toBeGreaterThanOrEqual(1.65 * 0.999);
+    expect(top(f)).toBeLessThan(1.65 * 1.01);
+  });
+
+  it('ne touche pas au trajet de van Wijk quand il monte déjà plus haut', () => {
+    const a = planFlight(paris, tokyo, params), b = planFlight(paris, tokyo, cine(0.5));
+    expect(top(a)).toBeGreaterThan(0.5);
+    for (const t of [0.1, 0.3, 0.5, 0.7, 0.9]) {
+      expect(b.at(t).altitude).toBeCloseTo(a.at(t).altitude, 12);
+      expect(angleBetween(b.at(t).dir, a.at(t).dir)).toBeLessThan(1e-12);
+    }
+  });
+
+  it('part de la pose de départ, arrive exactement, sans saut ni d’altitude ni de direction', () => {
+    const f = planFlight(paris, rome, cine(1.65));
+    expect(f.at(0).altitude).toBeCloseTo(0.22, 9);
+    expect(f.at(1).altitude).toBeCloseTo(0.2, 9);
+    expect(angleBetween(f.at(1).dir, rome.dir)).toBeLessThan(1e-9);
+    const s = sample(f);
+    for (let i = 1; i < s.length; i++) {
+      expect(angleBetween(s[i - 1]!.dir, s[i]!.dir)).toBeLessThan(0.5 * deg);
+      expect(Math.abs(Math.log(s[i]!.altitude / s[i - 1]!.altitude))).toBeLessThan(0.02);
+    }
+  });
+});

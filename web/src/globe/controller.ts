@@ -1,6 +1,6 @@
 import type * as THREE from 'three/webgpu';
 import { CameraDirector, type FlightTicket, type FramePose } from '../camera/director';
-import { FLIGHT, FOV_Y_DEG, FRAMING } from '../camera/config';
+import { COUNTRY_FLIGHT, FLIGHT, FOV_Y_DEG, FRAMING } from '../camera/config';
 import type { FramingParams, Viewport } from '../camera/framing';
 import { safeViewport, type SafeArea } from '../camera/safeArea';
 import { imagePatchUrl, type ImagePatchMeta, type ImageryIndex } from '../data/imagery';
@@ -66,7 +66,7 @@ export class GlobeController {
     this.fullViewport = this.viewport;
     this.framing = FRAMING;
     this.reduced = reducedMotion;
-    this.director = new CameraDirector({ viewport: this.viewport, framing: FRAMING, flight: FLIGHT, reducedMotion, start: [2.35, 30], startAtHome });
+    this.director = new CameraDirector({ viewport: this.viewport, framing: FRAMING, flight: FLIGHT, countryFlight: COUNTRY_FLIGHT, reducedMotion, start: [2.35, 30], startAtHome });
   }
 
   /** Pose dessinée à l'image courante (boucle de rendu, avant le rendu), puis les abonnés de `onFrame`. */

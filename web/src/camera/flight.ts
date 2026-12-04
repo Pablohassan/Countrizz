@@ -20,6 +20,11 @@ export interface FlightParams {
   zoomRef?: { from: number; to: number };
   /** Plafond de la durée, facteur de zoom compris (ms). */
   capMs?: number;
+  /**
+   * Vol cinématique entre pays (spec 2026-12-04, vol cinématique) : la durée naturelle × `timeScale` × facteur de zoom est
+   * bornée à [minMs ; maxMs] (sans `capMs`), et le point haut du recul monte au moins à `minPeakAltitude` (rayons terrestres).
+   */
+  cinematic?: { minPeakAltitude: number };
 }
 
 export interface Flight { durationMs: number; at(t: number): Pose }
@@ -27,6 +32,8 @@ export interface Flight { durationMs: number; at(t: number): Pose }
 // @types/d3-interpolate 3.0.4 place `rho` sur l'interpolateur rendu ; à l'exécution, c'est la fabrique qui le porte
 // (d3-interpolate 3.0.1, src/zoom.js : `zoom.rho = function(_) { … return zoomRho(…) }`).
 const zoomWithRho = (rho: number) => (interpolateZoom as unknown as { rho(r: number): typeof interpolateZoom }).rho(rho);
+
+const smoothstep = (x: number) => x * x * (3 - 2 * x);
 
 // smootherstep (vitesse et accélération nulles aux bornes) : la cubique ajoutait sa pente ×3 au milieu au profil de van
 // Wijk, qui y concentre déjà le trajet ; pointe de 844 °/s² mesurée le 10/10 (vérificateur de parcours), 284 ainsi.
@@ -51,9 +58,11 @@ export function planFlight(from: Pose, to: Pose, p: FlightParams): Flight {
   const d = angleBetween(from.dir, to.dir);
   const tanA = Math.tan(p.alphaRad);
   const zoom = zoomWithRho(p.rho)([0, 0, 2 * from.altitude * tanA], [d, 0, 2 * to.altitude * tanA]);
-  const natural = Math.min(p.maxMs, Math.max(p.minMs, zoom.duration * p.timeScale));
   const factor = p.zoom !== undefined && p.zoomRef ? zoomDurationFactor(p.zoom, p.zoomRef) : 1;
-  const durationMs = Math.min(p.capMs ?? Infinity, natural * factor);
+  const durationMs = p.cinematic
+    ? Math.min(p.maxMs, Math.max(p.minMs, zoom.duration * p.timeScale * factor))
+    : Math.min(p.capMs ?? Infinity, Math.min(p.maxMs, Math.max(p.minMs, zoom.duration * p.timeScale)) * factor);
+  const lift = p.cinematic ? liftToFloor((s) => (zoom(s) as number[])[2]! / (2 * tanA), p.cinematic.minPeakAltitude) : () => 1;
 
   // Axe du grand cercle ; sur place (d ≈ 0), un axe quelconque ⟂ dir convient : la direction ne bouge pas.
   const rawAxis = cross(from.dir, to.dir);
@@ -74,7 +83,21 @@ export function planFlight(from: Pose, to: Pose, p: FlightParams): Flight {
       const s = smootherstep(Math.max(0, t));
       const [u, , w] = zoom(s) as [number, number, number];
       const dir = dirAt(u);
-      return { dir, altitude: w / (2 * tanA), up: rotate(transportedUp(u), dir, roll * s) };
+      return { dir, altitude: (w / (2 * tanA)) * lift(s), up: rotate(transportedUp(u), dir, roll * s) };
     },
   };
+}
+
+/**
+ * Relèvement du recul : facteur multiplicatif d'altitude, 1 aux deux bouts (pente nulle), maximal là où le profil de van Wijk
+ * culmine, qui y porte le point haut à `floor` ; 1 partout si le profil monte déjà assez haut.
+ */
+function liftToFloor(altitude: (s: number) => number, floor: number): (s: number) => number {
+  const N = 64;
+  let sTop = 0, top = 0;
+  for (let i = 0; i <= N; i++) { const h = altitude(i / N); if (h > top) { top = h; sTop = i / N; } }
+  const k = Math.log(floor / top);
+  if (!(k > 0)) return () => 1;
+  const bell = (s: number) => (s <= sTop ? smoothstep(s / Math.max(1e-6, sTop)) : smoothstep((1 - s) / Math.max(1e-6, 1 - sTop)));
+  return (s) => Math.exp(k * bell(s));
 }

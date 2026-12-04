@@ -1,3 +1,4 @@
+import type { CountryFlight } from './director';
 import type { FlightParams } from './flight';
 import type { FramingParams } from './framing';
 
@@ -23,3 +24,10 @@ export const FRAMING: FramingParams = {
 export const FLIGHT: Omit<FlightParams, 'alphaRad' | 'reducedMotion' | 'zoom'> = {
   rho: Math.SQRT2, timeScale: 1, minMs: 1500, maxMs: 3500, zoomRef: { from: 1.1, to: 3 }, capMs: 6000,
 };
+
+/**
+ * Vols entre pays, retenus par l'utilisateur le 04/12 après essai sur téléphone : le vol « cinématique » de van Wijk sans
+ * garde-fou de vitesse (les pays tirés sont à plus de 1 500 km l'un de l'autre), à 0,9 de sa vitesse naturelle, entre 6,3 et
+ * 9 s, le recul montant au moins aux 3/4 de la vue d'ensemble.
+ */
+export const COUNTRY_FLIGHT: CountryFlight = { minMs: 6300, maxMs: 9000, timeScale: 1 / 0.9, peakShare: 0.75 };

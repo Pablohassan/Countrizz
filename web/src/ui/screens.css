@@ -47,6 +47,8 @@
 .fin-boutons { display: flex; flex-direction: column; align-items: stretch; gap: 16px; }
 .fin-rejouer { align-self: center; padding: 10px 28px; font-size: 26px; }
 .fin-rang2 { display: flex; justify-content: center; gap: 16px; }
+.fin-partager { font-size: 22px; }
+.fin-haut > .fin-nouveaux { margin: -8px 0 0; text-align: center; font: 16px var(--cartoon); color: #7ee08f; text-shadow: -2px 2px 0 #000; }
 
 /* Scores S2 */
 .scores .ecran-titre { top: calc(100px + env(safe-area-inset-top, 0px)); }

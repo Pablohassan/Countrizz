@@ -7,15 +7,15 @@ export interface Plural { one: string; other: string }
 export interface Messages {
   modes: Record<Mode, string>;
   prompts: Record<Mode, string>;
-  home: { yourName: string; defaultName: string; play: string; scores: string; about: string; language: string; soon: string; later: string };
+  home: { yourName: string; defaultName: string; play: string; scores: string; about: string; language: string; soon: string; later: string; passport: string };
   /** `videoLabel` : la vidéo pour les lecteurs d'écran (les questions, décoratives, prennent `modes.*` : intro/questions.ts). */
   intro: { skip: string; videoLabel: string };
-  mode: { back: string; player: string; choose: string; record: string; new: string };
-  hud: { quit: string; score: string; secondsLeft: Plural; paused: string };
+  mode: { back: string; player: string; choose: string; record: string; new: string; daily: string; dailySub: string; dailyDone: string };
+  hud: { quit: string; score: string; secondsLeft: Plural; paused: string; bonus: string };
   reveal: { label: string; correct: string; wrong: string };
   /** Le passeport (spec 2026-11-29) : icône du HUD, série de bonnes réponses, passeport de fin. */
   passport: { label: string; streak: string; name: string; mode: string; date: string; number: string; newRecord: string; skip: string };
-  end: { timeUp: string; modeLine: string; newRecord: string; points: Plural; correctOf: Plural; previousRecord: string; replay: string; changeMode: string; scores: string; notSaved: string };
+  end: { timeUp: string; modeLine: string; newRecord: string; points: Plural; correctOf: Plural; previousRecord: string; replay: string; changeMode: string; scores: string; notSaved: string; daily: string; share: string; copied: string; newStamps: Plural };
   scores: { title: string; you: string; replay: string; back: string; empty: string };
   about: { title: string; back: string; install: string; installText: string; iosTip: string; share: string; shareText: string; linkCopied: string; legal: string; vibrations: string };
   loading: { text: string };

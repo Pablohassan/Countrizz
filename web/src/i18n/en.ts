@@ -3,16 +3,18 @@ import type { Messages } from './types';
 export const en: Messages = {
   modes: { flag: 'Flag', country: 'Country', capital: 'Capital' },
   prompts: { flag: 'Which is its flag?', country: 'Which country is this?', capital: 'What is its capital?' },
-  home: { yourName: 'Your name', defaultName: 'Globetrotter', play: 'Play', scores: 'Scores', about: 'About', language: 'Language', soon: 'Soon', later: 'Later' },
+  home: { yourName: 'Your name', defaultName: 'Globetrotter', play: 'Play', scores: 'Scores', about: 'About', language: 'Language', soon: 'Soon', later: 'Later', passport: 'Passport: {n} / {total} stamps' },
   intro: { skip: 'Skip ›', videoLabel: 'Countrizz: a modelling-clay Earth falls from the sky and shows France' },
-  mode: { back: '‹ Back', player: 'Player:', choose: 'Pick your mode', record: 'Best', new: 'New' },
-  hud: { quit: 'Quit', score: 'Score', secondsLeft: { one: '{seconds} second left', other: '{seconds} seconds left' }, paused: 'Game paused' },
+  mode: { back: '‹ Back', player: 'Player:', choose: 'Pick your mode', record: 'Best', new: 'New', daily: 'Daily challenge', dailySub: '{mode} · 10 countries', dailyDone: '✓ {score} pts · Share' },
+  hud: { quit: 'Quit', score: 'Score', secondsLeft: { one: '{seconds} second left', other: '{seconds} seconds left' }, paused: 'Game paused', bonus: '+2 s' },
   reveal: { label: '{country} · {capital}', correct: 'Right: {answer}', wrong: 'Missed: it was {answer}' },
   passport: { label: 'Passport: {n} stamps', streak: '{n} in a row!', name: 'NAME', mode: 'MODE', date: 'DATE', number: 'NO.', newRecord: 'NEW RECORD', skip: 'Tap to skip' },
   end: {
     timeUp: 'Time’s up!', modeLine: '{mode} mode · {name}', newRecord: 'New record!', points: { one: 'point', other: 'points' },
     correctOf: { one: '{correct} right answer out of {total}', other: '{correct} right answers out of {total}' }, previousRecord: 'Previous best: {score}', replay: 'Play again',
     changeMode: 'Change mode', scores: 'Scores', notSaved: 'Your score can’t be saved on this device',
+    daily: 'Daily challenge', share: 'Share result', copied: 'Result copied!',
+    newStamps: { one: '+{n} new stamp in your passport', other: '+{n} new stamps in your passport' },
   },
   scores: { title: 'Top scores', you: '· you', replay: 'Play again', back: '‹ Back', empty: 'No score yet in this mode' },
   about: {

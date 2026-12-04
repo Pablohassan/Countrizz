@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import type { CountryRecord } from '../data/types';
 import type { Lang } from '../game/types';
 import type { GlobeHandle } from '../globe/GlobeView';
+import { habitants } from './habitants';
 
 /**
  * R3 : l'étiquette autocollant « Pays · capitale » posée sur le pays, sa pointe sur la balise (`beacon` : le pôle
@@ -27,5 +28,10 @@ export function RevealLabel({ globe, rec, lang }: { globe: GlobeHandle | null; r
     const off = globe.onFrame(place);
     return () => { off(); globe.eviter(null); };
   }, [globe, rec]);
-  return <div ref={el} className="etiquette" aria-hidden="true" style={{ visibility: 'hidden' }}>{rec.name[lang]} · <small>{rec.capital[lang]}</small></div>;
+  return (
+    <div ref={el} className="etiquette" aria-hidden="true" style={{ visibility: 'hidden' }}>
+      {rec.name[lang]} · <small>{rec.capital[lang]}</small>
+      <span className="etiquette-pop">{habitants(rec.population, lang)}</span>
+    </div>
+  );
 }

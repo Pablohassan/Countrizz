@@ -12,10 +12,12 @@ const noop = () => {};
 const book = openScoreBook(memory());
 book.write('flag', [{ name: 'Lina', score: 18, at: 1 }]);
 book.write('capital', [{ name: 'Lina', score: 0, at: 2 }]);
-const home = (p: { choix?: boolean; entree?: EntreeAccueil; visible?: boolean; sortie?: boolean } = {}) => renderToStaticMarkup(createElement(Home, {
+const home = (p: { choix?: boolean; entree?: EntreeAccueil; visible?: boolean; sortie?: boolean; fait?: boolean } = {}) => renderToStaticMarkup(createElement(Home, {
   lang: 'fr', m: fr, name: 'Globetrotteur', onLang: noop, onName: noop, canPlay: true, onPlay: noop, onScores: noop, onAbout: noop,
   logo: { angle: null, visible: p.visible ?? true, sur: null, fondu: false }, entree: p.entree ?? 'fondu', choix: p.choix ?? false, sortie: p.sortie ?? false,
   best: bestScores(book), onChoose: noop, onBack: noop,
+  passeport: { n: 63, total: 197 }, onDefi: noop, onPartagerDefi: noop,
+  defi: { mode: 'capital', fait: p.fait ? { jour: '2026-12-04', mode: 'capital', score: 80, bonnes: 8, cases: '' } : null },
 }));
 const panneau = (html: string, cls: string) => new RegExp(`<div class="${cls}"( inert="")?`).exec(html)?.[1] === undefined ? 'actif' : 'inerte';
 
@@ -50,5 +52,17 @@ describe('accueil : le choix du mode sur place (mise en scène du 24/10)', () =>
     const css = readFileSync(new URL('./home.css', import.meta.url), 'utf8');
     expect(css).not.toMatch(/accueil-gauche|accueil-entree-droite|accueil-haut/);
     expect(css).toMatch(/\.accueil--visible:not\(\.accueil--deja\) \.accueil-commandes > \* \{ animation: accueil-monte /);
+  });
+
+  it('le passeport (collection de tampons) sous « Jouer »', () => {
+    expect(home()).toContain('<p class="accueil-passeport">Passeport : 63 / 197 tampons</p>');
+  });
+
+  it('le défi du jour, premier des modes : son mode ; fait, son score (le toucher partage)', () => {
+    const c = home({ choix: true });
+    expect(c).toMatch(/class="mode-bouton mode-bouton--defi"[^>]*><span class="mode-nom"><span>Défi du jour<\/span><small class="mode-defi-sous">Capitale · 10 pays<\/small>/);
+    expect(c.indexOf('mode-bouton--defi')).toBeLessThan(c.indexOf('class="mode-bouton"'));
+    expect(c).not.toContain('✓');
+    expect(home({ choix: true, fait: true })).toContain('✓ 80 pts · Partager');
   });
 });

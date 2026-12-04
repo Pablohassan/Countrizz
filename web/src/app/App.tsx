@@ -19,6 +19,10 @@ import { browserUpdater, consumeUpdateFlag } from '../pwa/update';
 import { loadCountries } from '../data/countries';
 import type { CountryRecord } from '../data/types';
 import { openScoreBook } from '../game/scores';
+import { ouvrirCollection } from '../game/collection';
+import { graineDu, jourDe, modeDu, ouvrirDefis, texteDefi, type ResultatDefi } from '../game/defi';
+import { ouvrirMemoires } from '../game/memoire';
+import { browserShareEnv, partagerTexte } from '../ui/share';
 import { AboutScreen } from '../ui/AboutScreen';
 import { EndScreen } from '../ui/EndScreen';
 import { LegalScreen } from '../ui/LegalScreen';
@@ -110,11 +114,15 @@ export function App() {
   const overrides = useMemo(() => (hooks ? e2eOverrides(location.search) : {}), [hooks]);
   const [haptics] = useState(() => createHaptics(browserEngine(), vibrationsOn(readPref(storage, PREF_KEYS.vibrations))));
   const [book] = useState(() => openScoreBook(storage));
+  // spec 2026-12-04 : mémoire de chaque mode (poids du tirage), collection de tampons, défi du jour
+  const [memoires] = useState(() => ouvrirMemoires(storage));
+  const [collection] = useState(() => ouvrirCollection(storage));
+  const [defis] = useState(() => ouvrirDefis(storage));
   const shownName = playerName(name, m.home.defaultName);
   // pilote des monuments (08/11) : maquette en papier à la révélation, seulement avec `?monuments` ; les dix pays du
   // pilote sont demandés d'abord (13/11 : sur 197 pays, une partie pouvait n'en croiser aucun)
   const [pilote] = useState(() => (new URLSearchParams(location.search).has('monuments') ? new Set(PAYS_MAQUETTES) : undefined));
-  const game = useGame({ countries, lang, globe, haptics, book, name, rotated, gameMs: overrides.gameMs, revealMs: overrides.revealMs, first: pilote, homeSpin: HOME_SPIN_DEG_PER_S, hooks });
+  const game = useGame({ countries, lang, globe, haptics, book, name, rotated, gameMs: overrides.gameMs, revealMs: overrides.revealMs, first: pilote, homeSpin: HOME_SPIN_DEG_PER_S, hooks, memoires, collection, defis });
   const s = game.state;
   useMonument(globe, s, !!pilote);
   const inGame = s.screen === 'flight' || s.screen === 'question' || s.screen === 'reveal';
@@ -123,6 +131,11 @@ export function App() {
   // une erreur du globe pendant une partie la quitte (décision 6 du plan 2A-5) ; une perte du GPU recréée ne la touche pas
   useEffect(() => { if (globeError && inGame) game.dispatch({ type: 'QUIT' }); }, [globeError, inGame]); // eslint-disable-line react-hooks/exhaustive-deps
   const seed = () => newSeed(overrides.seed);
+  // le défi du jour : lu à chaque rendu (minuit passé, c'est le défi suivant) ; fait : son résultat, partageable
+  const jour = jourDe(new Date());
+  const defiMode = modeDu(jour);
+  const defiFait = defis.lire(jour);
+  const partagerDefi = (r: ResultatDefi) => partagerTexte(browserShareEnv(), 'Countrizz', texteDefi(r, lang, m.modes[r.mode]));
   // BÊTA (28/11) : le mode Monuments, quatrième mode de l'accueil, Enfant ou Adulte
   const [essai, setEssai] = useState<{ pub: Public; seed: number } | null>(null);
   const quitterEssai = () => {
@@ -235,11 +248,14 @@ export function App() {
         <Home lang={lang} m={m} name={name} entree={accueilVu ? 'deja' : entree}
           logo={{ angle: logoAngle, visible: phase !== 'intro', sur: entree === 'fondu' ? titreVideo : null, fondu: phase === 'fondu' }}
           choix={s.screen === 'mode'} sortie={sortie} best={bestScores(book)}
-          onChoose={(mode) => game.dispatch({ type: 'CHOOSE_MODE', mode, seed: seed() })} onBack={() => game.dispatch({ type: 'BACK' })}
+          onChoose={(mode) => game.dispatch({ type: 'CHOOSE_MODE', mode, seed: seed(), memoire: memoires.lire(mode) })} onBack={() => game.dispatch({ type: 'BACK' })}
           canPlay={canPlay} onPlay={() => game.dispatch({ type: 'PLAY' })} onScores={() => game.dispatch({ type: 'SHOW_SCORES' })} onAbout={() => setOverlay('about')}
           onLang={(l) => { setLang(l); writePref(storage, PREF_KEYS.lang, l); }}
           onName={(n) => { setName(n); writePref(storage, PREF_KEYS.name, n); }}
-          onMonuments={(pub) => setEssai({ pub, seed: seed() })} />
+          onMonuments={(pub) => setEssai({ pub, seed: seed() })}
+          passeport={{ n: game.tampons, total: countries.length || 197 }} defi={{ mode: defiMode, fait: defiFait }}
+          onDefi={() => game.dispatch({ type: 'CHOOSE_DEFI', jour, mode: defiMode, seed: graineDu(jour) })}
+          onPartagerDefi={() => (defiFait ? partagerDefi(defiFait) : Promise.resolve('link' as const))} />
       )}
       {essai && globe.current && (
         <ModeMonument m={m} lang={lang} pub={essai.pub} seed={essai.seed} globe={globe.current} records={game.records} haptics={haptics}
@@ -256,12 +272,13 @@ export function App() {
       )}
       {s.screen === 'end' && game.result && (
         <EndScreen m={m} lang={lang} name={shownName} result={game.result} rounds={s.tally.rounds} records={game.records}
-          onReplay={() => game.dispatch({ type: 'REPLAY', seed: seed() })} onChangeMode={() => game.dispatch({ type: 'CHANGE_MODE' })}
-          onScores={() => game.dispatch({ type: 'SHOW_SCORES' })} />
+          onReplay={() => game.dispatch({ type: 'REPLAY', seed: seed(), memoire: s.mode ? memoires.lire(s.mode) : undefined })} onChangeMode={() => game.dispatch({ type: 'CHANGE_MODE' })}
+          onScores={() => game.dispatch({ type: 'SHOW_SCORES' })} nouveaux={game.nouveaux}
+          onShareDefi={s.defi ? () => { const r = defis.lire(s.defi!); return r ? partagerDefi(r) : Promise.resolve('link' as const); } : undefined} />
       )}
       {s.screen === 'scores' && (
         <ScoresScreen m={m} initialMode={s.mode ?? 'flag'} book={book} me={game.result} onBack={() => game.dispatch({ type: 'BACK' })}
-          onReplay={(mode) => game.dispatch({ type: 'REPLAY', seed: seed(), mode })} />
+          onReplay={(mode) => game.dispatch({ type: 'REPLAY', seed: seed(), mode, memoire: memoires.lire(mode) })} />
       )}
       </>)}
       {errorShown && (

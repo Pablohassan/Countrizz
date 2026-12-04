@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { SHARE_URL, shareGame } from './share';
+import { partagerTexte, SHARE_URL, shareGame } from './share';
 
 const abort = () => Promise.reject(new DOMException('annulé', 'AbortError'));
 const fail = () => Promise.reject(new Error('refusé'));
@@ -25,5 +25,19 @@ describe('« Partager le jeu » (spec 2A §8)', () => {
     expect(copies).toEqual([SHARE_URL, SHARE_URL]);
     expect(await shareGame({ copy: fail }, 't', 'x')).toBe('link');
     expect(await shareGame({}, 't', 'x')).toBe('link');
+  });
+});
+
+describe('partager un résultat (défi du jour, spec 2026-12-04 §5)', () => {
+  it('partage natif : le texte et le lien', async () => {
+    const seen: ShareData[] = [];
+    expect(await partagerTexte({ share: async (d) => { seen.push(d); } }, 'Countrizz', '🟩🟥')).toBe('shared');
+    expect(seen).toEqual([{ title: 'Countrizz', text: '🟩🟥', url: SHARE_URL }]);
+  });
+  it('sans partage natif : copie du texte suivi du lien', async () => {
+    const copies: string[] = [];
+    expect(await partagerTexte({ copy: async (t) => { copies.push(t); } }, 't', '🟩🟥')).toBe('copied');
+    expect(copies).toEqual([`🟩🟥\n${SHARE_URL}`]);
+    expect(await partagerTexte({ share: abort }, 't', 'x')).toBe('cancelled');
   });
 });

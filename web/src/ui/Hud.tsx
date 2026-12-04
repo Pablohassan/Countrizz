@@ -24,13 +24,15 @@ function useNow(active: boolean): number {
 }
 
 interface Props {
-  ref?: Ref<HTMLDivElement>; m: Messages; lang: Lang; clock: Clock; score: number; plus: boolean; onQuit(): void;
+  ref?: Ref<HTMLDivElement>; m: Messages; lang: Lang; clock: Clock; score: number;
+  /** Points gagnés à la révélation (`true` : 10) ; +2 s au chrono avec `bonus` (série récompensée, spec 2026-12-04 §6). */
+  plus: boolean | number; bonus?: boolean; onQuit(): void;
   /** Le passeport (spec 2026-11-29) : tampons reçus, et la vignette d'une série de bonnes réponses. */
   passeport?: { tampons: number; serie?: string };
 }
 
 /** HUD H2 (D10) : ✕ Quitter, secondes, score ; jauge pleine largeur ; pause = hachures et « ❚❚ » ; « +10 » à la révélation. */
-export function Hud({ ref, m, lang, clock, score, plus, onQuit, passeport }: Props) {
+export function Hud({ ref, m, lang, clock, score, plus, bonus, onQuit, passeport }: Props) {
   const running = isRunning(clock);
   const { seconds, fraction } = hudTime(clock, useNow(running));
   const mod = running ? (seconds <= URGENT_S ? 'urgent' : '') : 'pause';
@@ -41,6 +43,7 @@ export function Hud({ ref, m, lang, clock, score, plus, onQuit, passeport }: Pro
         <span className={`hud-sec${mod ? ` hud-sec--${mod}` : ''}`} role="timer"
           aria-label={running ? fill(plural(lang, seconds, m.hud.secondsLeft), { seconds }) : m.hud.paused}>
           {running ? seconds : `❚❚ ${seconds}`}
+          {bonus && <span className="hud-bonus" aria-hidden="true">{m.hud.bonus}</span>}
         </span>
         {passeport && (
           <div className="hud-pp" role="img" aria-label={fill(m.passport.label, { n: passeport.tampons })}>
@@ -50,7 +53,7 @@ export function Hud({ ref, m, lang, clock, score, plus, onQuit, passeport }: Pro
         )}
         <div className="hud-score" aria-label={`${m.hud.score} ${score}`}>
           <span>★ {score}</span>
-          {plus && <span className="hud-plus" aria-hidden="true">+10</span>}
+          {plus !== false && plus !== 0 && <span className={`hud-plus${plus === true || plus <= 10 ? '' : ' hud-plus--double'}`} aria-hidden="true">+{plus === true ? 10 : plus}</span>}
         </div>
       </div>
       <div className={`hud-jauge${mod ? ` hud-jauge--${mod}` : ''}`} aria-hidden="true"><i style={{ width: `${(fraction * 100).toFixed(2)}%` }} /></div>

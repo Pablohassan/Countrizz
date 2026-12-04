@@ -3,6 +3,7 @@ import type { CountryRecord } from '../data/types';
 import type { GameState } from '../game/machine';
 import type { Lang } from '../game/types';
 import type { GlobeHandle } from '../globe/GlobeView';
+import { pointsPour } from '../game/rules';
 import { fill, type Messages } from '../i18n';
 import { Answers, optionLabel, type GridState } from './Answers';
 import { Feutre } from './Feutre';
@@ -69,7 +70,7 @@ export function GameScreen({ m, lang, state, records, globe, haptics, onAnswer, 
   return (
     <div className={`jeu${mode === 'flag' ? ' jeu--drapeau' : ''}`}>
       <div className="jeu-voile" aria-hidden="true" />
-      <Hud ref={hud} m={m} lang={lang} clock={state.clock} score={state.tally.score} plus={ok} onQuit={onQuit}
+      <Hud ref={hud} m={m} lang={lang} clock={state.clock} score={state.tally.score} plus={ok && pointsPour(state.streak)} bonus={ok} onQuit={onQuit}
         passeport={{ tampons: rounds.length - envols.length, serie: vignette }} />
       {q && mode && (
         <Answers ref={bas} m={m} lang={lang} mode={mode} question={q} records={records} picked={revealing ? state.picked : null}

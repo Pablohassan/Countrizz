@@ -4,7 +4,8 @@ import { MODES } from '../game/types';
 import { TEMPS, type Public } from './public-monuments';
 import { NAME_MAX, normalizeName } from '../game/prefs';
 import type { ScoreBook } from '../game/scores';
-import type { Messages } from '../i18n';
+import type { ResultatDefi } from '../game/defi';
+import { fill, type Messages } from '../i18n';
 import { InstallOffer } from './InstallOffer';
 import type { RondTitre } from '../intro/lecteur';
 import { LogoTitle } from './LogoTitle';
@@ -53,6 +54,12 @@ interface Props {
   sortie: boolean;
   /** BÊTA (28/11) : le mode Monuments, quatrième bouton marqué « bêta » ; il ouvre le choix Enfant ou Adulte. */
   onMonuments?(p: Public): void;
+  /** La collection de tampons (spec 2026-12-04 §4) : pays réussis au moins une fois, sur le total. */
+  passeport: { n: number; total: number };
+  /** Le défi du jour (spec 2026-12-04 §5) : son mode, et son résultat s'il est déjà joué (le toucher le partage). */
+  defi: { mode: Mode; fait: ResultatDefi | null };
+  onDefi(): void;
+  onPartagerDefi(): Promise<unknown> | void;
 }
 
 /**
@@ -61,7 +68,7 @@ interface Props {
  * seul choix retirait l'avion et les repères d'un coup) : les commandes glissent, les trois modes arrivent à leur place,
  * « ‹ Retour » les referme. Commandes en relief de pâte, comme le titre (retouche du 20/10).
  */
-export function Home({ lang, m, name, onLang, onName, logo, entree, canPlay, onPlay, onScores, onAbout, choix, best, onChoose, onBack, sortie, onMonuments }: Props) {
+export function Home({ lang, m, name, onLang, onName, logo, entree, canPlay, onPlay, onScores, onAbout, choix, best, onChoose, onBack, sortie, onMonuments, passeport, defi, onDefi, onPartagerDefi }: Props) {
   const [draft, setDraft] = useState(name);
   // le choix Enfant / Adulte du mode Monuments, à la place des modes ; « ‹ Retour » y revient aux modes
   const [publics, setPublics] = useState(false);
@@ -93,6 +100,7 @@ export function Home({ lang, m, name, onLang, onName, logo, entree, canPlay, onP
             <svg viewBox="0 0 66 43" aria-hidden="true"><path className="chevron chevron-3" fill="#fff" d="M40 0l26 21.5L40 43H30l26-21.5L30 0z" /><path className="chevron chevron-2" fill="#fff" opacity=".8" d="M20 0l26 21.5L20 43H10l26-21.5L10 0z" /><path className="chevron chevron-1" fill="#f7dc6f" d="M0 0l26 21.5L0 43h0l16-21.5L0 0z" /></svg>
           </span></span>
         </button>
+        <p className="accueil-passeport">{fill(m.home.passport, { n: passeport.n, total: passeport.total })}</p>
         <div className="accueil-rang2">
           <button type="button" className="accueil-sec" onClick={onScores}><span>{m.home.scores}</span></button>
           <button type="button" className="accueil-sec" onClick={onAbout}><span>{m.home.about}</span></button>
@@ -104,8 +112,16 @@ export function Home({ lang, m, name, onLang, onName, logo, entree, canPlay, onP
             <span className="mode-nom"><span>{p === 'enfant' ? (lang === 'fr' ? 'Enfant' : 'Kids') : (lang === 'fr' ? 'Adulte' : 'Adults')}</span></span>
             <span className="record"><small>{TEMPS[p] / 1000} s {lang === 'fr' ? 'par monument' : 'per landmark'}</small></span>
           </button>
-        )) : MODES.map((mode, k) => (
-          <button key={mode} type="button" className="mode-bouton" style={{ '--k': k } as CSSProperties} onClick={() => onChoose(mode)}>
+        )) : [
+          <button key="defi" type="button" className="mode-bouton mode-bouton--defi" style={{ '--k': 0 } as CSSProperties} onClick={defi.fait ? onPartagerDefi : onDefi}>
+            <span className="mode-nom">
+              <span>{m.mode.daily}</span>
+              <small className="mode-defi-sous">{fill(m.mode.dailySub, { mode: m.modes[defi.mode] })}</small>
+            </span>
+            {defi.fait && <span className="record">{fill(m.mode.dailyDone, { score: defi.fait.score })}</span>}
+          </button>,
+          ...MODES.map((mode, k) => (
+          <button key={mode} type="button" className="mode-bouton" style={{ '--k': k + 1 } as CSSProperties} onClick={() => onChoose(mode)}>
             <span className="mode-nom">
               <span>{m.modes[mode]}</span>
               <span className="etoiles" aria-hidden="true">{'★'.repeat(STARS[mode])}<span className="etoiles-off">{'★'.repeat(3 - STARS[mode])}</span></span>
@@ -114,9 +130,9 @@ export function Home({ lang, m, name, onLang, onName, logo, entree, canPlay, onP
               ? <span className="record record--nouveau">{m.mode.new}</span>
               : <span className="record"><small>{m.mode.record}</small> {best[mode]}</span>}
           </button>
-        ))}
+        ))]}
         {!publics && onMonuments && (
-          <button type="button" className="mode-bouton mode-bouton--beta" style={{ '--k': MODES.length } as CSSProperties} onClick={() => setPublics(true)}>
+          <button type="button" className="mode-bouton mode-bouton--beta" style={{ '--k': MODES.length + 1 } as CSSProperties} onClick={() => setPublics(true)}>
             <span className="mode-nom"><span>{lang === 'fr' ? 'Monuments' : 'Landmarks'}</span></span>
             <span className="mode-beta">{lang === 'fr' ? 'bêta' : 'beta'}</span>
           </button>

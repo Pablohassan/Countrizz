@@ -12,8 +12,12 @@ export const FLAG_LOOKALIKES: readonly (readonly [string, string])[] = [['IDN', 
 export type Proches = 1 | 2 | 3;
 export const prochesPour = (n: number): Proches => (n >= 4 ? 3 : n >= 3 ? 2 : 1);
 
-/** Le pays suivant n'est jamais voisin du précédent, ni de sa sous-région, ni à moins de 1 500 km (décision du 04/12). */
-export const TROP_PRES_KM = 1500;
+/**
+ * Le pays suivant n'est jamais voisin du précédent, ni de sa sous-région, ni à moins de 2 000 km de ses frontières (décisions
+ * du 04/12 : 1 500 km entre les centres d'abord, puis 2 000 km entre les bords — la Russie et le Japon se suivaient). Les
+ * paires sont calculées sur les contours au build (`close`, `npm run geodata:proches`).
+ */
+export const TROP_PRES_KM = 2000;
 const RAYON_KM = 6371;
 
 /** Distance entre les centres des calottes (corps principaux), en km. */
@@ -25,7 +29,7 @@ export function distanceKm(a: Pick<DrawCountry, 'cap'>, b: Pick<DrawCountry, 'ca
 }
 
 export const tropPres = (a: DrawCountry, b: DrawCountry): boolean =>
-  a.neighbors.includes(b.cca3) || b.neighbors.includes(a.cca3) || a.subregion === b.subregion || distanceKm(a, b) < TROP_PRES_KM;
+  a.neighbors.includes(b.cca3) || b.neighbors.includes(a.cca3) || a.subregion === b.subregion || a.close.includes(b.cca3) || b.close.includes(a.cca3);
 
 /** Ce que le joueur voit d'une réponse : sert à garantir quatre réponses distinctes à l'écran. */
 export function labelOf(c: DrawCountry, mode: Mode, lang: Lang): string {

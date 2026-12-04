@@ -60,12 +60,17 @@ describe('frontaliers d’abord (retour de l’utilisateur, 04/12 : « je ne voi
 });
 
 describe('trop près du précédent', () => {
-  it('voisin, même sous-région ou moins de 1 500 km entre les centres', () => {
-    expect(TROP_PRES_KM).toBe(1500);
+  it('voisin, même sous-région ou moins de 2 000 km entre les bords', () => {
+    expect(TROP_PRES_KM).toBe(2000);
     expect(tropPres(by.get('FRA')!, by.get('ESP')!)).toBe(true); // voisin
     expect(tropPres(by.get('FRA')!, by.get('NLD')!)).toBe(true); // Europe de l'Ouest
     expect(tropPres(by.get('MLT')!, by.get('TUN')!)).toBe(true); // 1 000 km environ
     expect(tropPres(by.get('FRA')!, by.get('JPN')!)).toBe(false);
+    // 04/12 : la distance se mesure entre les bords (`close`), pas entre les centres
+    for (const [a, b] of [['KAZ', 'MNG'], ['JPN', 'RUS'], ['CUB', 'USA'], ['DZA', 'ITA']]) {
+      expect(tropPres(by.get(a!)!, by.get(b!)!), `${a} – ${b}`).toBe(true);
+      expect(tropPres(by.get(b!)!, by.get(a!)!), `${b} – ${a}`).toBe(true);
+    }
     expect(distanceKm(by.get('FRA')!, by.get('JPN')!)).toBeGreaterThan(9000);
   });
 });

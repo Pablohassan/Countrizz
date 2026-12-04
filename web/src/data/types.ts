@@ -63,6 +63,11 @@ export interface CountryRecord {
    * contours du corps principal, 4 au moins, triés par distance (`npm run geodata:proches`).
    */
   near: string[];
+  /**
+   * Pays dont les contours (corps principal) sont à moins de `TROP_PRES_KM` (2 000 km) de celui-ci, voisins terrestres
+   * compris, symétrique : jamais demandés juste après lui (décision du 04/12, distance entre bords et non entre centres).
+   */
+  close: string[];
   /** Habitants (Banque mondiale 2024, `scripts/geodata/data-src/population.json`). */
   population: number;
   areaKm2: number;

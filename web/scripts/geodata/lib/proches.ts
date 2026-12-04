@@ -1,4 +1,5 @@
 import type { PolygonCoords } from './geometry';
+import { TROP_PRES_KM } from '../../../src/game/draw';
 
 type Vec = [number, number, number];
 
@@ -57,6 +58,26 @@ export function prochesDe(contours: ReadonlyMap<string, PolygonCoords[]>, voisin
   return out;
 }
 
+/**
+ * Pour chaque pays, ceux dont les contours sont à moins de `km` (distance entre bords, pas entre centres : décision de
+ * l'utilisateur du 04/12, « la distance minimum n'est pas respectée » — Japon et Russie ont 4 250 km entre leurs centres,
+ * 57 km entre leurs bords). Symétrique ; triés par code.
+ */
+export function aMoinsDe(contours: ReadonlyMap<string, PolygonCoords[]>, km: number, { points = 400 }: { points?: number } = {}): Map<string, string[]> {
+  const seuil = km / 6371;
+  const nuages = [...contours].map(([k, p]) => [k, nuage(p, points)] as const);
+  const out = new Map(nuages.map(([k]) => [k, [] as string[]]));
+  for (let i = 0; i < nuages.length; i++) {
+    for (let j = i + 1; j < nuages.length; j++) {
+      const [a, na] = nuages[i]!, [b, nb] = nuages[j]!;
+      if (angle(na.centre, nb.centre) - na.rayon - nb.rayon >= seuil) continue;
+      if (distance(na, nb) < seuil) { out.get(a)!.push(b); out.get(b)!.push(a); }
+    }
+  }
+  for (const v of out.values()) v.sort();
+  return out;
+}
+
 /** Polygones dont un sommet tombe dans la calotte du corps principal (+1°) : la Guyane ne rend pas la France proche du Brésil. */
 export function corpsPrincipal(polys: PolygonCoords[], cap: { center: number[]; radiusDeg: number }): PolygonCoords[] {
   const c = versVec(cap.center), r = ((cap.radiusDeg + 1) * Math.PI) / 180;
@@ -64,18 +85,22 @@ export function corpsPrincipal(polys: PolygonCoords[], cap: { center: number[]; 
   return gardes.length ? gardes : polys;
 }
 
-/** Ajoute `near` et `population` aux fiches (build complet ou `npm run geodata:proches`) ; ordre des champs du type. */
+/** Ajoute `near`, `close` et `population` aux fiches (build complet ou `npm run geodata:proches`) ; ordre des champs du type. */
 export function completerPays<T extends { cca3: string; neighbors: string[]; cap: { center: number[]; radiusDeg: number }; areaKm2: number }>(
   fiches: T[], contours: ReadonlyMap<string, PolygonCoords[]>, population: Record<string, number>,
-): (T & { near: string[]; population: number })[] {
+): (T & { near: string[]; close: string[]; population: number })[] {
   const corps = new Map(fiches.map((f) => [f.cca3, corpsPrincipal(contours.get(f.cca3) ?? [], f.cap)] as const));
   const proches = prochesDe(corps, new Map(fiches.map((f) => [f.cca3, f.neighbors])), { min: 4 });
+  const pres = aMoinsDe(corps, TROP_PRES_KM);
   return fiches.map((f) => {
     const pop = population[f.cca3];
     if (!pop || !(pop > 0)) throw new Error(`${f.cca3} : population manquante`);
-    const out = { ...f, near: proches.get(f.cca3) ?? [], population: Math.round(pop) };
-    // near après neighbors, population avant areaKm2 : le fichier se relit dans l'ordre du type
-    const ordre = Object.keys(f).flatMap((k) => (k === 'neighbors' ? ['neighbors', 'near'] : k === 'areaKm2' ? ['population', 'areaKm2'] : [k]));
-    return Object.fromEntries(ordre.map((k) => [k, out[k as keyof typeof out]])) as T & { near: string[]; population: number };
+    // les voisins terrestres en font toujours partie (le contour simplifié peut les écarter de quelques mètres)
+    const close = [...new Set([...(pres.get(f.cca3) ?? []), ...f.neighbors.filter((n) => pres.has(n))])].sort();
+    const out = { ...f, near: proches.get(f.cca3) ?? [], close, population: Math.round(pop) };
+    // near et close après neighbors, population avant areaKm2 : le fichier se relit dans l'ordre du type
+    const ordre = Object.keys(f).filter((k) => k !== 'near' && k !== 'close' && k !== 'population')
+      .flatMap((k) => (k === 'neighbors' ? ['neighbors', 'near', 'close'] : k === 'areaKm2' ? ['population', 'areaKm2'] : [k]));
+    return Object.fromEntries(ordre.map((k) => [k, out[k as keyof typeof out]])) as T & { near: string[]; close: string[]; population: number };
   });
 }

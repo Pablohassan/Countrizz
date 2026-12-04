@@ -23,6 +23,22 @@ describe('countries.json : proches et population (spec 2026-12-04)', () => {
     expect(byCca3(all, 'MDG').near).not.toContain('FRA');
   });
 
+  it('à moins de 2 000 km entre les bords (`close`, décision du 04/12) : symétrique, voisins compris, mesuré entre les bords et non les centres', () => {
+    for (const c of all) {
+      expect(c.close, c.cca3).not.toContain(c.cca3);
+      for (const n of c.neighbors) expect(c.close, `${c.cca3} → ${n}`).toContain(n);
+      for (const n of c.close) {
+        expect(codes.has(n), `${c.cca3} → ${n}`).toBe(true);
+        expect(byCca3(all, n).close, `${n} ← ${c.cca3}`).toContain(c.cca3);
+      }
+    }
+    // centres à plus de 1 500 km, bords tout près (ou à moins de 2 000 km) : la règle d'avant les laissait se suivre
+    for (const [a, b] of [['KAZ', 'MNG'], ['JPN', 'RUS'], ['CUB', 'USA'], ['DZA', 'ITA'], ['DEU', 'NOR'], ['RUS', 'TUR'], ['FRA', 'DZA']]) {
+      expect(byCca3(all, a!).close, `${a} – ${b}`).toContain(b);
+    }
+    for (const [a, b] of [['FRA', 'JPN'], ['BRA', 'AUS'], ['ISL', 'EGY']]) expect(byCca3(all, a!).close, `${a} – ${b}`).not.toContain(b);
+  });
+
   it('population positive, ordre de grandeur juste', () => {
     for (const c of all) expect(c.population, c.cca3).toBeGreaterThan(0);
     expect(byCca3(all, 'VAT').population).toBeLessThan(2000);

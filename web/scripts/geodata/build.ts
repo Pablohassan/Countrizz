@@ -58,7 +58,7 @@ function main(): void {
 
   const previousPath = path.join(OUT_DIR, 'countries.json');
   const previous = existsSync(previousPath) ? readJson<CountryRecord[]>(previousPath) : null;
-  const fiches: Omit<CountryRecord, 'near' | 'population'>[] = [];
+  const fiches: Omit<CountryRecord, 'near' | 'close' | 'population'>[] = [];
   const rows: ReportRow[] = [];
   const gbCredits: { cca3: string; license: string; source: string; year: string }[] = [];
 

@@ -209,6 +209,33 @@ export function GlobeView({ ref, framing, onReady, startAtHome = false, active =
   const readMeasure = useCallback(() => measure.current, []);
 
   useEffect(() => { if (framing) controller.setFraming(framing); }, [controller, framing]);
+  // dézoom au pincement pendant la question (décision du 04/12 : deux doigts seulement, ni molette ni zoom avant) ; ouvert,
+  // le navigateur ne zoome pas la page
+  useEffect(() => {
+    let d0 = 0;
+    const dist = (e: TouchEvent) => Math.hypot(e.touches[0]!.clientX - e.touches[1]!.clientX, e.touches[0]!.clientY - e.touches[1]!.clientY);
+    const start = (e: TouchEvent) => { if (e.touches.length === 2 && controller.director.pinchOpen) { d0 = dist(e); e.preventDefault(); } };
+    const move = (e: TouchEvent) => {
+      if (e.touches.length !== 2 || d0 === 0) return;
+      e.preventDefault();
+      const d = dist(e);
+      if (d > 0) controller.director.pinch(d0 / d);
+      d0 = d;
+    };
+    const end = (e: TouchEvent) => { if (e.touches.length < 2 && d0 !== 0) { d0 = 0; controller.director.releasePinch(); } };
+    const gesture = (e: Event) => { if (controller.director.pinchOpen) e.preventDefault(); };   // Safari iOS : pincement de la page
+    const o = { passive: false } as const;
+    window.addEventListener('touchstart', start, o);
+    window.addEventListener('touchmove', move, o);
+    window.addEventListener('touchend', end);
+    window.addEventListener('touchcancel', end);
+    document.addEventListener('gesturestart', gesture, o);
+    return () => {
+      window.removeEventListener('touchstart', start); window.removeEventListener('touchmove', move);
+      window.removeEventListener('touchend', end); window.removeEventListener('touchcancel', end);
+      document.removeEventListener('gesturestart', gesture);
+    };
+  }, [controller]);
   useImperativeHandle(ref, () => ({
     flyTo: (rec) => controller.flyTo(rec),
     prefetch: (rec) => controller.prefetch(rec),

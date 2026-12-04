@@ -202,3 +202,17 @@ describe('registre des accessoires (GlobeController)', () => {
     expect(changes).toBe(2);
   });
 });
+
+describe('dézoom au pincement (décision du 04/12)', () => {
+  it('ouvert à la question, fermé à la réponse et à la sortie', () => {
+    const c = new GlobeController('/');
+    expect(c.director.pinchOpen).toBe(false);
+    c.showQuestion(0);
+    expect(c.director.pinchOpen).toBe(true);
+    c.answer('correct', 10);
+    expect(c.director.pinchOpen).toBe(false);
+    c.showQuestion(20);
+    c.clear();
+    expect(c.director.pinchOpen).toBe(false);
+  });
+});

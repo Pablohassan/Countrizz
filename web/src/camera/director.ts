@@ -7,6 +7,9 @@ export interface FrameTarget { areaKm2: number; cap: { center: LngLat; radiusDeg
 
 export interface CountryFlight { minMs: number; maxMs: number; timeScale: number; peakShare: number }
 
+/** Dézoom du joueur pendant la question (décision du 04/12) : facteur d'altitude maximal, durée du retour au cadrage. */
+export interface PinchParams { maxOut: number; returnMs: number }
+
 export interface DirectorOptions {
   viewport: Viewport;
   framing: FramingParams;
@@ -19,6 +22,8 @@ export interface DirectorOptions {
    * moins à `peakShare` de l'altitude de vue d'ensemble. Absent : les vols entre pays prennent `flight`.
    */
   countryFlight?: CountryFlight;
+  /** Dézoom au pincement pendant la question ; absent : jamais ouvert. */
+  pinch?: PinchParams;
   /** Démarrer sur la vue d'accueil « lever de Terre » (home.ts) plutôt qu'en vue d'ensemble au-dessus de `start`. */
   startAtHome?: boolean;
 }
@@ -62,6 +67,12 @@ export class CameraDirector {
   /** Calotte visée par le dernier vol ; `null` = vue d'ensemble. */
   private target: FrameTarget | null = null;
   private reframePending = false;
+  /** Dézoom du joueur : facteur d'altitude affiché et visé (1 = cadrage du pays), ouvert ou non, retour en cours. */
+  private pinchNow = 1;
+  private pinchTarget = 1;
+  private pinchAllowed = false;
+  private pinchReleased = false;
+  private pinchReturn: { from: number; t0: number } | null = null;
 
   constructor(opts: DirectorOptions) {
     this.opts = opts;
@@ -117,6 +128,28 @@ export class CameraDirector {
     return this.flyToPose({ dir, altitude, up: northUp(dir) }, 0, this.axisTarget, arrivalZoom(target, this.viewport, this.framing), flight);
   }
 
+  /**
+   * Ouvre (question affichée) ou ferme (réponse, sortie) le dézoom au pincement ; fermé, la vue revient au cadrage du pays.
+   * Décision du 04/12 : dézoom seulement, au pincement seulement, `pinch.maxOut` au plus.
+   */
+  allowPinch(on: boolean): void {
+    this.pinchAllowed = on && !!this.opts.pinch;
+    if (!this.pinchAllowed) this.pinchReleased = true;
+  }
+
+  get pinchOpen(): boolean { return this.pinchAllowed; }
+
+  /** Écart des doigts avant / après le geste : `f` > 1 (doigts rapprochés) recule. Borné entre le cadrage du pays (aucun zoom avant) et `pinch.maxOut`. */
+  pinch(f: number): void {
+    if (!this.pinchAllowed || this.flight || !(f > 0)) return;
+    this.pinchTarget = Math.min(this.opts.pinch!.maxOut, Math.max(1, this.pinchTarget * f));
+    this.pinchReleased = false;
+    this.pinchReturn = null;
+  }
+
+  /** Doigts levés : la vue revient au cadrage du pays. */
+  releasePinch(): void { if (this.pinchAllowed) this.pinchReleased = true; }
+
   /** Remonte à la vue d'ensemble au-dessus du point courant (même ticket que `flyTo`). */
   flyToOverview(): FlightTicket {
     this.target = null;
@@ -135,6 +168,11 @@ export class CameraDirector {
 
   private flyToPose(to: Pose, toPitch = 0, toAxis = this.axisTarget, zoom?: number, flight?: Partial<FlightParams>): FlightTicket {
     this.flight?.settle(false);
+    // le dézoom du joueur est repris dans la pose de départ : aucun saut
+    if (this.pinchNow !== 1) this.pose = { ...this.pose, altitude: this.pose.altitude * this.pinchNow };
+    this.pinchNow = this.pinchTarget = 1;
+    this.pinchAllowed = this.pinchReleased = false;
+    this.pinchReturn = null;
     this.spinDegPerSec = 0;
     this.reframePending = false;
     const plan = planFlight(this.pose, to, {
@@ -172,8 +210,9 @@ export class CameraDirector {
   }
 
   update(nowMs: number): FramePose {
+    const elapsed = Math.max(0, nowMs - this.now);
     // plafonné : au retour d'un onglet caché (plus aucune image), la rotation ne rattrape pas toute l'absence
-    const dt = Math.min(100, Math.max(0, nowMs - this.now));
+    const dt = Math.min(100, elapsed);
     this.now = nowMs;
     let cut = false;
     if (this.flight) {
@@ -197,6 +236,26 @@ export class CameraDirector {
       const dir = rotate(this.pose.dir, AXIS_Y, (-this.spinDegPerSec * Math.PI / 180) * (dt / 1000));
       this.pose = { ...this.pose, dir, up: northUp(dir) };
     }
-    return { ...this.pose, cut, pitch: this.pitch, axisY: this.axisY };
+    this.updatePinch(nowMs, elapsed);
+    return { ...this.pose, altitude: this.pose.altitude * this.pinchNow, cut, pitch: this.pitch, axisY: this.axisY };
+  }
+
+  /** Sous les doigts, le dézoom suit de près (échelle log) ; au retour, une courbe lissée aux deux bouts, partie de la vue affichée. */
+  private updatePinch(nowMs: number, elapsed: number): void {
+    if (this.pinchReleased) {
+      this.pinchReleased = false;
+      this.pinchTarget = 1;
+      this.pinchReturn = this.pinchNow !== 1 ? { from: Math.log(this.pinchNow), t0: nowMs } : null;
+    }
+    if (this.pinchReturn) {
+      const s = Math.min(1, (nowMs - this.pinchReturn.t0) / (this.opts.pinch?.returnMs ?? 800));
+      const e = s * s * s * (s * (s * 6 - 15) + 10);
+      this.pinchNow = s >= 1 ? 1 : Math.exp(this.pinchReturn.from * (1 - e));
+      if (s >= 1) this.pinchReturn = null;
+    } else if (this.pinchNow !== this.pinchTarget) {
+      const l = Math.log(this.pinchNow), c = Math.log(this.pinchTarget);
+      const n = c + (l - c) * Math.exp(-elapsed / 110);
+      this.pinchNow = Math.abs(n - c) < 1e-4 ? this.pinchTarget : Math.exp(n);
+    }
   }
 }

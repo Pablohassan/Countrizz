@@ -1,4 +1,4 @@
-import type { CountryFlight } from './director';
+import type { CountryFlight, PinchParams } from './director';
 import type { FlightParams } from './flight';
 import type { FramingParams } from './framing';
 
@@ -31,3 +31,9 @@ export const FLIGHT: Omit<FlightParams, 'alphaRad' | 'reducedMotion' | 'zoom'> =
  * 9 s, le recul montant au moins aux 3/4 de la vue d'ensemble.
  */
 export const COUNTRY_FLIGHT: CountryFlight = { minMs: 6300, maxMs: 9000, timeScale: 1 / 0.9, peakShare: 0.75 };
+
+/**
+ * Pendant la question, le joueur peut reculer au pincement pour situer le pays (décision du 04/12, après l'essai du 30/11) :
+ * dézoom seulement, 15 % au plus ; doigts levés ou réponse donnée, la vue revient au cadrage en 0,8 s.
+ */
+export const PINCH: PinchParams = { maxOut: 1.15, returnMs: 800 };

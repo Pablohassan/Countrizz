@@ -366,3 +366,81 @@ describe('vol cinématique entre pays (spec 2026-12-04)', () => {
     expect(b.flyTo(japan).durationMs).toBeGreaterThanOrEqual(6300);
   });
 });
+
+describe('dézoom au pincement pendant la question (décision du 04/12 : dézoom seulement, 15 % au plus)', () => {
+  const pinch = { maxOut: 1.15, returnMs: 800 };
+  /** Arrivé sur le Japon, question ouverte au pincement ; rend le directeur et l'altitude d'arrivée. */
+  const arrive = async () => {
+    const d = new CameraDirector({ ...opts, pinch });
+    d.update(0);
+    const t = d.flyTo(japan);
+    d.update(t.durationMs);
+    await t.arrived;
+    const h = d.update(t.durationMs + 1).altitude;
+    return { d, h, t0: t.durationMs + 1 };
+  };
+
+  it('rapprocher les doigts (f > 1) recule, au plus de 15 %', async () => {
+    const { d, h, t0 } = await arrive();
+    d.allowPinch(true);
+    d.pinch(1.1);
+    expect(d.update(t0 + 2000).altitude).toBeCloseTo(h * 1.1, 6);
+    d.pinch(10);
+    expect(d.update(t0 + 4000).altitude).toBeCloseTo(h * 1.15, 6);
+  });
+
+  it('écarter les doigts (f < 1) ne zoome jamais plus près que le cadrage du pays', async () => {
+    const { d, h, t0 } = await arrive();
+    d.allowPinch(true);
+    d.pinch(0.5);
+    expect(d.update(t0 + 2000).altitude).toBeCloseTo(h, 9);
+    d.pinch(1.1); d.update(t0 + 4000);
+    d.pinch(0.1);
+    expect(d.update(t0 + 6000).altitude).toBeCloseTo(h, 6);
+  });
+
+  it('sans question ouverte (vol, révélation) : le pincement est ignoré', async () => {
+    const { d, h, t0 } = await arrive();
+    expect(d.pinchOpen).toBe(false);
+    d.pinch(1.15);
+    expect(d.update(t0 + 2000).altitude).toBeCloseTo(h, 9);
+  });
+
+  it('doigts levés : retour au cadrage du pays en 800 ms, sans à-coup', async () => {
+    const { d, h, t0 } = await arrive();
+    d.allowPinch(true);
+    d.pinch(1.15); d.update(t0 + 2000);
+    d.releasePinch();
+    const a = d.update(t0 + 2000);
+    const mid = d.update(t0 + 2400).altitude;
+    expect(a.altitude).toBeCloseTo(h * 1.15, 6);
+    expect(mid).toBeLessThan(h * 1.15);
+    expect(mid).toBeGreaterThan(h);
+    expect(d.update(t0 + 2800).altitude).toBeCloseTo(h, 9);
+  });
+
+  it('réponse donnée : le pincement se ferme et la vue revient', async () => {
+    const { d, h, t0 } = await arrive();
+    d.allowPinch(true);
+    d.pinch(1.15); d.update(t0 + 2000);
+    d.allowPinch(false);
+    expect(d.pinchOpen).toBe(false);
+    d.update(t0 + 2000);
+    expect(d.update(t0 + 2800).altitude).toBeCloseTo(h, 9);
+  });
+
+  it('un vol parti en plein dézoom repart de la vue affichée, sans saut', async () => {
+    const { d, t0 } = await arrive();
+    d.allowPinch(true);
+    d.pinch(1.15);
+    const vue = d.update(t0 + 2000).altitude;
+    d.flyTo(france);
+    expect(d.update(t0 + 2000).altitude).toBeCloseTo(vue, 6);
+  });
+
+  it('sans réglage de pincement : jamais ouvert', () => {
+    const d = new CameraDirector(opts);
+    d.allowPinch(true);
+    expect(d.pinchOpen).toBe(false);
+  });
+});

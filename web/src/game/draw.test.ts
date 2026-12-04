@@ -33,6 +33,32 @@ describe('difficulté : leurres proches selon la série (décision du 04/12)', (
   });
 });
 
+describe('frontaliers d’abord (retour de l’utilisateur, 04/12 : « je ne vois pas forcément des pays frontaliers »)', () => {
+  it('5 000 graines : autant de frontaliers terrestres que de proches voulus, tant que le pays en a (libellés distincts)', () => {
+    let vus = 0;
+    for (let seed = 1; seed <= 5000; seed++) {
+      const { mode, lang, qs } = play(seed, 12);
+      for (const { q, streak } of qs) {
+        const t = by.get(q.cca3)!;
+        const voisins = new Set(t.neighbors.filter((n) => by.has(n) && labelOf(by.get(n)!, mode, lang) !== labelOf(t, mode, lang)).map((n) => labelOf(by.get(n)!, mode, lang)));
+        const attendus = Math.min(prochesPour(streak), voisins.size);
+        const frontaliers = q.options.filter((o) => o !== q.cca3 && t.neighbors.includes(o)).length;
+        expect(frontaliers, `${t.cca3}, série ${streak}`).toBeGreaterThanOrEqual(attendus);
+        vus++;
+      }
+    }
+    expect(vus).toBe(60000);
+  });
+
+  it('le Canada a toujours les États-Unis parmi ses réponses', () => {
+    for (let seed = 1; seed <= 200; seed++) {
+      const q = drawQuestion(all, [], 1, 'country', 'fr', createRng(seed), { first: new Set(['CAN']) })!;
+      expect(q.cca3).toBe('CAN');
+      expect(q.options).toContain('USA');
+    }
+  });
+});
+
 describe('trop près du précédent', () => {
   it('voisin, même sous-région ou moins de 1 500 km entre les centres', () => {
     expect(TROP_PRES_KM).toBe(1500);

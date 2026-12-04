@@ -58,6 +58,13 @@ export interface CountryRecord {
   region: string;
   subregion: string;
   neighbors: string[];
+  /**
+   * Pays « proches » (spec 2026-12-04 §3) : tous les voisins terrestres, puis les plus proches par la distance entre
+   * contours du corps principal, 4 au moins, triés par distance (`npm run geodata:proches`).
+   */
+  near: string[];
+  /** Habitants (Banque mondiale 2024, `scripts/geodata/data-src/population.json`). */
+  population: number;
   areaKm2: number;
   cap: Cap;
   /** Pôle d'inaccessibilité du plus grand polygone du corps principal. */

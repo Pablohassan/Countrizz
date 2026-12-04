@@ -18,6 +18,8 @@
     "geodata:fetch": "tsx scripts/geodata/fetch-sources.ts",
     "geodata:capitals": "tsx scripts/geodata/fetch-capitals.ts",
     "geodata": "tsx scripts/geodata/build.ts",
+    "geodata:proches": "tsx scripts/geodata/proches.ts",
+    "geodata:population": "tsx scripts/geodata/fetch-population.ts",
     "textures:fetch": "tsx scripts/textures/fetch-textures.ts",
     "textures": "tsx scripts/textures/build-textures.ts",
     "e2e": "playwright test",

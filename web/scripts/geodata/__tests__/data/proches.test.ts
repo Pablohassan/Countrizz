@@ -1,0 +1,32 @@
+import { describe, expect, it } from 'vitest';
+import { byCca3, loadCountries } from './helpers';
+
+const all = loadCountries();
+const codes = new Set(all.map((c) => c.cca3));
+
+describe('countries.json : proches et population (spec 2026-12-04)', () => {
+  it('4 proches au moins, tous jouables, distincts, voisins terrestres en tête', () => {
+    for (const c of all) {
+      expect(c.near.length, c.cca3).toBeGreaterThanOrEqual(4);
+      expect(new Set(c.near).size, c.cca3).toBe(c.near.length);
+      expect(c.near, c.cca3).not.toContain(c.cca3);
+      for (const n of c.near) expect(codes.has(n), `${c.cca3} → ${n}`).toBe(true);
+      expect([...c.near.slice(0, c.neighbors.length)].sort(), c.cca3).toEqual([...c.neighbors].sort());
+    }
+  });
+
+  it('les îles ont leurs voisins par la mer (distance entre contours, corps principal)', () => {
+    expect(byCca3(all, 'TWN').near).toContain('CHN');
+    expect(byCca3(all, 'JPN').near.slice(0, 4)).toEqual(expect.arrayContaining(['KOR', 'PRK']));
+    expect(byCca3(all, 'CUB').near).toContain('BHS');
+    expect(byCca3(all, 'MLT').near.slice(0, 2)).toEqual(expect.arrayContaining(['ITA', 'TUN']));
+    expect(byCca3(all, 'MDG').near).not.toContain('FRA');
+  });
+
+  it('population positive, ordre de grandeur juste', () => {
+    for (const c of all) expect(c.population, c.cca3).toBeGreaterThan(0);
+    expect(byCca3(all, 'VAT').population).toBeLessThan(2000);
+    expect(byCca3(all, 'CHN').population).toBeGreaterThan(1e9);
+    expect(byCca3(all, 'FRA').population).toBeGreaterThan(6e7);
+  });
+});

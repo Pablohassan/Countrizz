@@ -13,6 +13,7 @@ import { areaKm2, forD3, polygonsOf } from './lib/geometry';
 import { readJson, writeBytes, writeJson } from './lib/io';
 import { joinNaturalEarth, neCode, type NeProps, type Overrides } from './lib/join';
 import { mainBody } from './lib/mainBody';
+import { completerPays } from './lib/proches';
 import { nameOf } from './lib/names';
 import { applyDisputed, type DisputedProps } from './lib/disputed';
 import { chooseOutline } from './lib/outline';
@@ -57,7 +58,7 @@ function main(): void {
 
   const previousPath = path.join(OUT_DIR, 'countries.json');
   const previous = existsSync(previousPath) ? readJson<CountryRecord[]>(previousPath) : null;
-  const records: CountryRecord[] = [];
+  const fiches: Omit<CountryRecord, 'near' | 'population'>[] = [];
   const rows: ReportRow[] = [];
   const gbCredits: { cca3: string; license: string; source: string; year: string }[] = [];
 
@@ -102,7 +103,7 @@ function main(): void {
     mkdirSync(path.join(OUT_DIR, 'flags'), { recursive: true });
     copyFileSync(path.join(CACHE_DIR, 'flags', `${lower}.svg`), path.join(OUT_DIR, 'flags', `${lower}.svg`));
 
-    records.push({
+    fiches.push({
       id: index + 1,
       cca3: c.cca3,
       cca2: c.cca2,
@@ -123,13 +124,17 @@ function main(): void {
       patch: { sdf: `patches/sdf/${lower}.png`, size: PATCH.size, center: cap.center, extentRad: frame.extentRad, rangeTexels: PATCH.rangeTexels },
     });
     rows.push({
-      cca3: c.cca3, name: records.at(-1)!.name.fr, source: outline.source, license: outline.license,
+      cca3: c.cca3, name: fiches.at(-1)!.name.fr, source: outline.source, license: outline.license,
       areaKm2: area, refAreaKm2: c.area, capRadiusDeg: cap.radiusDeg, excluded: body.excluded.length,
       centerInside: geoContains(outline.geometry, cap.center), insidePixels, beaconClearanceKm: clearanceKm, texelKm,
       ...(outline.note || offKm > 0 ? { note: [outline.note, offKm > 0 ? `capitale à ${offKm.toFixed(1)} km du contour` : ''].filter(Boolean).join(' ; ') } : {}),
     });
     process.stdout.write(`\r${index + 1}/${playable.length} ${c.cca3}   `);
   }
+
+  // proches (voisins puis plus proches par la mer) et population : spec 2026-12-04, même calcul que `npm run geodata:proches`
+  const population = readJson<{ valeurs: Record<string, number> }>(path.join(DATA_SRC_DIR, 'population.json')).valeurs;
+  const records: CountryRecord[] = completerPays(fiches, new Map([...join.byCountry].map(([k, g]) => [k, polygonsOf(g)] as const)), population);
 
   // Minifié : l'indentation de writeJson presque doublerait ce fichier (des centaines de milliers de coordonnées).
   writeFileSync(path.join(OUT_DIR, 'borders.json'), JSON.stringify(overviewBorders(topo, BORDERS_KEEP)));

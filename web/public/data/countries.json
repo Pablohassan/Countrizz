@@ -33,6 +33,15 @@
    "TKM",
    "UZB"
   ],
+  "near": [
+   "CHN",
+   "IRN",
+   "TJK",
+   "TKM",
+   "UZB",
+   "PAK"
+  ],
+  "population": 42647492,
   "areaKm2": 642392.96,
   "cap": {
    "center": [
@@ -91,6 +100,13 @@
    "NAM",
    "ZMB"
   ],
+  "near": [
+   "COD",
+   "COG",
+   "NAM",
+   "ZMB"
+  ],
+  "population": 37885849,
   "areaKm2": 1249441.54,
   "cap": {
    "center": [
@@ -149,6 +165,13 @@
    "MNE",
    "UNK"
   ],
+  "near": [
+   "GRC",
+   "MKD",
+   "MNE",
+   "UNK"
+  ],
+  "population": 2377128,
   "areaKm2": 28745.93,
   "cap": {
    "center": [
@@ -205,6 +228,13 @@
    "ESP",
    "FRA"
   ],
+  "near": [
+   "ESP",
+   "FRA",
+   "ITA",
+   "MCO"
+  ],
+  "population": 81938,
   "areaKm2": 469.4,
   "cap": {
    "center": [
@@ -261,6 +291,13 @@
    "OMN",
    "SAU"
   ],
+  "near": [
+   "OMN",
+   "SAU",
+   "QAT",
+   "IRN"
+  ],
+  "population": 10986400,
   "areaKm2": 71246.88,
   "cap": {
    "center": [
@@ -320,6 +357,14 @@
    "PRY",
    "URY"
   ],
+  "near": [
+   "CHL",
+   "URY",
+   "PRY",
+   "BRA",
+   "BOL"
+  ],
+  "population": 45696159,
   "areaKm2": 2783122.31,
   "cap": {
    "center": [
@@ -378,6 +423,13 @@
    "IRN",
    "TUR"
   ],
+  "near": [
+   "AZE",
+   "GEO",
+   "IRN",
+   "TUR"
+  ],
+  "population": 3033500,
   "areaKm2": 29241.27,
   "cap": {
    "center": [
@@ -431,6 +483,13 @@
   "region": "Americas",
   "subregion": "Caribbean",
   "neighbors": [],
+  "near": [
+   "KNA",
+   "DMA",
+   "LCA",
+   "VCT"
+  ],
+  "population": 93772,
   "areaKm2": 422.75,
   "cap": {
    "center": [
@@ -484,6 +543,13 @@
   "region": "Oceania",
   "subregion": "Australia and New Zealand",
   "neighbors": [],
+  "near": [
+   "PNG",
+   "IDN",
+   "TLS",
+   "SLB"
+  ],
+  "population": 27194286,
   "areaKm2": 7706043.86,
   "cap": {
    "center": [
@@ -546,6 +612,17 @@
    "SVK",
    "SVN"
   ],
+  "near": [
+   "CHE",
+   "CZE",
+   "DEU",
+   "ITA",
+   "LIE",
+   "SVK",
+   "SVN",
+   "HUN"
+  ],
+  "population": 9177982,
   "areaKm2": 83755.92,
   "cap": {
    "center": [
@@ -605,6 +682,14 @@
    "RUS",
    "TUR"
   ],
+  "near": [
+   "ARM",
+   "GEO",
+   "IRN",
+   "RUS",
+   "TUR"
+  ],
+  "population": 10202830,
   "areaKm2": 86152.88,
   "cap": {
    "center": [
@@ -662,6 +747,13 @@
    "RWA",
    "TZA"
   ],
+  "near": [
+   "COD",
+   "RWA",
+   "TZA",
+   "UGA"
+  ],
+  "population": 14047786,
   "areaKm2": 25158.98,
   "cap": {
    "center": [
@@ -720,6 +812,13 @@
    "LUX",
    "NLD"
   ],
+  "near": [
+   "FRA",
+   "LUX",
+   "NLD",
+   "DEU"
+  ],
+  "population": 11858610,
   "areaKm2": 30561.03,
   "cap": {
    "center": [
@@ -779,6 +878,13 @@
    "NGA",
    "TGO"
   ],
+  "near": [
+   "BFA",
+   "NER",
+   "NGA",
+   "TGO"
+  ],
+  "population": 14462724,
   "areaKm2": 116589.9,
   "cap": {
    "center": [
@@ -839,6 +945,15 @@
    "NER",
    "TGO"
   ],
+  "near": [
+   "BEN",
+   "CIV",
+   "GHA",
+   "MLI",
+   "NER",
+   "TGO"
+  ],
+  "population": 23548781,
   "areaKm2": 273827.33,
   "cap": {
    "center": [
@@ -895,6 +1010,13 @@
    "IND",
    "MMR"
   ],
+  "near": [
+   "IND",
+   "MMR",
+   "NPL",
+   "BTN"
+  ],
+  "population": 173562364,
   "areaKm2": 137217.42,
   "cap": {
    "center": [
@@ -954,6 +1076,14 @@
    "SRB",
    "TUR"
   ],
+  "near": [
+   "GRC",
+   "MKD",
+   "TUR",
+   "SRB",
+   "ROU"
+  ],
+  "population": 6441421,
   "areaKm2": 112569.07,
   "cap": {
    "center": [
@@ -1007,6 +1137,13 @@
   "region": "Asia",
   "subregion": "Western Asia",
   "neighbors": [],
+  "near": [
+   "QAT",
+   "SAU",
+   "ARE",
+   "IRN"
+  ],
+  "population": 1588670,
   "areaKm2": 762.87,
   "cap": {
    "center": [
@@ -1060,6 +1197,13 @@
   "region": "Americas",
   "subregion": "Caribbean",
   "neighbors": [],
+  "near": [
+   "CUB",
+   "USA",
+   "HTI",
+   "DOM"
+  ],
+  "population": 401283,
   "areaKm2": 12620.7,
   "cap": {
    "center": [
@@ -1117,6 +1261,13 @@
    "MNE",
    "SRB"
   ],
+  "near": [
+   "HRV",
+   "MNE",
+   "SRB",
+   "SVN"
+  ],
+  "population": 3164253,
   "areaKm2": 51721.46,
   "cap": {
    "center": [
@@ -1176,6 +1327,14 @@
    "RUS",
    "UKR"
   ],
+  "near": [
+   "LTU",
+   "LVA",
+   "POL",
+   "RUS",
+   "UKR"
+  ],
+  "population": 9132629,
   "areaKm2": 206631.82,
   "cap": {
    "center": [
@@ -1232,6 +1391,13 @@
    "GTM",
    "MEX"
   ],
+  "near": [
+   "GTM",
+   "MEX",
+   "HND",
+   "SLV"
+  ],
+  "population": 417072,
   "areaKm2": 21970.84,
   "cap": {
    "center": [
@@ -1292,6 +1458,14 @@
    "PER",
    "PRY"
   ],
+  "near": [
+   "CHL",
+   "PER",
+   "PRY",
+   "BRA",
+   "ARG"
+  ],
+  "population": 12413315,
   "areaKm2": 1090456.9,
   "cap": {
    "center": [
@@ -1355,6 +1529,18 @@
    "URY",
    "VEN"
   ],
+  "near": [
+   "COL",
+   "GUY",
+   "PRY",
+   "SUR",
+   "URY",
+   "BOL",
+   "ARG",
+   "PER",
+   "VEN"
+  ],
+  "population": 211998573,
   "areaKm2": 8504960.99,
   "cap": {
    "center": [
@@ -1408,6 +1594,13 @@
   "region": "Americas",
   "subregion": "Caribbean",
   "neighbors": [],
+  "near": [
+   "LCA",
+   "VCT",
+   "GRD",
+   "TTO"
+  ],
+  "population": 282467,
   "areaKm2": 434.23,
   "cap": {
    "center": [
@@ -1463,6 +1656,13 @@
   "neighbors": [
    "MYS"
   ],
+  "near": [
+   "MYS",
+   "IDN",
+   "PHL",
+   "VNM"
+  ],
+  "population": 462721,
   "areaKm2": 6085.69,
   "cap": {
    "center": [
@@ -1519,6 +1719,13 @@
    "CHN",
    "IND"
   ],
+  "near": [
+   "CHN",
+   "IND",
+   "BGD",
+   "NPL"
+  ],
+  "population": 791524,
   "areaKm2": 40396.56,
   "cap": {
    "center": [
@@ -1577,6 +1784,13 @@
    "ZMB",
    "ZWE"
   ],
+  "near": [
+   "NAM",
+   "ZAF",
+   "ZWE",
+   "ZMB"
+  ],
+  "population": 2521139,
   "areaKm2": 580514.85,
   "cap": {
    "center": [
@@ -1637,6 +1851,15 @@
    "SSD",
    "TCD"
   ],
+  "near": [
+   "CMR",
+   "COD",
+   "COG",
+   "SDN",
+   "SSD",
+   "TCD"
+  ],
+  "population": 5330690,
   "areaKm2": 620644.41,
   "cap": {
    "center": [
@@ -1692,6 +1915,13 @@
   "neighbors": [
    "USA"
   ],
+  "near": [
+   "USA",
+   "NOR",
+   "RUS",
+   "ISL"
+  ],
+  "population": 41262329,
   "areaKm2": 9894500.88,
   "cap": {
    "center": [
@@ -1751,6 +1981,14 @@
    "ITA",
    "LIE"
   ],
+  "near": [
+   "AUT",
+   "FRA",
+   "ITA",
+   "LIE",
+   "DEU"
+  ],
+  "population": 9005582,
   "areaKm2": 41326.31,
   "cap": {
    "center": [
@@ -1808,6 +2046,13 @@
    "BOL",
    "PER"
   ],
+  "near": [
+   "ARG",
+   "BOL",
+   "PER",
+   "PRY"
+  ],
+  "population": 19764771,
   "areaKm2": 736362.22,
   "cap": {
    "center": [
@@ -1876,6 +2121,23 @@
    "TJK",
    "VNM"
   ],
+  "near": [
+   "AFG",
+   "BTN",
+   "LAO",
+   "PRK",
+   "RUS",
+   "TJK",
+   "VNM",
+   "IND",
+   "KAZ",
+   "NPL",
+   "MNG",
+   "KGZ",
+   "MMR",
+   "PAK"
+  ],
+  "population": 1408975000,
   "areaKm2": 9337124.02,
   "cap": {
    "center": [
@@ -1935,6 +2197,14 @@
    "LBR",
    "MLI"
   ],
+  "near": [
+   "BFA",
+   "GHA",
+   "GIN",
+   "LBR",
+   "MLI"
+  ],
+  "population": 31934230,
   "areaKm2": 322038.47,
   "cap": {
    "center": [
@@ -1995,6 +2265,15 @@
    "NGA",
    "TCD"
   ],
+  "near": [
+   "CAF",
+   "GAB",
+   "GNQ",
+   "NGA",
+   "COG",
+   "TCD"
+  ],
+  "population": 29123744,
   "areaKm2": 466331.97,
   "cap": {
    "center": [
@@ -2058,6 +2337,18 @@
    "UGA",
    "ZMB"
   ],
+  "near": [
+   "AGO",
+   "BDI",
+   "CAF",
+   "COG",
+   "RWA",
+   "SSD",
+   "TZA",
+   "UGA",
+   "ZMB"
+  ],
+  "population": 109276265,
   "areaKm2": 2335422.65,
   "cap": {
    "center": [
@@ -2117,6 +2408,14 @@
    "COD",
    "GAB"
   ],
+  "near": [
+   "AGO",
+   "CAF",
+   "COD",
+   "GAB",
+   "CMR"
+  ],
+  "population": 6332961,
   "areaKm2": 346428.75,
   "cap": {
    "center": [
@@ -2176,6 +2475,14 @@
    "PER",
    "VEN"
   ],
+  "near": [
+   "BRA",
+   "ECU",
+   "PAN",
+   "PER",
+   "VEN"
+  ],
+  "population": 52886363,
   "areaKm2": 1140094.89,
   "cap": {
    "center": [
@@ -2229,6 +2536,13 @@
   "region": "Africa",
   "subregion": "Eastern Africa",
   "neighbors": [],
+  "near": [
+   "MOZ",
+   "TZA",
+   "SYC",
+   "MDG"
+  ],
+  "population": 866628,
   "areaKm2": 1655.61,
   "cap": {
    "center": [
@@ -2282,6 +2596,13 @@
   "region": "Africa",
   "subregion": "Western Africa",
   "neighbors": [],
+  "near": [
+   "SEN",
+   "MRT",
+   "GMB",
+   "GNB"
+  ],
+  "population": 524877,
   "areaKm2": 4074.56,
   "cap": {
    "center": [
@@ -2338,6 +2659,13 @@
    "NIC",
    "PAN"
   ],
+  "near": [
+   "NIC",
+   "PAN",
+   "HND",
+   "SLV"
+  ],
+  "population": 5129910,
   "areaKm2": 51360.18,
   "cap": {
    "center": [
@@ -2391,6 +2719,13 @@
   "region": "Americas",
   "subregion": "Caribbean",
   "neighbors": [],
+  "near": [
+   "BHS",
+   "HTI",
+   "JAM",
+   "USA"
+  ],
+  "population": 10979783,
   "areaKm2": 110221.92,
   "cap": {
    "center": [
@@ -2444,6 +2779,13 @@
   "region": "Europe",
   "subregion": "Southern Europe",
   "neighbors": [],
+  "near": [
+   "TUR",
+   "SYR",
+   "LBN",
+   "ISR"
+  ],
+  "population": 1358282,
   "areaKm2": 8982.85,
   "cap": {
    "center": [
@@ -2502,6 +2844,13 @@
    "POL",
    "SVK"
   ],
+  "near": [
+   "AUT",
+   "DEU",
+   "POL",
+   "SVK"
+  ],
+  "population": 10905028,
   "areaKm2": 78497.15,
   "cap": {
    "center": [
@@ -2565,6 +2914,18 @@
    "NLD",
    "POL"
   ],
+  "near": [
+   "AUT",
+   "CZE",
+   "FRA",
+   "LUX",
+   "POL",
+   "CHE",
+   "BEL",
+   "NLD",
+   "DNK"
+  ],
+  "population": 83516593,
   "areaKm2": 356379.05,
   "cap": {
    "center": [
@@ -2622,6 +2983,13 @@
    "ETH",
    "SOM"
   ],
+  "near": [
+   "ERI",
+   "ETH",
+   "SOM",
+   "YEM"
+  ],
+  "population": 1168722,
   "areaKm2": 21933.52,
   "cap": {
    "center": [
@@ -2675,6 +3043,13 @@
   "region": "Americas",
   "subregion": "Caribbean",
   "neighbors": [],
+  "near": [
+   "LCA",
+   "ATG",
+   "KNA",
+   "VCT"
+  ],
+  "population": 66205,
   "areaKm2": 754.94,
   "cap": {
    "center": [
@@ -2730,6 +3105,13 @@
   "neighbors": [
    "DEU"
   ],
+  "near": [
+   "DEU",
+   "SWE",
+   "POL",
+   "NOR"
+  ],
+  "population": 5976992,
   "areaKm2": 42693.69,
   "cap": {
    "center": [
@@ -2785,6 +3167,13 @@
   "neighbors": [
    "HTI"
   ],
+  "near": [
+   "HTI",
+   "BHS",
+   "CUB",
+   "JAM"
+  ],
+  "population": 11427557,
   "areaKm2": 48240.16,
   "cap": {
    "center": [
@@ -2845,6 +3234,15 @@
    "NER",
    "TUN"
   ],
+  "near": [
+   "MAR",
+   "MLI",
+   "MRT",
+   "NER",
+   "TUN",
+   "LBY"
+  ],
+  "population": 46814308,
   "areaKm2": 2312301.92,
   "cap": {
    "center": [
@@ -2901,6 +3299,13 @@
    "COL",
    "PER"
   ],
+  "near": [
+   "COL",
+   "PER",
+   "BRA",
+   "PAN"
+  ],
+  "population": 18135478,
   "areaKm2": 256155.28,
   "cap": {
    "center": [
@@ -2959,6 +3364,13 @@
    "PSE",
    "SDN"
   ],
+  "near": [
+   "ISR",
+   "LBY",
+   "PSE",
+   "SDN"
+  ],
+  "population": 116538258,
   "areaKm2": 1002870.07,
   "cap": {
    "center": [
@@ -3016,6 +3428,13 @@
    "ETH",
    "SDN"
   ],
+  "near": [
+   "DJI",
+   "SDN",
+   "ETH",
+   "YEM"
+  ],
+  "population": 3535603,
   "areaKm2": 122971.92,
   "cap": {
    "center": [
@@ -3074,6 +3493,13 @@
    "MAR",
    "PRT"
   ],
+  "near": [
+   "AND",
+   "FRA",
+   "MAR",
+   "PRT"
+  ],
+  "population": 48848840,
   "areaKm2": 506327.39,
   "cap": {
    "center": [
@@ -3130,6 +3556,13 @@
    "LVA",
    "RUS"
   ],
+  "near": [
+   "LVA",
+   "RUS",
+   "FIN",
+   "SWE"
+  ],
+  "population": 1372341,
   "areaKm2": 43248.34,
   "cap": {
    "center": [
@@ -3190,6 +3623,15 @@
    "SOM",
    "SSD"
   ],
+  "near": [
+   "DJI",
+   "KEN",
+   "SDN",
+   "SOM",
+   "SSD",
+   "ERI"
+  ],
+  "population": 132059767,
   "areaKm2": 1132067.54,
   "cap": {
    "center": [
@@ -3247,6 +3689,13 @@
    "RUS",
    "SWE"
   ],
+  "near": [
+   "NOR",
+   "SWE",
+   "RUS",
+   "EST"
+  ],
+  "population": 5619911,
   "areaKm2": 330937.5,
   "cap": {
    "center": [
@@ -3300,6 +3749,13 @@
   "region": "Oceania",
   "subregion": "Melanesia",
   "neighbors": [],
+  "near": [
+   "TON",
+   "TUV",
+   "WSM",
+   "VUT"
+  ],
+  "population": 928784,
   "areaKm2": 18668.56,
   "cap": {
    "center": [
@@ -3362,6 +3818,17 @@
    "LUX",
    "MCO"
   ],
+  "near": [
+   "AND",
+   "BEL",
+   "CHE",
+   "DEU",
+   "ESP",
+   "LUX",
+   "MCO",
+   "ITA"
+  ],
+  "population": 68551653,
   "areaKm2": 635743.97,
   "cap": {
    "center": [
@@ -3415,6 +3882,13 @@
   "region": "Oceania",
   "subregion": "Micronesia",
   "neighbors": [],
+  "near": [
+   "PLW",
+   "PNG",
+   "MHL",
+   "NRU"
+  ],
+  "population": 113160,
   "areaKm2": 690.91,
   "cap": {
    "center": [
@@ -3472,6 +3946,13 @@
    "COG",
    "GNQ"
   ],
+  "near": [
+   "CMR",
+   "GNQ",
+   "COG",
+   "AGO"
+  ],
+  "population": 2538952,
   "areaKm2": 261133.52,
   "cap": {
    "center": [
@@ -3527,6 +4008,13 @@
   "neighbors": [
    "IRL"
   ],
+  "near": [
+   "IRL",
+   "FRA",
+   "BEL",
+   "NLD"
+  ],
+  "population": 69281000,
   "areaKm2": 242737.45,
   "cap": {
    "center": [
@@ -3585,6 +4073,13 @@
    "RUS",
    "TUR"
   ],
+  "near": [
+   "ARM",
+   "AZE",
+   "TUR",
+   "RUS"
+  ],
+  "population": 3812518,
   "areaKm2": 69462.18,
   "cap": {
    "center": [
@@ -3642,6 +4137,13 @@
    "CIV",
    "TGO"
   ],
+  "near": [
+   "BFA",
+   "CIV",
+   "TGO",
+   "BEN"
+  ],
+  "population": 34427414,
   "areaKm2": 239676.43,
   "cap": {
    "center": [
@@ -3702,6 +4204,15 @@
    "SEN",
    "SLE"
   ],
+  "near": [
+   "CIV",
+   "GNB",
+   "LBR",
+   "SEN",
+   "SLE",
+   "MLI"
+  ],
+  "population": 14754785,
   "areaKm2": 245290.03,
   "cap": {
    "center": [
@@ -3757,6 +4268,13 @@
   "neighbors": [
    "SEN"
   ],
+  "near": [
+   "SEN",
+   "GNB",
+   "GIN",
+   "MLI"
+  ],
+  "population": 2759988,
   "areaKm2": 10607.92,
   "cap": {
    "center": [
@@ -3813,6 +4331,13 @@
    "GIN",
    "SEN"
   ],
+  "near": [
+   "GIN",
+   "SEN",
+   "GMB",
+   "MLI"
+  ],
+  "population": 2201352,
   "areaKm2": 35408.19,
   "cap": {
    "center": [
@@ -3870,6 +4395,13 @@
    "CMR",
    "GAB"
   ],
+  "near": [
+   "CMR",
+   "GAB",
+   "COG",
+   "STP"
+  ],
+  "population": 1892516,
   "areaKm2": 27153.55,
   "cap": {
    "center": [
@@ -3928,6 +4460,13 @@
    "MKD",
    "TUR"
   ],
+  "near": [
+   "ALB",
+   "BGR",
+   "MKD",
+   "TUR"
+  ],
+  "population": 10405134,
   "areaKm2": 131243.85,
   "cap": {
    "center": [
@@ -3981,6 +4520,13 @@
   "region": "Americas",
   "subregion": "Caribbean",
   "neighbors": [],
+  "near": [
+   "VCT",
+   "TTO",
+   "LCA",
+   "VEN"
+  ],
+  "population": 117207,
   "areaKm2": 351.51,
   "cap": {
    "center": [
@@ -4039,6 +4585,13 @@
    "MEX",
    "SLV"
   ],
+  "near": [
+   "BLZ",
+   "HND",
+   "MEX",
+   "SLV"
+  ],
+  "population": 18406359,
   "areaKm2": 109192.47,
   "cap": {
    "center": [
@@ -4096,6 +4649,13 @@
    "SUR",
    "VEN"
   ],
+  "near": [
+   "BRA",
+   "SUR",
+   "VEN",
+   "TTO"
+  ],
+  "population": 831087,
   "areaKm2": 212139.47,
   "cap": {
    "center": [
@@ -4153,6 +4713,13 @@
    "NIC",
    "SLV"
   ],
+  "near": [
+   "GTM",
+   "NIC",
+   "SLV",
+   "BLZ"
+  ],
+  "population": 10825703,
   "areaKm2": 112641.8,
   "cap": {
    "center": [
@@ -4212,6 +4779,14 @@
    "SRB",
    "SVN"
   ],
+  "near": [
+   "BIH",
+   "MNE",
+   "SVN",
+   "HUN",
+   "SRB"
+  ],
+  "population": 3866200,
   "areaKm2": 54899.58,
   "cap": {
    "center": [
@@ -4267,6 +4842,13 @@
   "neighbors": [
    "DOM"
   ],
+  "near": [
+   "DOM",
+   "CUB",
+   "BHS",
+   "JAM"
+  ],
+  "population": 11772557,
   "areaKm2": 27002.57,
   "cap": {
    "center": [
@@ -4328,6 +4910,16 @@
    "SVN",
    "UKR"
   ],
+  "near": [
+   "ROU",
+   "SRB",
+   "SVK",
+   "SVN",
+   "UKR",
+   "HRV",
+   "AUT"
+  ],
+  "population": 9562065,
   "areaKm2": 92946.86,
   "cap": {
    "center": [
@@ -4385,6 +4977,13 @@
    "PNG",
    "TLS"
   ],
+  "near": [
+   "TLS",
+   "MYS",
+   "PNG",
+   "SGP"
+  ],
+  "population": 283487931,
   "areaKm2": 1888147.57,
   "cap": {
    "center": [
@@ -4445,6 +5044,15 @@
    "NPL",
    "PAK"
   ],
+  "near": [
+   "BGD",
+   "BTN",
+   "MMR",
+   "NPL",
+   "PAK",
+   "CHN"
+  ],
+  "population": 1450935791,
   "areaKm2": 3051472.32,
   "cap": {
    "center": [
@@ -4500,6 +5108,13 @@
   "neighbors": [
    "GBR"
   ],
+  "near": [
+   "GBR",
+   "FRA",
+   "BEL",
+   "NLD"
+  ],
+  "population": 5395790,
   "areaKm2": 69160,
   "cap": {
    "center": [
@@ -4561,6 +5176,16 @@
    "TKM",
    "TUR"
   ],
+  "near": [
+   "AFG",
+   "ARM",
+   "AZE",
+   "IRQ",
+   "PAK",
+   "TKM",
+   "TUR"
+  ],
+  "population": 91567738,
   "areaKm2": 1623489.09,
   "cap": {
    "center": [
@@ -4621,6 +5246,15 @@
    "SYR",
    "TUR"
   ],
+  "near": [
+   "IRN",
+   "JOR",
+   "KWT",
+   "SAU",
+   "SYR",
+   "TUR"
+  ],
+  "population": 46042015,
   "areaKm2": 437585.53,
   "cap": {
    "center": [
@@ -4674,6 +5308,13 @@
   "region": "Europe",
   "subregion": "Northern Europe",
   "neighbors": [],
+  "near": [
+   "NOR",
+   "GBR",
+   "IRL",
+   "SWE"
+  ],
+  "population": 386506,
   "areaKm2": 101722.38,
   "cap": {
    "center": [
@@ -4733,6 +5374,14 @@
    "PSE",
    "SYR"
   ],
+  "near": [
+   "EGY",
+   "JOR",
+   "LBN",
+   "PSE",
+   "SYR"
+  ],
+  "population": 10002200,
   "areaKm2": 20855.04,
   "cap": {
    "center": [
@@ -4793,6 +5442,15 @@
    "SVN",
    "VAT"
   ],
+  "near": [
+   "AUT",
+   "CHE",
+   "SVN",
+   "FRA",
+   "SMR",
+   "VAT"
+  ],
+  "population": 58952704,
   "areaKm2": 300678.56,
   "cap": {
    "center": [
@@ -4846,6 +5504,13 @@
   "region": "Americas",
   "subregion": "Caribbean",
   "neighbors": [],
+  "near": [
+   "CUB",
+   "HTI",
+   "BHS",
+   "DOM"
+  ],
+  "population": 2839175,
   "areaKm2": 11090.89,
   "cap": {
    "center": [
@@ -4905,6 +5570,14 @@
    "SAU",
    "SYR"
   ],
+  "near": [
+   "IRQ",
+   "ISR",
+   "PSE",
+   "SAU",
+   "SYR"
+  ],
+  "population": 11552876,
   "areaKm2": 88940.95,
   "cap": {
    "center": [
@@ -4958,6 +5631,13 @@
   "region": "Asia",
   "subregion": "Eastern Asia",
   "neighbors": [],
+  "near": [
+   "RUS",
+   "KOR",
+   "PRK",
+   "CHN"
+  ],
+  "population": 123975371,
   "areaKm2": 373333.07,
   "cap": {
    "center": [
@@ -5017,6 +5697,14 @@
    "TKM",
    "UZB"
   ],
+  "near": [
+   "KGZ",
+   "UZB",
+   "CHN",
+   "RUS",
+   "TKM"
+  ],
+  "population": 20592571,
   "areaKm2": 2712839.71,
   "cap": {
    "center": [
@@ -5076,6 +5764,14 @@
    "TZA",
    "UGA"
   ],
+  "near": [
+   "ETH",
+   "TZA",
+   "UGA",
+   "SSD",
+   "SOM"
+  ],
+  "population": 56432944,
   "areaKm2": 588320.24,
   "cap": {
    "center": [
@@ -5134,6 +5830,13 @@
    "TJK",
    "UZB"
   ],
+  "near": [
+   "KAZ",
+   "TJK",
+   "UZB",
+   "CHN"
+  ],
+  "population": 7221868,
   "areaKm2": 198713.03,
   "cap": {
    "center": [
@@ -5191,6 +5894,13 @@
    "THA",
    "VNM"
   ],
+  "near": [
+   "LAO",
+   "THA",
+   "VNM",
+   "MMR"
+  ],
+  "population": 17638801,
   "areaKm2": 181754.11,
   "cap": {
    "center": [
@@ -5244,6 +5954,13 @@
   "region": "Oceania",
   "subregion": "Micronesia",
   "neighbors": [],
+  "near": [
+   "NRU",
+   "MHL",
+   "TUV",
+   "FSM"
+  ],
+  "population": 134518,
   "areaKm2": 891.79,
   "cap": {
    "center": [
@@ -5297,6 +6014,13 @@
   "region": "Americas",
   "subregion": "Caribbean",
   "neighbors": [],
+  "near": [
+   "ATG",
+   "DMA",
+   "LCA",
+   "VCT"
+  ],
+  "population": 46843,
   "areaKm2": 263.58,
   "cap": {
    "center": [
@@ -5352,6 +6076,13 @@
   "neighbors": [
    "PRK"
   ],
+  "near": [
+   "PRK",
+   "JPN",
+   "CHN",
+   "RUS"
+  ],
+  "population": 51751065,
   "areaKm2": 98521.56,
   "cap": {
    "center": [
@@ -5408,6 +6139,13 @@
    "IRQ",
    "SAU"
   ],
+  "near": [
+   "IRQ",
+   "SAU",
+   "IRN",
+   "BHR"
+  ],
+  "population": 4897263,
   "areaKm2": 17236.15,
   "cap": {
    "center": [
@@ -5467,6 +6205,14 @@
    "THA",
    "VNM"
   ],
+  "near": [
+   "CHN",
+   "KHM",
+   "THA",
+   "VNM",
+   "MMR"
+  ],
+  "population": 7769819,
   "areaKm2": 228826.99,
   "cap": {
    "center": [
@@ -5523,6 +6269,13 @@
    "ISR",
    "SYR"
   ],
+  "near": [
+   "ISR",
+   "SYR",
+   "JOR",
+   "PSE"
+  ],
+  "population": 5805962,
   "areaKm2": 10179.14,
   "cap": {
    "center": [
@@ -5580,6 +6333,13 @@
    "GIN",
    "SLE"
   ],
+  "near": [
+   "CIV",
+   "GIN",
+   "SLE",
+   "MLI"
+  ],
+  "population": 5612817,
   "areaKm2": 95709.57,
   "cap": {
    "center": [
@@ -5640,6 +6400,15 @@
    "TCD",
    "TUN"
   ],
+  "near": [
+   "EGY",
+   "NER",
+   "SDN",
+   "TCD",
+   "TUN",
+   "DZA"
+  ],
+  "population": 7381023,
   "areaKm2": 1626533.4,
   "cap": {
    "center": [
@@ -5693,6 +6462,13 @@
   "region": "Americas",
   "subregion": "Caribbean",
   "neighbors": [],
+  "near": [
+   "VCT",
+   "DMA",
+   "GRD",
+   "BRB"
+  ],
+  "population": 179744,
   "areaKm2": 612.08,
   "cap": {
    "center": [
@@ -5749,6 +6525,13 @@
    "AUT",
    "CHE"
   ],
+  "near": [
+   "AUT",
+   "CHE",
+   "DEU",
+   "ITA"
+  ],
+  "population": 40450,
   "areaKm2": 160.08,
   "cap": {
    "center": [
@@ -5806,6 +6589,13 @@
   "neighbors": [
    "IND"
   ],
+  "near": [
+   "IND",
+   "MDV",
+   "MMR",
+   "IDN"
+  ],
+  "population": 21916000,
   "areaKm2": 66573.03,
   "cap": {
    "center": [
@@ -5861,6 +6651,13 @@
   "neighbors": [
    "ZAF"
   ],
+  "near": [
+   "ZAF",
+   "SWZ",
+   "MOZ",
+   "BWA"
+  ],
+  "population": 2337423,
   "areaKm2": 30586.36,
   "cap": {
    "center": [
@@ -5919,6 +6716,13 @@
    "POL",
    "RUS"
   ],
+  "near": [
+   "BLR",
+   "LVA",
+   "POL",
+   "RUS"
+  ],
+  "population": 2888278,
   "areaKm2": 64641.7,
   "cap": {
    "center": [
@@ -5976,6 +6780,13 @@
    "DEU",
    "FRA"
   ],
+  "near": [
+   "BEL",
+   "DEU",
+   "FRA",
+   "NLD"
+  ],
+  "population": 677012,
   "areaKm2": 2584.35,
   "cap": {
    "center": [
@@ -6034,6 +6845,13 @@
    "LTU",
    "RUS"
   ],
+  "near": [
+   "BLR",
+   "EST",
+   "LTU",
+   "RUS"
+  ],
+  "population": 1866124,
   "areaKm2": 64259.13,
   "cap": {
    "center": [
@@ -6090,6 +6908,13 @@
    "DZA",
    "ESP"
   ],
+  "near": [
+   "DZA",
+   "ESP",
+   "MRT",
+   "PRT"
+  ],
+  "population": 38081173,
   "areaKm2": 414206.19,
   "cap": {
    "center": [
@@ -6145,6 +6970,13 @@
   "neighbors": [
    "FRA"
   ],
+  "near": [
+   "FRA",
+   "ITA",
+   "CHE",
+   "ESP"
+  ],
+  "population": 38631,
   "areaKm2": 2.03,
   "cap": {
    "center": [
@@ -6201,6 +7033,13 @@
    "ROU",
    "UKR"
   ],
+  "near": [
+   "ROU",
+   "UKR",
+   "BGR",
+   "RUS"
+  ],
+  "population": 2402306,
   "areaKm2": 33902.67,
   "cap": {
    "center": [
@@ -6254,6 +7093,13 @@
   "region": "Africa",
   "subregion": "Eastern Africa",
   "neighbors": [],
+  "near": [
+   "SYC",
+   "COM",
+   "MOZ",
+   "TZA"
+  ],
+  "population": 31964956,
   "areaKm2": 594755.33,
   "cap": {
    "center": [
@@ -6307,6 +7153,13 @@
   "region": "Asia",
   "subregion": "Southern Asia",
   "neighbors": [],
+  "near": [
+   "IND",
+   "LKA",
+   "PAK",
+   "SYC"
+  ],
+  "population": 527799,
   "areaKm2": 196.45,
   "cap": {
    "center": [
@@ -6364,6 +7217,13 @@
    "GTM",
    "USA"
   ],
+  "near": [
+   "BLZ",
+   "GTM",
+   "USA",
+   "HND"
+  ],
+  "population": 130861007,
   "areaKm2": 1962244.66,
   "cap": {
    "center": [
@@ -6417,6 +7277,13 @@
   "region": "Oceania",
   "subregion": "Micronesia",
   "neighbors": [],
+  "near": [
+   "KIR",
+   "FSM",
+   "NRU",
+   "TUV"
+  ],
+  "population": 37548,
   "areaKm2": 125.94,
   "cap": {
    "center": [
@@ -6476,6 +7343,14 @@
    "SRB",
    "UNK"
   ],
+  "near": [
+   "ALB",
+   "BGR",
+   "GRC",
+   "SRB",
+   "UNK"
+  ],
+  "population": 1824359,
   "areaKm2": 24923.31,
   "cap": {
    "center": [
@@ -6537,6 +7412,16 @@
    "NER",
    "SEN"
   ],
+  "near": [
+   "BFA",
+   "CIV",
+   "DZA",
+   "MRT",
+   "NER",
+   "SEN",
+   "GIN"
+  ],
+  "population": 24478595,
   "areaKm2": 1256813.45,
   "cap": {
    "center": [
@@ -6590,6 +7475,13 @@
   "region": "Europe",
   "subregion": "Southern Europe",
   "neighbors": [],
+  "near": [
+   "ITA",
+   "TUN",
+   "LBY",
+   "DZA"
+  ],
+  "population": 568847,
   "areaKm2": 320.74,
   "cap": {
    "center": [
@@ -6649,6 +7541,14 @@
    "LAO",
    "THA"
   ],
+  "near": [
+   "BGD",
+   "IND",
+   "LAO",
+   "THA",
+   "CHN"
+  ],
+  "population": 54500091,
   "areaKm2": 664957.06,
   "cap": {
    "center": [
@@ -6708,6 +7608,14 @@
    "SRB",
    "UNK"
   ],
+  "near": [
+   "ALB",
+   "BIH",
+   "HRV",
+   "SRB",
+   "UNK"
+  ],
+  "population": 623525,
   "areaKm2": 13862.38,
   "cap": {
    "center": [
@@ -6764,6 +7672,13 @@
    "CHN",
    "RUS"
   ],
+  "near": [
+   "RUS",
+   "CHN",
+   "KAZ",
+   "PRK"
+  ],
+  "population": 3524788,
   "areaKm2": 1560538.39,
   "cap": {
    "center": [
@@ -6824,6 +7739,15 @@
    "ZMB",
    "ZWE"
   ],
+  "near": [
+   "SWZ",
+   "TZA",
+   "ZMB",
+   "ZAF",
+   "MWI",
+   "ZWE"
+  ],
+  "population": 34631766,
   "areaKm2": 791023,
   "cap": {
    "center": [
@@ -6881,6 +7805,13 @@
    "MLI",
    "SEN"
   ],
+  "near": [
+   "DZA",
+   "MLI",
+   "SEN",
+   "MAR"
+  ],
+  "population": 5169395,
   "areaKm2": 1039356.78,
   "cap": {
    "center": [
@@ -6934,6 +7865,13 @@
   "region": "Africa",
   "subregion": "Eastern Africa",
   "neighbors": [],
+  "near": [
+   "MDG",
+   "SYC",
+   "COM",
+   "MOZ"
+  ],
+  "population": 1245779,
   "areaKm2": 2003.7,
   "cap": {
    "center": [
@@ -6991,6 +7929,13 @@
    "TZA",
    "ZMB"
   ],
+  "near": [
+   "TZA",
+   "ZMB",
+   "MOZ",
+   "ZWE"
+  ],
+  "population": 21655286,
   "areaKm2": 119848.58,
   "cap": {
    "center": [
@@ -7049,6 +7994,13 @@
    "IDN",
    "THA"
   ],
+  "near": [
+   "BRN",
+   "THA",
+   "IDN",
+   "SGP"
+  ],
+  "population": 35557673,
   "areaKm2": 329335.09,
   "cap": {
    "center": [
@@ -7107,6 +8059,13 @@
    "ZAF",
    "ZMB"
   ],
+  "near": [
+   "AGO",
+   "BWA",
+   "ZAF",
+   "ZMB"
+  ],
+  "population": 3030131,
   "areaKm2": 824823.5,
   "cap": {
    "center": [
@@ -7168,6 +8127,16 @@
    "NGA",
    "TCD"
   ],
+  "near": [
+   "BEN",
+   "BFA",
+   "DZA",
+   "LBY",
+   "MLI",
+   "NGA",
+   "TCD"
+  ],
+  "population": 27032412,
   "areaKm2": 1185159.52,
   "cap": {
    "center": [
@@ -7226,6 +8195,13 @@
    "NER",
    "TCD"
   ],
+  "near": [
+   "BEN",
+   "CMR",
+   "NER",
+   "TCD"
+  ],
+  "population": 232679478,
   "areaKm2": 911219.58,
   "cap": {
    "center": [
@@ -7282,6 +8258,13 @@
    "CRI",
    "HND"
   ],
+  "near": [
+   "CRI",
+   "HND",
+   "SLV",
+   "PAN"
+  ],
+  "population": 6916140,
   "areaKm2": 129176.48,
   "cap": {
    "center": [
@@ -7338,6 +8321,13 @@
    "BEL",
    "DEU"
   ],
+  "near": [
+   "BEL",
+   "DEU",
+   "FRA",
+   "LUX"
+  ],
+  "population": 17993485,
   "areaKm2": 41383.53,
   "cap": {
    "center": [
@@ -7395,6 +8385,13 @@
    "RUS",
    "SWE"
   ],
+  "near": [
+   "FIN",
+   "SWE",
+   "RUS",
+   "DNK"
+  ],
+  "population": 5572279,
   "areaKm2": 379531.92,
   "cap": {
    "center": [
@@ -7451,6 +8448,13 @@
    "CHN",
    "IND"
   ],
+  "near": [
+   "IND",
+   "CHN",
+   "BGD",
+   "BTN"
+  ],
+  "population": 29651054,
   "areaKm2": 147323.17,
   "cap": {
    "center": [
@@ -7504,6 +8508,13 @@
   "region": "Oceania",
   "subregion": "Micronesia",
   "neighbors": [],
+  "near": [
+   "KIR",
+   "MHL",
+   "FSM",
+   "SLB"
+  ],
+  "population": 11947,
   "areaKm2": 21.78,
   "cap": {
    "center": [
@@ -7557,6 +8568,13 @@
   "region": "Oceania",
   "subregion": "Australia and New Zealand",
   "neighbors": [],
+  "near": [
+   "AUS",
+   "VUT",
+   "TON",
+   "FJI"
+  ],
+  "population": 5290000,
   "areaKm2": 268110.8,
   "cap": {
    "center": [
@@ -7614,6 +8632,13 @@
    "SAU",
    "YEM"
   ],
+  "near": [
+   "ARE",
+   "YEM",
+   "SAU",
+   "IRN"
+  ],
+  "population": 5281538,
   "areaKm2": 312090.23,
   "cap": {
    "center": [
@@ -7673,6 +8698,13 @@
    "IND",
    "IRN"
   ],
+  "near": [
+   "IND",
+   "IRN",
+   "AFG",
+   "CHN"
+  ],
+  "population": 251269164,
   "areaKm2": 796733.31,
   "cap": {
    "center": [
@@ -7729,6 +8761,13 @@
    "COL",
    "CRI"
   ],
+  "near": [
+   "COL",
+   "CRI",
+   "NIC",
+   "VEN"
+  ],
+  "population": 4515577,
   "areaKm2": 74842.94,
   "cap": {
    "center": [
@@ -7788,6 +8827,14 @@
    "COL",
    "ECU"
   ],
+  "near": [
+   "BOL",
+   "CHL",
+   "COL",
+   "ECU",
+   "BRA"
+  ],
+  "population": 34217848,
   "areaKm2": 1295126.58,
   "cap": {
    "center": [
@@ -7841,6 +8888,13 @@
   "region": "Asia",
   "subregion": "South-Eastern Asia",
   "neighbors": [],
+  "near": [
+   "MYS",
+   "IDN",
+   "TWN",
+   "BRN"
+  ],
+  "population": 115843670,
   "areaKm2": 294429.88,
   "cap": {
    "center": [
@@ -7894,6 +8948,13 @@
   "region": "Oceania",
   "subregion": "Micronesia",
   "neighbors": [],
+  "near": [
+   "IDN",
+   "FSM",
+   "PHL",
+   "PNG"
+  ],
+  "population": 17695,
   "areaKm2": 494.04,
   "cap": {
    "center": [
@@ -7949,6 +9010,13 @@
   "neighbors": [
    "IDN"
   ],
+  "near": [
+   "IDN",
+   "AUS",
+   "SLB",
+   "FSM"
+  ],
+  "population": 10576502,
   "areaKm2": 467150.62,
   "cap": {
    "center": [
@@ -8010,6 +9078,16 @@
    "SVK",
    "UKR"
   ],
+  "near": [
+   "BLR",
+   "CZE",
+   "DEU",
+   "LTU",
+   "SVK",
+   "UKR",
+   "RUS"
+  ],
+  "population": 36559233,
   "areaKm2": 312220.83,
   "cap": {
    "center": [
@@ -8067,6 +9145,13 @@
    "KOR",
    "RUS"
   ],
+  "near": [
+   "CHN",
+   "KOR",
+   "RUS",
+   "JPN"
+  ],
+  "population": 26498823,
   "areaKm2": 122246.09,
   "cap": {
    "center": [
@@ -8122,6 +9207,13 @@
   "neighbors": [
    "ESP"
   ],
+  "near": [
+   "ESP",
+   "MAR",
+   "FRA",
+   "DZA"
+  ],
+  "population": 10694681,
   "areaKm2": 91303.48,
   "cap": {
    "center": [
@@ -8179,6 +9271,13 @@
    "BOL",
    "BRA"
   ],
+  "near": [
+   "BOL",
+   "BRA",
+   "ARG",
+   "URY"
+  ],
+  "population": 6929153,
   "areaKm2": 400858.05,
   "cap": {
    "center": [
@@ -8238,6 +9337,13 @@
    "ISR",
    "JOR"
   ],
+  "near": [
+   "EGY",
+   "ISR",
+   "JOR",
+   "SYR"
+  ],
+  "population": 5289152,
   "areaKm2": 6145.39,
   "cap": {
    "center": [
@@ -8293,6 +9399,13 @@
   "neighbors": [
    "SAU"
   ],
+  "near": [
+   "SAU",
+   "BHR",
+   "ARE",
+   "IRN"
+  ],
+  "population": 2857822,
   "areaKm2": 11578.11,
   "cap": {
    "center": [
@@ -8352,6 +9465,14 @@
    "SRB",
    "UKR"
   ],
+  "near": [
+   "HUN",
+   "MDA",
+   "SRB",
+   "UKR",
+   "BGR"
+  ],
+  "population": 19051804,
   "areaKm2": 235805.35,
   "cap": {
    "center": [
@@ -8420,6 +9541,23 @@
    "PRK",
    "UKR"
   ],
+  "near": [
+   "BLR",
+   "CHN",
+   "EST",
+   "MNG",
+   "KAZ",
+   "LTU",
+   "UKR",
+   "GEO",
+   "AZE",
+   "LVA",
+   "FIN",
+   "POL",
+   "PRK",
+   "NOR"
+  ],
+  "population": 143669648,
   "areaKm2": 16859281.08,
   "cap": {
    "center": [
@@ -8478,6 +9616,13 @@
    "TZA",
    "UGA"
   ],
+  "near": [
+   "BDI",
+   "COD",
+   "TZA",
+   "UGA"
+  ],
+  "population": 14256567,
   "areaKm2": 23779.37,
   "cap": {
    "center": [
@@ -8539,6 +9684,16 @@
    "QAT",
    "YEM"
   ],
+  "near": [
+   "ARE",
+   "IRQ",
+   "JOR",
+   "KWT",
+   "QAT",
+   "YEM",
+   "OMN"
+  ],
+  "population": 35300280,
   "areaKm2": 1926006.16,
   "cap": {
    "center": [
@@ -8600,6 +9755,16 @@
    "SSD",
    "TCD"
   ],
+  "near": [
+   "CAF",
+   "EGY",
+   "ETH",
+   "LBY",
+   "TCD",
+   "SSD",
+   "ERI"
+  ],
+  "population": 50448963,
   "areaKm2": 1861993.88,
   "cap": {
    "center": [
@@ -8659,6 +9824,14 @@
    "MLI",
    "MRT"
   ],
+  "near": [
+   "GIN",
+   "GMB",
+   "MLI",
+   "MRT",
+   "GNB"
+  ],
+  "population": 18501984,
   "areaKm2": 196942.21,
   "cap": {
    "center": [
@@ -8712,6 +9885,13 @@
   "region": "Asia",
   "subregion": "South-Eastern Asia",
   "neighbors": [],
+  "near": [
+   "MYS",
+   "IDN",
+   "THA",
+   "VNM"
+  ],
+  "population": 6036860,
   "areaKm2": 727.52,
   "cap": {
    "center": [
@@ -8765,6 +9945,13 @@
   "region": "Oceania",
   "subregion": "Melanesia",
   "neighbors": [],
+  "near": [
+   "VUT",
+   "PNG",
+   "FSM",
+   "NRU"
+  ],
+  "population": 819198,
   "areaKm2": 27312.01,
   "cap": {
    "center": [
@@ -8821,6 +10008,13 @@
    "GIN",
    "LBR"
   ],
+  "near": [
+   "GIN",
+   "LBR",
+   "CIV",
+   "MLI"
+  ],
+  "population": 8642022,
   "areaKm2": 71911.8,
   "cap": {
    "center": [
@@ -8877,6 +10071,13 @@
    "GTM",
    "HND"
   ],
+  "near": [
+   "GTM",
+   "HND",
+   "NIC",
+   "BLZ"
+  ],
+  "population": 6338193,
   "areaKm2": 25432.41,
   "cap": {
    "center": [
@@ -8932,6 +10133,13 @@
   "neighbors": [
    "ITA"
   ],
+  "near": [
+   "ITA",
+   "HRV",
+   "SVN",
+   "VAT"
+  ],
+  "population": 33977,
   "areaKm2": 61,
   "cap": {
    "center": [
@@ -8989,6 +10197,13 @@
    "ETH",
    "KEN"
   ],
+  "near": [
+   "ETH",
+   "DJI",
+   "KEN",
+   "YEM"
+  ],
+  "population": 19009151,
   "areaKm2": 641965.34,
   "cap": {
    "center": [
@@ -9051,6 +10266,17 @@
    "ROU",
    "UNK"
   ],
+  "near": [
+   "BIH",
+   "HUN",
+   "MKD",
+   "MNE",
+   "ROU",
+   "UNK",
+   "BGR",
+   "HRV"
+  ],
+  "population": 6586476,
   "areaKm2": 77470.54,
   "cap": {
    "center": [
@@ -9111,6 +10337,15 @@
    "SDN",
    "UGA"
   ],
+  "near": [
+   "CAF",
+   "COD",
+   "UGA",
+   "SDN",
+   "KEN",
+   "ETH"
+  ],
+  "population": 11943408,
   "areaKm2": 629533.12,
   "cap": {
    "center": [
@@ -9164,6 +10399,13 @@
   "region": "Africa",
   "subregion": "Middle Africa",
   "neighbors": [],
+  "near": [
+   "GNQ",
+   "GAB",
+   "CMR",
+   "NGA"
+  ],
+  "population": 235536,
   "areaKm2": 994.61,
   "cap": {
    "center": [
@@ -9220,6 +10462,13 @@
    "BRA",
    "GUY"
   ],
+  "near": [
+   "BRA",
+   "GUY",
+   "VEN",
+   "TTO"
+  ],
+  "population": 634431,
   "areaKm2": 145764.47,
   "cap": {
    "center": [
@@ -9279,6 +10528,14 @@
    "POL",
    "UKR"
   ],
+  "near": [
+   "AUT",
+   "CZE",
+   "HUN",
+   "POL",
+   "UKR"
+  ],
+  "population": 5422069,
   "areaKm2": 48873.76,
   "cap": {
    "center": [
@@ -9337,6 +10594,13 @@
    "HUN",
    "ITA"
   ],
+  "near": [
+   "AUT",
+   "HUN",
+   "ITA",
+   "HRV"
+  ],
+  "population": 2127400,
   "areaKm2": 20349.07,
   "cap": {
    "center": [
@@ -9393,6 +10657,13 @@
    "FIN",
    "NOR"
   ],
+  "near": [
+   "NOR",
+   "FIN",
+   "DNK",
+   "DEU"
+  ],
+  "population": 10569709,
   "areaKm2": 443498.65,
   "cap": {
    "center": [
@@ -9451,6 +10722,13 @@
    "MOZ",
    "ZAF"
   ],
+  "near": [
+   "MOZ",
+   "ZAF",
+   "LSO",
+   "ZWE"
+  ],
+  "population": 1242822,
   "areaKm2": 17394.41,
   "cap": {
    "center": [
@@ -9504,6 +10782,13 @@
   "region": "Africa",
   "subregion": "Eastern Africa",
   "neighbors": [],
+  "near": [
+   "MDG",
+   "COM",
+   "MOZ",
+   "TZA"
+  ],
+  "population": 121354,
   "areaKm2": 483.17,
   "cap": {
    "center": [
@@ -9563,6 +10848,14 @@
    "LBN",
    "TUR"
   ],
+  "near": [
+   "IRQ",
+   "JOR",
+   "LBN",
+   "ISR",
+   "TUR"
+  ],
+  "population": 24672760,
   "areaKm2": 187146.33,
   "cap": {
    "center": [
@@ -9623,6 +10916,15 @@
    "NGA",
    "SDN"
   ],
+  "near": [
+   "CAF",
+   "LBY",
+   "NER",
+   "SDN",
+   "CMR",
+   "NGA"
+  ],
+  "population": 20299123,
   "areaKm2": 1270722.68,
   "cap": {
    "center": [
@@ -9680,6 +10982,13 @@
    "BFA",
    "GHA"
   ],
+  "near": [
+   "BEN",
+   "BFA",
+   "GHA",
+   "NGA"
+  ],
+  "population": 8406558,
   "areaKm2": 57101.63,
   "cap": {
    "center": [
@@ -9738,6 +11047,13 @@
    "MMR",
    "MYS"
   ],
+  "near": [
+   "KHM",
+   "LAO",
+   "MYS",
+   "MMR"
+  ],
+  "population": 71668011,
   "areaKm2": 516275.64,
   "cap": {
    "center": [
@@ -9796,6 +11112,13 @@
    "KGZ",
    "UZB"
   ],
+  "near": [
+   "AFG",
+   "CHN",
+   "KGZ",
+   "UZB"
+  ],
+  "population": 10590927,
   "areaKm2": 142135.9,
   "cap": {
    "center": [
@@ -9854,6 +11177,13 @@
    "KAZ",
    "UZB"
   ],
+  "near": [
+   "AFG",
+   "IRN",
+   "KAZ",
+   "UZB"
+  ],
+  "population": 7494498,
   "areaKm2": 470450.5,
   "cap": {
    "center": [
@@ -9909,6 +11239,13 @@
   "neighbors": [
    "IDN"
   ],
+  "near": [
+   "IDN",
+   "AUS",
+   "PLW",
+   "PHL"
+  ],
+  "population": 1400638,
   "areaKm2": 14951.37,
   "cap": {
    "center": [
@@ -9962,6 +11299,13 @@
   "region": "Oceania",
   "subregion": "Polynesia",
   "neighbors": [],
+  "near": [
+   "FJI",
+   "WSM",
+   "TUV",
+   "VUT"
+  ],
+  "population": 104175,
   "areaKm2": 684.27,
   "cap": {
    "center": [
@@ -10015,6 +11359,13 @@
   "region": "Americas",
   "subregion": "Caribbean",
   "neighbors": [],
+  "near": [
+   "VEN",
+   "GRD",
+   "VCT",
+   "GUY"
+  ],
+  "population": 1368333,
   "areaKm2": 5159.83,
   "cap": {
    "center": [
@@ -10071,6 +11422,13 @@
    "DZA",
    "LBY"
   ],
+  "near": [
+   "DZA",
+   "LBY",
+   "ITA",
+   "MLT"
+  ],
+  "population": 12277109,
   "areaKm2": 156653.42,
   "cap": {
    "center": [
@@ -10133,6 +11491,17 @@
    "IRQ",
    "SYR"
   ],
+  "near": [
+   "ARM",
+   "BGR",
+   "GEO",
+   "IRN",
+   "IRQ",
+   "SYR",
+   "GRC",
+   "AZE"
+  ],
+  "population": 85518661,
   "areaKm2": 779425.83,
   "cap": {
    "center": [
@@ -10186,6 +11555,13 @@
   "region": "Oceania",
   "subregion": "Polynesia",
   "neighbors": [],
+  "near": [
+   "KIR",
+   "FJI",
+   "TON",
+   "WSM"
+  ],
+  "population": 9646,
   "areaKm2": 21.97,
   "cap": {
    "center": [
@@ -10239,6 +11615,13 @@
   "region": "Asia",
   "subregion": "Eastern Asia",
   "neighbors": [],
+  "near": [
+   "CHN",
+   "PHL",
+   "JPN",
+   "KOR"
+  ],
+  "population": 23568378,
   "areaKm2": 36281.35,
   "cap": {
    "center": [
@@ -10301,6 +11684,17 @@
    "UGA",
    "ZMB"
   ],
+  "near": [
+   "BDI",
+   "COD",
+   "KEN",
+   "MOZ",
+   "MWI",
+   "RWA",
+   "UGA",
+   "ZMB"
+  ],
+  "population": 68560157,
   "areaKm2": 945556.53,
   "cap": {
    "center": [
@@ -10360,6 +11754,14 @@
    "SSD",
    "TZA"
   ],
+  "near": [
+   "KEN",
+   "RWA",
+   "SSD",
+   "TZA",
+   "COD"
+  ],
+  "population": 50015092,
   "areaKm2": 242936.13,
   "cap": {
    "center": [
@@ -10421,6 +11823,16 @@
    "RUS",
    "SVK"
   ],
+  "near": [
+   "BLR",
+   "HUN",
+   "MDA",
+   "POL",
+   "ROU",
+   "SVK",
+   "RUS"
+  ],
+  "population": 37860221,
   "areaKm2": 597213.04,
   "cap": {
    "center": [
@@ -10479,6 +11891,13 @@
    "MNE",
    "SRB"
   ],
+  "near": [
+   "ALB",
+   "MKD",
+   "MNE",
+   "SRB"
+  ],
+  "population": 1594353,
   "areaKm2": 10888.81,
   "cap": {
    "center": [
@@ -10535,6 +11954,13 @@
    "ARG",
    "BRA"
   ],
+  "near": [
+   "ARG",
+   "BRA",
+   "PRY",
+   "BOL"
+  ],
+  "population": 3386588,
   "areaKm2": 177439.68,
   "cap": {
    "center": [
@@ -10591,6 +12017,13 @@
    "CAN",
    "MEX"
   ],
+  "near": [
+   "CAN",
+   "MEX",
+   "BHS",
+   "CUB"
+  ],
+  "population": 340003797,
   "areaKm2": 9447852.13,
   "cap": {
    "center": [
@@ -10650,6 +12083,14 @@
    "TJK",
    "TKM"
   ],
+  "near": [
+   "AFG",
+   "KAZ",
+   "KGZ",
+   "TJK",
+   "TKM"
+  ],
+  "population": 36361859,
   "areaKm2": 447178.58,
   "cap": {
    "center": [
@@ -10705,6 +12146,13 @@
   "neighbors": [
    "ITA"
   ],
+  "near": [
+   "ITA",
+   "SMR",
+   "HRV",
+   "BIH"
+  ],
+  "population": 825,
   "areaKm2": 0.51,
   "cap": {
    "center": [
@@ -10758,6 +12206,13 @@
   "region": "Americas",
   "subregion": "Caribbean",
   "neighbors": [],
+  "near": [
+   "GRD",
+   "LCA",
+   "BRB",
+   "TTO"
+  ],
+  "population": 100616,
   "areaKm2": 388.84,
   "cap": {
    "center": [
@@ -10815,6 +12270,13 @@
    "COL",
    "GUY"
   ],
+  "near": [
+   "COL",
+   "GUY",
+   "BRA",
+   "TTO"
+  ],
+  "population": 28405543,
   "areaKm2": 916571.73,
   "cap": {
    "center": [
@@ -10872,6 +12334,13 @@
    "KHM",
    "LAO"
   ],
+  "near": [
+   "CHN",
+   "KHM",
+   "LAO",
+   "THA"
+  ],
+  "population": 100987686,
   "areaKm2": 329987.03,
   "cap": {
    "center": [
@@ -10925,6 +12394,13 @@
   "region": "Oceania",
   "subregion": "Melanesia",
   "neighbors": [],
+  "near": [
+   "SLB",
+   "FJI",
+   "TUV",
+   "NRU"
+  ],
+  "population": 327777,
   "areaKm2": 12243.84,
   "cap": {
    "center": [
@@ -10978,6 +12454,13 @@
   "region": "Oceania",
   "subregion": "Polynesia",
   "neighbors": [],
+  "near": [
+   "TON",
+   "FJI",
+   "TUV",
+   "KIR"
+  ],
+  "population": 218019,
   "areaKm2": 2845.42,
   "cap": {
    "center": [
@@ -11035,6 +12518,13 @@
    "OMN",
    "SAU"
   ],
+  "near": [
+   "SAU",
+   "OMN",
+   "DJI",
+   "ERI"
+  ],
+  "population": 40583164,
   "areaKm2": 454650.1,
   "cap": {
    "center": [
@@ -11099,6 +12589,15 @@
    "SWZ",
    "ZWE"
   ],
+  "near": [
+   "BWA",
+   "NAM",
+   "SWZ",
+   "ZWE",
+   "MOZ",
+   "LSO"
+  ],
+  "population": 64007187,
   "areaKm2": 1221447.94,
   "cap": {
    "center": [
@@ -11161,6 +12660,17 @@
    "TZA",
    "ZWE"
   ],
+  "near": [
+   "AGO",
+   "MOZ",
+   "MWI",
+   "NAM",
+   "TZA",
+   "COD",
+   "ZWE",
+   "BWA"
+  ],
+  "population": 21314956,
   "areaKm2": 754730.71,
   "cap": {
    "center": [
@@ -11219,6 +12729,13 @@
    "ZAF",
    "ZMB"
   ],
+  "near": [
+   "BWA",
+   "ZAF",
+   "MOZ",
+   "ZMB"
+  ],
+  "population": 16634373,
   "areaKm2": 390528.5,
   "cap": {
    "center": [

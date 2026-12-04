@@ -12,7 +12,7 @@ const lire = (page: import('@playwright/test').Page, k: string) => page.evaluate
 
 test('partie classique : la mémoire du mode et la collection de tampons sont écrites à chaque réponse', async ({ page }) => {
   await openHome(page, '&partie=15000&graine=11');
-  await expect(page.locator('.accueil-passeport')).toHaveText('Passeport : 0 / 197 tampons');
+  await expect(page.locator('.accueil-passeport')).toHaveText('Passeport 0/197');
   await startGame(page, /Pays/);
   expect(await answer(page, true)).toBe(true);
   await expect(page.locator('.hud-bonus')).toHaveText('+2 s');

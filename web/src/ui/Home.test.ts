@@ -54,8 +54,9 @@ describe('accueil : le choix du mode sur place (mise en scène du 24/10)', () =>
     expect(css).toMatch(/\.accueil--visible:not\(\.accueil--deja\) \.accueil-commandes > \* \{ animation: accueil-monte /);
   });
 
-  it('le passeport (collection de tampons) sous « Jouer »', () => {
-    expect(home()).toContain('<p class="accueil-passeport">Passeport : 63 / 197 tampons</p>');
+  it('le passeport (collection de tampons) : pastille hors des commandes, inerte au choix du mode', () => {
+    expect(home()).toContain('<p class="accueil-passeport">Passeport 63/197</p>');
+    expect(home({ choix: true })).toContain('<p class="accueil-passeport" inert="">Passeport 63/197</p>');
   });
 
   it('le défi du jour, premier des modes : son mode ; fait, son score (le toucher partage)', () => {

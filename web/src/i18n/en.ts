@@ -3,7 +3,7 @@ import type { Messages } from './types';
 export const en: Messages = {
   modes: { flag: 'Flag', country: 'Country', capital: 'Capital' },
   prompts: { flag: 'Which is its flag?', country: 'Which country is this?', capital: 'What is its capital?' },
-  home: { yourName: 'Your name', defaultName: 'Globetrotter', play: 'Play', scores: 'Scores', about: 'About', language: 'Language', soon: 'Soon', later: 'Later', passport: 'Passport: {n} / {total} stamps' },
+  home: { yourName: 'Your name', defaultName: 'Globetrotter', play: 'Play', scores: 'Scores', about: 'About', language: 'Language', soon: 'Soon', later: 'Later', passport: 'Passport {n}/{total}' },
   intro: { skip: 'Skip ›', videoLabel: 'Countrizz: a modelling-clay Earth falls from the sky and shows France' },
   mode: { back: '‹ Back', player: 'Player:', choose: 'Pick your mode', record: 'Best', new: 'New', daily: 'Daily challenge', dailySub: '{mode} · 10 countries', dailyDone: '✓ {score} pts · Share' },
   hud: { quit: 'Quit', score: 'Score', secondsLeft: { one: '{seconds} second left', other: '{seconds} seconds left' }, paused: 'Game paused', bonus: '+2 s' },

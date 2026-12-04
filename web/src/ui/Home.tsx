@@ -83,6 +83,7 @@ export function Home({ lang, m, name, onLang, onName, logo, entree, canPlay, onP
           <button key={l} type="button" aria-pressed={lang === l} onClick={() => onLang(l)}>{l.toUpperCase()}</button>
         ))}
       </div>
+      <p className="accueil-passeport" inert={choix || sortie}>{fill(m.home.passport, { n: passeport.n, total: passeport.total })}</p>
       <button type="button" className="ecran-retour accueil-retour" inert={!choix || sortie} onClick={() => (publics ? setPublics(false) : onBack())}><span>{m.mode.back}</span></button>
       <LogoTitle angle={logo.angle} visible={logo.visible} entree={apparition === 'fondu' ? 'fondu' : apparition === 'pop' ? 'pop' : 'deja'} sur={logo.sur} fondu={logo.fondu} />
       <div className="accueil-commandes" inert={choix || sortie}>
@@ -100,7 +101,6 @@ export function Home({ lang, m, name, onLang, onName, logo, entree, canPlay, onP
             <svg viewBox="0 0 66 43" aria-hidden="true"><path className="chevron chevron-3" fill="#fff" d="M40 0l26 21.5L40 43H30l26-21.5L30 0z" /><path className="chevron chevron-2" fill="#fff" opacity=".8" d="M20 0l26 21.5L20 43H10l26-21.5L10 0z" /><path className="chevron chevron-1" fill="#f7dc6f" d="M0 0l26 21.5L0 43h0l16-21.5L0 0z" /></svg>
           </span></span>
         </button>
-        <p className="accueil-passeport">{fill(m.home.passport, { n: passeport.n, total: passeport.total })}</p>
         <div className="accueil-rang2">
           <button type="button" className="accueil-sec" onClick={onScores}><span>{m.home.scores}</span></button>
           <button type="button" className="accueil-sec" onClick={onAbout}><span>{m.home.about}</span></button>

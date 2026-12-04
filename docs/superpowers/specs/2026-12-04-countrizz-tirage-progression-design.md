@@ -13,8 +13,10 @@ frontière terrestre, 18 à un seul voisin.
 
 ## Décisions de l'utilisateur
 
-1. **Jamais un pays trop proche du précédent** : le pays suivant est à 1 500 km au moins du précédent (centres des
-   calottes), n'est pas son voisin terrestre ni de sa sous-région.
+1. **Jamais un pays trop proche du précédent** : le pays suivant est à 2 000 km au moins du précédent, mesurés entre
+   leurs frontières (corps principal ; liste `close` de `countries.json`), n'est pas son voisin terrestre ni de sa
+   sous-région. *Révisé le 04/12 par l'utilisateur* : d'abord 1 500 km entre les centres des calottes, jugé non respecté
+   (Japon–Russie : 4 250 km entre centres, 57 km entre bords), puis « mettre un minimum à 2 000 km ».
 2. **Poids d'une partie à l'autre** : le téléphone retient, par mode, les pays déjà vus ; un pays vu récemment revient
    très peu, un pays jamais vu ou vu il y a longtemps revient normalement. **Revanche** : un pays raté revient plus tôt.
    Pas d'équilibrage par continent (déconseillé, accepté).

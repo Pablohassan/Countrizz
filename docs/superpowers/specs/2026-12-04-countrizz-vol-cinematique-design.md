@@ -19,7 +19,10 @@ minimale au recul.
 - `CameraDirector` : option `countryFlight` (`COUNTRY_FLIGHT` dans `config.ts`), appliquée à `flyTo` seulement. La remontée à la vue d'ensemble, l'accueil et le recadrage gardent `FLIGHT`.
 - Mouvement réduit : inchangé (coupe).
 
-**Non-buts.** Le zoom au pincement pendant la question (essai du 30/11) n'en fait pas partie.
+**Non-buts.** Le zoom au pincement pendant la question (essai du 30/11) n'en fait pas partie. *Ajouté ensuite le 04/12
+à la demande de l'utilisateur* (« garder le dézoom uniquement, au pinch uniquement, 15 % possible ») : pendant la
+question, rapprocher deux doigts recule la caméra de 15 % au plus, jamais de zoom avant, pas de molette ; retour au
+cadrage en 800 ms doigts levés ou réponse donnée (`PINCH`, `CameraDirector.pinch`).
 
 **Effets connus.**
 - Sur les trajets vers les antipodes, van Wijk recule jusqu'à environ 3 fois la vue d'ensemble (6,9 rayons terrestres mesurés sur Vatican → Nouvelle-Zélande). C'est le comportement d'origine, que l'utilisateur a validé.

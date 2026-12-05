@@ -1,4 +1,5 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { sons } from '../audio/sons';
 
 /** Cercle « tracé à la main » : un peu ovale, il dépasse son départ (prototype du passeport, `cercleMain`). */
 export function cercleMain(w: number, h: number, hasard: () => number = Math.random): string {
@@ -22,6 +23,8 @@ export function Feutre({ cible }: { cible: string }) {
       p.animate([{ strokeDashoffset: L }, { strokeDashoffset: 0 }], { duration: 520, delay: 200, easing: 'cubic-bezier(.5,0,.3,1)', fill: 'both' });
     });
   }, [r]);
+  // le feutre crisse pendant qu'il trace (départ à 200 ms)
+  useEffect(() => { if (r) sons.jouer('feutre', { delaiMs: 200 }); }, [r]);
   if (!r) return null;
   const w = r.width + 34, h = r.height + 30, d = cercleMain(w, h);
   return (

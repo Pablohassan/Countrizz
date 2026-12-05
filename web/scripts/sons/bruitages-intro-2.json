@@ -1,0 +1,10 @@
+{
+  "impact-lourd": {"texte": "A huge heavy object crashes onto the ground, deep boom with a short rumble", "label": "heavy impact boom"},
+  "pate-ecrase": {"texte": "A big lump of wet clay is smashed flat on a table, heavy squelch", "label": "wet clay squelch"},
+  "gelee": {"texte": "A large jelly wobbles and jiggles on a plate", "label": "jelly wobble"},
+  "boing": {"texte": "A cartoon spring bounces with a wobbly boing", "label": "cartoon boing"},
+  "sifflet-chute": {"texte": "A slide whistle plays a long descending tone, cartoon falling sound", "label": "slide whistle falling"},
+  "meteore": {"texte": "A large object rushes toward the microphone with a growing roar", "label": "incoming rush roar"},
+  "fwip": {"texte": "A small cloth flag is snapped open quickly, one sharp flap", "label": "flag snap"},
+  "baguette": {"texte": "A thin stick is swung fast through the air, quick swish", "label": "stick swish"}
+}

@@ -1,0 +1,16 @@
+{
+  "tampon-a": {"texte": "A rubber stamp is pressed hard onto a sheet of paper lying on a wooden desk, one single hit", "label": "rubber stamp hitting paper"},
+  "tampon-b": {"texte": "Stamping a passport with an office rubber stamp, one firm thump", "label": "rubber stamp hitting paper"},
+  "encreur": {"texte": "A rubber stamp pressed into an ink pad, soft squishy tap", "label": "stamp on ink pad"},
+  "feutre-a": {"texte": "Drawing a quick circle on paper with a felt tip marker", "label": "marker drawing on paper"},
+  "feutre-b": {"texte": "A marker pen squeaks while scribbling a loop on a sheet of paper", "label": "marker drawing on paper"},
+  "papier-swoosh": {"texte": "A sheet of paper swished quickly through the air, fast whoosh", "label": "paper whoosh"},
+  "avion-papier": {"texte": "A paper airplane glides past the microphone, soft airy whoosh", "label": "paper airplane whoosh"},
+  "vent": {"texte": "Soft steady wind blowing high in the open sky, airy and calm", "label": "soft wind"},
+  "page": {"texte": "Turning one page of a small paper booklet, quick flip", "label": "page turn"},
+  "couverture": {"texte": "Opening the thick cover of a small passport booklet", "label": "opening a booklet"},
+  "fermeture": {"texte": "Closing a small hardcover booklet gently on a table, soft clap", "label": "closing a book"},
+  "carton": {"texte": "Pressing a thick cardboard button, soft dry click", "label": "cardboard click"},
+  "pop-pate": {"texte": "A small ball of modeling clay pressed with a finger, soft squishy pop", "label": "clay squish"},
+  "bois-tic": {"texte": "A small wooden block tapped once with a stick, dry tick", "label": "wood block tick"}
+}

@@ -319,12 +319,12 @@ test.describe('iPhone SE dans Safari, barres ouvertes (375 × 548)', () => {
     viewport: { width: 375, height: 548 }, isMobile: true, hasTouch: true,
     userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1',
   });
-  test('À propos : installer (astuce iPhone), partager, GitHub, vibrations, mentions, tout est atteignable', async ({ page }) => {
+  test('À propos : installer (astuce iPhone), partager, GitHub, vibrations, sons, mentions, tout est atteignable', async ({ page }) => {
     await openHome(page);
     await page.getByRole('button', { name: 'À propos' }).click();
     await expect(page.locator('.apropos-ios')).toBeVisible();
     for (const [l, what] of [[page.locator('.apropos-ios'), 'astuce iPhone'], [page.getByRole('button', { name: 'Partager le jeu' }), 'Partager'],
-      [page.getByRole('link', { name: 'github.com/Pablohassan' }), 'GitHub'], [page.locator('.apropos-vibrations'), 'Vibrations'],
+      [page.getByRole('link', { name: 'github.com/Pablohassan' }), 'GitHub'], [page.locator('.apropos-vibrations'), 'Vibrations'], [page.locator('.apropos-sons'), 'Sons'],
       [page.getByRole('button', { name: 'Mentions et licences' }), 'Mentions']] as const) await reachable(page, l, what);
   });
 });

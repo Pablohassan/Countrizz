@@ -1,4 +1,5 @@
-import { useEffect, useState, type Ref } from 'react';
+import { useEffect, useRef, useState, type Ref } from 'react';
+import { sons, ticAJouer } from '../audio/sons';
 import { isRunning, remainingMs, type Clock } from '../game/clock';
 import type { Lang } from '../game/types';
 import { fill, plural, type Messages } from '../i18n';
@@ -36,6 +37,9 @@ export function Hud({ ref, m, lang, clock, score, plus, bonus, onQuit, passeport
   const running = isRunning(clock);
   const { seconds, fraction } = hudTime(clock, useNow(running));
   const mod = running ? (seconds <= URGENT_S ? 'urgent' : '') : 'pause';
+  // les 5 dernières secondes : le tac d'une horloge à chaque seconde
+  const avant = useRef(seconds);
+  useEffect(() => { if (ticAJouer(avant.current, seconds, running)) sons.jouer('tic'); avant.current = seconds; }, [seconds, running]);
   return (
     <div ref={ref} className="hud">
       <div className="hud-l1">

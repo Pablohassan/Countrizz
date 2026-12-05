@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { CountryRecord } from '../../data/types';
 import type { Lang } from '../../game/types';
 import type { GlobeHandle } from '../../globe/GlobeView';
+import { sons } from '../../audio/sons';
 import { empriseEcran, empriseSure } from './emprise';
 import { placerTampon, type Rect } from './placer';
 import { tamponSvg, visaExpireSvg } from './tampon';
@@ -56,6 +57,8 @@ export function TamponCarte({ globe, rec, etat, manche, lang, obstacles = () => 
     if (!place || !d) return;
     const base = `translate(-50%, -50%) rotate(${place.rot}deg) scale(${place.echelle})`;
     const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // le coup de tampon tombe quand il touche la carte (85 % de la frappe)
+    sons.jouer(etat === 'admis' ? 'tampon' : 'refuse', { delaiMs: calme ? 0 : FRAPPE_MS * 0.85 });
     if (!calme) d.animate([{ transform: `${base} scale(1.9)`, opacity: 0 }, { opacity: 0.3, offset: 0.55 }, { transform: `${base} scale(.95)`, opacity: 1, offset: 0.85 }, { transform: base, opacity: 1 }],
       { duration: FRAPPE_MS, easing: 'cubic-bezier(.6,0,.9,.6)', fill: 'both' });
     const t = setTimeout(() => {

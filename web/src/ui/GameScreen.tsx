@@ -5,6 +5,7 @@ import type { Lang } from '../game/types';
 import type { GlobeHandle } from '../globe/GlobeView';
 import { pointsPour } from '../game/rules';
 import { fill, type Messages } from '../i18n';
+import { sons } from '../audio/sons';
 import { Answers, optionLabel, type GridState } from './Answers';
 import { Feutre } from './Feutre';
 import type { Haptics } from './haptics';
@@ -67,6 +68,8 @@ export function GameScreen({ m, lang, state, records, globe, haptics, onAnswer, 
   let serie = 0;
   while (serie < rounds.length && rounds[rounds.length - 1 - serie]!.ok) serie++;
   const vignette = revealing && ok && (serie === 3 || (serie > 3 && serie % 5 === 0)) ? fill(m.passport.streak, { n: serie }) : undefined;
+  // la vignette de série : cartes battues et confettis, après le tampon
+  useEffect(() => { if (vignette) sons.jouer('serie', { delaiMs: 750 }); }, [vignette, state.flight]);
   return (
     <div className={`jeu${mode === 'flag' ? ' jeu--drapeau' : ''}`}>
       <div className="jeu-voile" aria-hidden="true" />

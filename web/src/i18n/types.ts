@@ -17,7 +17,7 @@ export interface Messages {
   passport: { label: string; streak: string; name: string; mode: string; date: string; number: string; newRecord: string; skip: string };
   end: { timeUp: string; modeLine: string; newRecord: string; points: Plural; correctOf: Plural; previousRecord: string; replay: string; changeMode: string; scores: string; notSaved: string; daily: string; share: string; copied: string; newStamps: Plural };
   scores: { title: string; you: string; replay: string; back: string; empty: string };
-  about: { title: string; back: string; install: string; installText: string; iosTip: string; share: string; shareText: string; linkCopied: string; legal: string; vibrations: string };
+  about: { title: string; back: string; install: string; installText: string; iosTip: string; share: string; shareText: string; linkCopied: string; legal: string; vibrations: string; sounds: string };
   loading: { text: string };
   errors: { oops: string; loadTitle: string; loadText: string; retry: string; loadHint: string; ohNo: string; unsupportedTitle: string; unsupportedText: string; unsupportedHint: string };
   rotate: { title: string; text: string; paused: string };

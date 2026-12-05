@@ -22,7 +22,7 @@ export const en: Messages = {
     installText: 'Countrizz on your home screen, playable even offline.',
     iosTip: 'On iPhone and iPad: tap Share ⬆︎ then “Add to Home Screen”.',
     share: 'Share the game', shareText: 'Send Countrizz to your friends and family.', linkCopied: 'Link copied!',
-    legal: 'Credits & licences', vibrations: 'Vibration',
+    legal: 'Credits & licences', vibrations: 'Vibration', sounds: 'Sound',
   },
   loading: { text: 'Getting the globe ready…' },
   errors: {

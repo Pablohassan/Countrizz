@@ -1,4 +1,5 @@
-import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { sons, type Son } from '../../audio/sons';
 import type { CountryRecord } from '../../data/types';
 import type { Lang } from '../../game/types';
 import type { Messages } from '../../i18n';
@@ -52,19 +53,27 @@ export default function Passeport({ m, lang, rounds, records, name, mode, date, 
   const final = { ouvert: true, flips: feuilles > 0 ? Math.floor(pages.length / 2) : 0, vus: rounds.length, sceau: true };
   const [etat, setEtat] = useState(instantane ? final : { ouvert: false, flips: 0, vus: 0, sceau: false });
   const [vite, setVite] = useState(instantane);
+  /** Un toucher saute à la fin : les sons qui restaient ne partent plus. */
+  const saute = useRef(false);
 
   useEffect(() => {
     if (instantane) return;
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) { setEtat(final); setVite(true); return; }
     const t: ReturnType<typeof setTimeout>[] = [];
     const a = (ms: number, f: () => void) => t.push(setTimeout(f, ms));
-    a(OUVERTURE, () => setEtat((e) => ({ ...e, ouvert: true })));
+    const son = (s: Son, gainDb = 0) => { if (!saute.current) sons.jouer(s, { gainDb }); };
+    a(OUVERTURE, () => { setEtat((e) => ({ ...e, ouvert: true })); son('passeport'); });
     let ms = PREMIER, vus = 0;
     pages.forEach((page, p) => {
-      if (p % 2 === 1) { const f = (p + 1) / 2; a(ms, () => setEtat((e) => ({ ...e, flips: f }))); ms += PAR_FEUILLE; }
-      for (let k = 0; k < page.length; k++) { const v = ++vus; a(ms, () => setEtat((e) => ({ ...e, vus: v }))); ms += PAR_TAMPON; }
+      if (p % 2 === 1) { const f = (p + 1) / 2; a(ms, () => { setEtat((e) => ({ ...e, flips: f })); son('page'); }); ms += PAR_FEUILLE; }
+      for (let k = 0; k < page.length; k++) {
+        const v = ++vus, ok = page[k]!.ok;
+        a(ms, () => { setEtat((e) => ({ ...e, vus: v })); son(ok ? 'tampon' : 'refuse', -8); });   // les tampons du livret, plus bas que celui de la carte
+        ms += PAR_TAMPON;
+      }
     });
-    a(ms + 200, () => setEtat((e) => ({ ...e, sceau: true })));
+    a(ms + 200, () => { setEtat((e) => ({ ...e, sceau: true })); son('sceau'); });
+    if (record) a(ms + 550, () => son('record'));
     return () => t.forEach(clearTimeout);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -83,7 +92,7 @@ export default function Passeport({ m, lang, rounds, records, name, mode, date, 
 
   return (
     <div className={`passeport${vite ? ' vite' : ''}`} style={{ '--k': k } as CSSProperties} role="img" aria-label={`${correct}/${total}`}
-      onClick={() => { setEtat(final); setVite(true); }} title={vite ? undefined : m.passport.skip}>
+      onClick={() => { saute.current = true; setEtat(final); setVite(true); }} title={vite ? undefined : m.passport.skip}>
       <div className={`pp-livre${etat.ouvert ? ' ouvert' : ''}`}>
         <div className="pp-fond" />
         <Page num={pages.length + 2} cote="d" titre={titre} />

@@ -1,0 +1,11 @@
+{
+  "pate-chute": {"texte": "A heavy ball of soft clay is dropped onto a wooden table, one dull squishy thud", "label": "clay ball thud"},
+  "pate-jetee": {"texte": "A lump of wet clay is thrown hard onto a workbench, one heavy slap", "label": "wet clay slap"},
+  "pate-plop": {"texte": "A small ball of clay is dropped on a table, one tiny soft plop", "label": "small clay plop"},
+  "pop-bouchon": {"texte": "A cork is pulled from a bottle, one soft pop", "label": "cork pop"},
+  "ventouse": {"texte": "A small rubber suction cup pops off a window, one short pop", "label": "suction cup pop"},
+  "drapeau": {"texte": "A small cloth flag flaps once in the wind", "label": "flag flapping"},
+  "bille-roule": {"texte": "A small marble rolls slowly across a wooden table", "label": "marble rolling"},
+  "carte-retourne": {"texte": "A playing card is flipped over onto a table, one soft flick", "label": "card flip"},
+  "nuit": {"texte": "Calm quiet night air outdoors, very soft distant wind", "label": "quiet night ambience"}
+}

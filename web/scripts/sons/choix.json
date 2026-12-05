@@ -1,0 +1,37 @@
+{
+ "_": "Prises Woosh retenues : [fichier (relatif au dossier des lots), secondes gardées après l'attaque, n° d'événement dans la prise (optionnel)]. Lot bruitages-v2 (04/12) : choisies sur la planche d'analyse.py (une attaque nette, fond ≤ −65 dB). Lot bruitages-v3 (05/12) : la famille « objets du bureau » qui remplace les notes ; écartées : altitude (sifflements accordés), minuteur (trop rapide), planeur et chute-libre (bruit sans mouvement), trombone.",
+ "tampon": [["bruitages-v2/tampon-a-0.wav", 0.3], ["bruitages-v2/tampon-a-1.wav", 0.3], ["bruitages-v2/tampon-a-2.wav", 0.3], ["bruitages-v2/tampon-a-5.wav", 0.3]],
+ "feutre": [["bruitages-v2/feutre-b-1.wav", 0.75], ["bruitages-v2/feutre-b-0.wav", 0.75], ["bruitages-v2/feutre-b-3.wav", 0.75]],
+ "page": [["bruitages-v2/page-1.wav", 0.6], ["bruitages-v2/page-3.wav", 0.6], ["bruitages-v2/page-0.wav", 0.6]],
+ "couverture": [["bruitages-v2/couverture-2.wav", 0.8]],
+ "carton": [["bruitages-v2/carton-1.wav", 0.12], ["bruitages-v2/carton-3.wav", 0.12], ["bruitages-v2/carton-0.wav", 0.12]],
+
+ "coche": [["bruitages-v3/coche-feutre-1.wav", 0.4], ["bruitages-v3/coche-feutre-2.wav", 0.33, 0]],
+ "pastille": [["bruitages-v3/autocollant-2.wav", 0.25, 0]],
+ "bille": [["bruitages-v3/bille-bois-0.wav", 0.75, 0]],
+ "sourd": [["bruitages-v3/tape-carton-3.wav", 0.15], ["bruitages-v3/tape-carton-1.wav", 0.2]],
+ "gomme": [["bruitages-v3/gomme-2.wav", 0.4, 0]],
+ "froisse": [["bruitages-v3/froisse-1.wav", 0.22, 0]],
+ "liasse": [["bruitages-v3/liasse-2.wav", 0.4, 1]],
+ "cartes": [["bruitages-v3/cartes-3.wav", 1.0, 0]],
+ "confettis": [["bruitages-v3/confettis-3.wav", 1.6]],
+ "chrono-clic": [["bruitages-v3/chronometre-0.wav", 0.15, 0]],
+ "horloge": [["bruitages-v3/horloge-4.wav", 0.22, 0], ["bruitages-v3/horloge-4.wav", 0.22, 1]],
+ "montre": [["bruitages-v3/montre-4.wav", 0.2, 1], ["bruitages-v3/montre-4.wav", 0.2, 2]],
+ "drap": [["bruitages-v3/drap-0.wav", 0.35], ["bruitages-v3/drap-2.wav", 0.45]],
+ "rafale": [["bruitages-v3/rafale-2.wav", 5.0]],
+
+ "pate": [["bruitages-intro/pate-chute-3.wav", 0.5, 0], ["bruitages-intro/pate-chute-0.wav", 0.4, 0]],
+ "plop": [["bruitages-intro/pate-plop-3.wav", 0.25]],
+ "pop": [["bruitages-intro/ventouse-0.wav", 0.15], ["bruitages-intro/ventouse-2.wav", 0.12], ["bruitages-intro/pop-bouchon-0.wav", 0.18, 0], ["bruitages-intro/ventouse-3.wav", 0.1], ["bruitages-intro/ventouse-4.wav", 0.15], ["bruitages-intro/ventouse-1.wav", 0.15]],
+ "flap": [["bruitages-intro/drapeau-0.wav", 0.5, 0]],
+ "roule": [["bruitages-intro/bille-roule-2.wav", 1.6]],
+ "retourne": [["bruitages-intro/carte-retourne-0.wav", 0.15, 0], ["bruitages-intro/carte-retourne-2.wav", 0.15, 0], ["bruitages-intro/carte-retourne-4.wav", 0.15, 0]],
+
+ "impact": [["bruitages-intro-2/impact-lourd-1.wav", 1.6, 0]],
+ "ecrase": [["bruitages-intro-2/pate-ecrase-0.wav", 0.45, 0], ["bruitages-intro-2/pate-ecrase-3.wav", 0.35, 0]],
+ "gelee": [["bruitages-intro-2/gelee-4.wav", 1.7, 0]],
+ "meteore": [["bruitages-intro-2/meteore-2.wav", 2.35]],
+ "fwip": [["bruitages-intro-2/fwip-1.wav", 0.35, 0]],
+ "baguette": [["bruitages-intro-2/baguette-4.wav", 0.3, 0], ["bruitages-intro-2/baguette-2.wav", 0.25, 0]]
+}

@@ -21,6 +21,8 @@ export function LegalScreen({ m, onBack }: { m: Messages; onBack(): void }) {
         <p>{eoxAttribution()}</p>
         {files.map((f, i) => <pre key={i}>{f}</pre>)}
         <pre>{['Modèles 3D des monuments', ...mentionsMonuments()].join('\n')}</pre>
+        <pre>{['Sons', 'Bruitages générés avec Woosh-Flow (Sony AI), poids sous licence CC BY-NC 4.0 — https://sonyresearch.github.io/Woosh',
+          'Souffles et sons de l’intro : synthèse propre à Countrizz.'].join('\n')}</pre>
       </div>
     </div>
   );

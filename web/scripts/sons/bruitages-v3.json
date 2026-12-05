@@ -1,0 +1,23 @@
+{
+  "coche-crayon": {"texte": "A pencil quickly ticks a check mark on a sheet of paper, one short scratch", "label": "pencil check mark"},
+  "coche-feutre": {"texte": "A felt tip marker makes one quick check mark on paper, short squeak", "label": "marker check mark"},
+  "autocollant": {"texte": "A sticker is pressed firmly onto a sheet of paper with a thumb, one soft pat", "label": "sticker pressed on paper"},
+  "bille-bois": {"texte": "A small wooden bead drops into a wooden bowl and settles", "label": "wooden bead in bowl"},
+  "trombone": {"texte": "A metal paper clip is slid onto a few sheets of paper, small snap", "label": "paper clip snap"},
+  "gomme": {"texte": "A rubber eraser rubs quickly back and forth on paper", "label": "eraser rubbing paper"},
+  "rature": {"texte": "A pencil scribbles out a word with fast strokes on paper", "label": "pencil scribbling"},
+  "froisse": {"texte": "A small sheet of paper is crumpled once in a hand", "label": "paper crumple"},
+  "tape-carton": {"texte": "A hand pats the top of a cardboard box once, dull soft thud", "label": "dull thud on cardboard"},
+  "liasse": {"texte": "A stack of papers is tapped twice on a wooden desk to align the edges", "label": "paper stack tapped on desk"},
+  "cartes": {"texte": "A deck of playing cards is riffle shuffled once", "label": "card riffle shuffle"},
+  "confettis": {"texte": "A paper party popper bursts and confetti rains down", "label": "party popper confetti"},
+  "chronometre": {"texte": "A mechanical stopwatch button is pressed once, metallic click", "label": "stopwatch click"},
+  "horloge": {"texte": "A mechanical wall clock ticking slowly, close to the microphone", "label": "clock ticking"},
+  "montre": {"texte": "A pocket watch ticking very close to the microphone", "label": "watch ticking"},
+  "minuteur": {"texte": "A wind-up kitchen timer ticking on a table", "label": "kitchen timer ticking"},
+  "rafale": {"texte": "A strong gust of wind rushes past the microphone and fades away", "label": "wind gust whoosh"},
+  "chute-libre": {"texte": "Wind roaring past a skydiver in free fall", "label": "free fall wind"},
+  "planeur": {"texte": "A glider flies fast past the microphone with a smooth rush of air", "label": "air rush fly by"},
+  "altitude": {"texte": "Thin wind whistling high on a mountain summit, calm and wide", "label": "high altitude wind"},
+  "drap": {"texte": "A large cloth sheet is whipped through the air once, deep whoosh", "label": "cloth whoosh"}
+}

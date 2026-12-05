@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { sons, type Lecture } from '../audio/sons';
 import type { Lang } from '../game/types';
 import type { Messages } from '../i18n';
 import {
@@ -99,6 +100,35 @@ export function Intro({ lang, m, globeReady, onHome, onFade, onDone }: Props) {
     document.fonts.load(`${POSES[cadrageVideo].taille}px Chango`, textes).then(() => { if (vivant) mesurer(); }, () => {});
     return () => { vivant = false; };
   }, [lang, cadrageVideo]);
+
+  // Le son de l'intro (direction artistique des sons, 05/12), calé sur l'image. Il ne part qu'avec la permission du
+  // navigateur : tout de suite si elle est déjà là (appli installée), sinon au premier toucher, en rejoignant la vidéo là
+  // où elle en est. « Passer » l'éteint.
+  useEffect(() => {
+    const v = video.current!;
+    let lecture: Lecture | null = null;
+    const lancer = () => {
+      if (lecture || skip.current || v.paused || v.ended || v.currentTime >= INTRO.FONDU) return;
+      lecture = sons.jouer('intro', { debutS: () => v.currentTime });
+    };
+    // chargé quand la vidéo joue (pas avant : il ne doit pas lui disputer le réseau au démarrage)
+    const surLecture = () => { sons.precharger('intro'); if (sons.pret()) lancer(); };
+    const geste = (e: Event) => {
+      if ((e.target as Element | null)?.closest?.('.intro-passer')) return;
+      sons.deverrouiller(); lancer();
+    };
+    v.addEventListener('playing', surLecture);
+    addEventListener('pointerdown', geste, true);
+    addEventListener('keydown', geste, true);
+    const coupe = setInterval(() => { if (lecture && skip.current) { lecture.arreter(0.25); lecture = null; } }, 100);
+    return () => {
+      v.removeEventListener('playing', surLecture);
+      removeEventListener('pointerdown', geste, true);
+      removeEventListener('keydown', geste, true);
+      clearInterval(coupe);
+      lecture?.arreter(0.4);
+    };
+  }, []);
 
   useEffect(() => {
     const v = video.current!, el = racine.current!, couche = calque.current!;

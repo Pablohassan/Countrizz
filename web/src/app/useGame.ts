@@ -7,6 +7,7 @@ import type { Memoires } from '../game/memoire';
 import type { ScoreBook } from '../game/scores';
 import type { Lang } from '../game/types';
 import type { GlobeHandle } from '../globe/GlobeView';
+import { sons, tauxVol, type Lecture } from '../audio/sons';
 import type { Haptics } from '../ui/haptics';
 import { answerIndexFromKey } from '../ui/keys';
 import { finishGame, type GameResult } from './finish';
@@ -57,6 +58,7 @@ export function useGame(o: GameOptions) {
   const opts = useRef(o);
   opts.current = o;
   const prev = useRef(state);
+  const souffle = useRef<Lecture | null>(null);
   const now = () => performance.now();
 
   // langue : la machine ne la change qu'à l'accueil
@@ -72,10 +74,20 @@ export function useGame(o: GameOptions) {
       if (c.kind === 'enterGame') g.setIdleSpin(0);
       else if (c.kind === 'fly') {
         const rec = records.get(c.cca3);
-        if (rec) void g.flyTo(rec).arrived.then((ok) => { if (ok) dispatch({ type: 'ARRIVED', flight: c.flight, now: now() }); });
+        if (!rec) continue;
+        const vol = g.flyTo(rec);
+        // le souffle du vol épouse sa durée ; un vol remplacé (partie quittée) l'éteint
+        souffle.current?.arreter(0.3);
+        const s = sons.jouer('vol', { taux: tauxVol(vol.durationMs) });
+        souffle.current = s;
+        void vol.arrived.then((ok) => { if (ok) dispatch({ type: 'ARRIVED', flight: c.flight, now: now() }); else s.arreter(0.3); });
       } else if (c.kind === 'showQuestion') g.showQuestion();
-      else if (c.kind === 'answer') { g.answer(c.result); opts.current.haptics.play(c.result); }
-      else { g.setSafeArea(null); g.clear(); g.home(); g.setIdleSpin(opts.current.homeSpin); }
+      else if (c.kind === 'answer') {
+        g.answer(c.result); opts.current.haptics.play(c.result);
+        sons.jouer(c.result === 'correct' ? 'juste' : 'faux');
+        if (c.result === 'correct') sons.jouer('bonus', { delaiMs: 260 });   // « +2 s » au chrono
+      }
+      else { souffle.current?.arreter(0.3); g.setSafeArea(null); g.clear(); g.home(); g.setIdleSpin(opts.current.homeSpin); }
     }
   }, [state, records]);
 

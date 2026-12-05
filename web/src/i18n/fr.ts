@@ -22,7 +22,7 @@ export const fr: Messages = {
     installText: 'Countrizz sur ton écran d’accueil, jouable même sans réseau.',
     iosTip: 'Sur iPhone et iPad : touche Partager ⬆︎ puis « Sur l’écran d’accueil ».',
     share: 'Partager le jeu', shareText: 'Envoie Countrizz à tes amis et à ta famille.', linkCopied: 'Lien copié !',
-    legal: 'Mentions et licences', vibrations: 'Vibrations',
+    legal: 'Mentions et licences', vibrations: 'Vibrations', sounds: 'Sons',
   },
   loading: { text: 'Préparation du globe…' },
   errors: {

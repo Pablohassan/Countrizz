@@ -29,6 +29,7 @@ import { LegalScreen } from '../ui/LegalScreen';
 import { GameScreen } from '../ui/GameScreen';
 import { GlobeErrorScreen } from '../ui/GlobeError';
 import { browserEngine, createHaptics, vibrationsOn } from '../ui/haptics';
+import { brancherSons, sons, sonsOn } from '../audio/sons';
 import { RotateScreen } from '../ui/RotateScreen';
 import { ScoresScreen } from '../ui/ScoresScreen';
 import { useRotated } from '../ui/rotate';
@@ -113,6 +114,9 @@ export function App() {
   const hooks = useMemo(() => hooksEnabled(import.meta.env.DEV, storage), []);
   const overrides = useMemo(() => (hooks ? e2eOverrides(location.search) : {}), [hooks]);
   const [haptics] = useState(() => createHaptics(browserEngine(), vibrationsOn(readPref(storage, PREF_KEYS.vibrations))));
+  // les sons : le réglage mémorisé, puis le premier geste ouvre le son et chaque bouton fait son clic
+  useState(() => { sons.setEnabled(sonsOn(readPref(storage, PREF_KEYS.sounds))); });
+  useEffect(() => brancherSons(), []);
   const [book] = useState(() => openScoreBook(storage));
   // spec 2026-12-04 : mémoire de chaque mode (poids du tirage), collection de tampons, défi du jour
   const [memoires] = useState(() => ouvrirMemoires(storage));
@@ -263,7 +267,8 @@ export function App() {
       )}
       {s.screen === 'home' && overlay === 'about' && (
         <AboutScreen m={m} haptics={haptics} onBack={() => setOverlay(null)} onLegal={() => setOverlay('legal')}
-          onVibrations={(on) => writePref(storage, PREF_KEYS.vibrations, on ? '1' : '0')} />
+          onVibrations={(on) => writePref(storage, PREF_KEYS.vibrations, on ? '1' : '0')}
+          onSounds={(on) => writePref(storage, PREF_KEYS.sounds, on ? '1' : '0')} />
       )}
       {s.screen === 'home' && overlay === 'legal' && <LegalScreen m={m} onBack={() => setOverlay('about')} />}
       {inGame && (

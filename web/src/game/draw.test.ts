@@ -60,8 +60,10 @@ describe('frontaliers d’abord (retour de l’utilisateur, 04/12 : « je ne voi
 });
 
 describe('trop près du précédent', () => {
-  it('voisin, même sous-région ou moins de 2 000 km entre les bords', () => {
-    expect(TROP_PRES_KM).toBe(2000);
+  it('voisin, même sous-région ou moins de 2 500 km entre les bords (09/12 : 2 000 avant)', () => {
+    expect(TROP_PRES_KM).toBe(2500);
+    // entre 2 000 et 2 500 km des bords : se suivaient jusqu'à la 1.33
+    for (const [a, b] of [['DEU', 'EGY'], ['FRA', 'EGY'], ['BRA', 'CUB'], ['AUS', 'MYS'], ['ESP', 'FIN']]) expect(tropPres(by.get(a!)!, by.get(b!)!), `${a} – ${b}`).toBe(true);
     expect(tropPres(by.get('FRA')!, by.get('ESP')!)).toBe(true); // voisin
     expect(tropPres(by.get('FRA')!, by.get('NLD')!)).toBe(true); // Europe de l'Ouest
     expect(tropPres(by.get('MLT')!, by.get('TUN')!)).toBe(true); // 1 000 km environ

@@ -13,11 +13,12 @@ export type Proches = 0 | 1 | 2 | 3;
 export const prochesPour = (n: number): Proches => (n >= 4 ? 3 : n >= 3 ? 2 : 1);
 
 /**
- * Le pays suivant n'est jamais voisin du précédent, ni de sa sous-région, ni à moins de 2 000 km de ses frontières (décisions
- * du 04/12 : 1 500 km entre les centres d'abord, puis 2 000 km entre les bords — la Russie et le Japon se suivaient). Les
- * paires sont calculées sur les contours au build (`close`, `npm run geodata:proches`).
+ * Le pays suivant n'est jamais voisin du précédent, ni de sa sous-région, ni à moins de 2 500 km de ses frontières (décisions
+ * du 04/12 : 1 500 km entre les centres d'abord, puis 2 000 km entre les bords — la Russie et le Japon se suivaient ; 09/12 :
+ * 2 500 km, « pour donner un peu plus de profondeur au jeu », aux deux niveaux). Les paires sont calculées sur les contours
+ * au build (`close`, `npm run geodata:proches`).
  */
-export const TROP_PRES_KM = 2000;
+export const TROP_PRES_KM = 2500;
 const RAYON_KM = 6371;
 
 /** Distance entre les centres des calottes (corps principaux), en km. */

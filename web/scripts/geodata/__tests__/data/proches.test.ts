@@ -23,7 +23,7 @@ describe('countries.json : proches et population (spec 2026-12-04)', () => {
     expect(byCca3(all, 'MDG').near).not.toContain('FRA');
   });
 
-  it('à moins de 2 000 km entre les bords (`close`, décision du 04/12) : symétrique, voisins compris, mesuré entre les bords et non les centres', () => {
+  it('à moins de 2 500 km entre les bords (`close`, décisions du 04/12 et du 09/12) : symétrique, voisins compris, mesuré entre les bords et non les centres', () => {
     for (const c of all) {
       expect(c.close, c.cca3).not.toContain(c.cca3);
       for (const n of c.neighbors) expect(c.close, `${c.cca3} → ${n}`).toContain(n);
@@ -36,6 +36,8 @@ describe('countries.json : proches et population (spec 2026-12-04)', () => {
     for (const [a, b] of [['KAZ', 'MNG'], ['JPN', 'RUS'], ['CUB', 'USA'], ['DZA', 'ITA'], ['DEU', 'NOR'], ['RUS', 'TUR'], ['FRA', 'DZA']]) {
       expect(byCca3(all, a!).close, `${a} – ${b}`).toContain(b);
     }
+    // 09/12 : entre 2 000 et 2 500 km des bords
+    for (const [a, b] of [['DEU', 'EGY'], ['FRA', 'EGY'], ['BRA', 'CUB'], ['AUS', 'MYS'], ['ESP', 'FIN']]) expect(byCca3(all, a!).close, `${a} – ${b}`).toContain(b);
     for (const [a, b] of [['FRA', 'JPN'], ['BRA', 'AUS'], ['ISL', 'EGY']]) expect(byCca3(all, a!).close, `${a} – ${b}`).not.toContain(b);
   });
 

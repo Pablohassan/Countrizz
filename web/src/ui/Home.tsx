@@ -1,6 +1,6 @@
 import { useEffect, useState, type CSSProperties } from 'react';
-import type { Lang, Mode } from '../game/types';
-import { MODES } from '../game/types';
+import type { Lang, Mode, Niveau } from '../game/types';
+import { MODES, NIVEAUX } from '../game/types';
 import { TEMPS, type Public } from './public-monuments';
 import { NAME_MAX, normalizeName } from '../game/prefs';
 import type { ScoreBook } from '../game/scores';
@@ -22,9 +22,31 @@ export type EntreeAccueil = 'fondu' | 'pop' | 'deja';
 /** Étoiles de difficulté (D9) : Drapeau 1, Pays 2, Capitale 3. */
 const STARS: Record<Mode, number> = { flag: 1, country: 2, capital: 3 };
 
-/** Meilleur score local de chaque mode ; `null` : jamais joué (« Nouveau »). */
-export const bestScores = (book: ScoreBook): Record<Mode, number | null> =>
-  Object.fromEntries(MODES.map((mode) => [mode, book.read(mode)[0]?.score ?? null])) as Record<Mode, number | null>;
+/** Meilleur score local de chaque mode au niveau donné ; `null` : jamais joué (« Nouveau »). */
+export const bestScores = (book: ScoreBook, niveau: Niveau): Record<Mode, number | null> =>
+  Object.fromEntries(MODES.map((mode) => [mode, book.read(mode, niveau)[0]?.score ?? null])) as Record<Mode, number | null>;
+
+type Records = Record<Niveau, Record<Mode, number | null>>;
+
+const Record_ = ({ m, best }: { m: Messages; best: number | null }) => (best === null
+  ? <span className="record record--nouveau">{m.mode.new}</span>
+  : <span className="record"><small>{m.mode.record}</small> {best}</span>);
+
+/**
+ * Choix du niveau (spec 2026-12-09), à la place des modes après un mode classique, comme Enfant / Adulte pour Monuments :
+ * Facile puis Difficile, chacun avec ce qui le distingue et son record ; le dernier niveau choisi est marqué.
+ */
+export function ChoixNiveau({ m, mode, retenu, best, onChoose }: { m: Messages; mode: Mode; retenu: Niveau; best: Records; onChoose(mode: Mode, niveau: Niveau): void }) {
+  return (<>{NIVEAUX.map((n, k) => (
+    <button key={n} type="button" className={`mode-bouton mode-bouton--niveau${n === retenu ? ' mode-bouton--retenu' : ''}`} style={{ '--k': k } as CSSProperties} onClick={() => onChoose(mode, n)}>
+      <span className="mode-nom">
+        <span>{m.level[n]}</span>
+        <small className="mode-niveau-sous">{n === 'facile' ? m.level.easySub : m.level.hardSub}</small>
+      </span>
+      <Record_ m={m} best={best[n][mode]} />
+    </button>
+  ))}</>);
+}
 
 interface Props {
   lang: Lang;
@@ -47,8 +69,10 @@ interface Props {
   onAbout(): void;
   /** Choix du mode (écran `mode` de la machine) : sur place, les commandes laissent la place aux trois modes (D9). */
   choix: boolean;
-  best: Record<Mode, number | null>;
-  onChoose(mode: Mode): void;
+  /** Records par niveau et par mode ; `niveau` : le dernier niveau choisi (son record est affiché sur chaque mode). */
+  best: Records;
+  niveau: Niveau;
+  onChoose(mode: Mode, niveau: Niveau): void;
   onBack(): void;
   /** Le mode choisi, l'accueil sort (0,3 s) pendant que le vol part. */
   sortie: boolean;
@@ -68,11 +92,13 @@ interface Props {
  * seul choix retirait l'avion et les repères d'un coup) : les commandes glissent, les trois modes arrivent à leur place,
  * « ‹ Retour » les referme. Commandes en relief de pâte, comme le titre (retouche du 20/10).
  */
-export function Home({ lang, m, name, onLang, onName, logo, entree, canPlay, onPlay, onScores, onAbout, choix, best, onChoose, onBack, sortie, onMonuments, passeport, defi, onDefi, onPartagerDefi }: Props) {
+export function Home({ lang, m, name, onLang, onName, logo, entree, canPlay, onPlay, onScores, onAbout, choix, best, niveau, onChoose, onBack, sortie, onMonuments, passeport, defi, onDefi, onPartagerDefi }: Props) {
   const [draft, setDraft] = useState(name);
   // le choix Enfant / Adulte du mode Monuments, à la place des modes ; « ‹ Retour » y revient aux modes
   const [publics, setPublics] = useState(false);
-  useEffect(() => { if (!choix) setPublics(false); }, [choix]);
+  // le choix du niveau d'un mode classique (spec 2026-12-09), à la place des modes ; « ‹ Retour » y revient aux modes
+  const [pourMode, setPourMode] = useState<Mode | null>(null);
+  useEffect(() => { if (!choix) { setPublics(false); setPourMode(null); } }, [choix]);
   const [apparition] = useState(entree);
   const commit = () => { const n = normalizeName(draft, ''); setDraft(n); onName(n); };
   const cls = `accueil accueil--${apparition}${logo.visible ? ' accueil--visible' : ''}${choix ? ' accueil--choix' : ''}${sortie ? ' accueil--sortie' : ''}`;
@@ -84,7 +110,7 @@ export function Home({ lang, m, name, onLang, onName, logo, entree, canPlay, onP
         ))}
       </div>
       <p className="accueil-passeport" inert={choix || sortie}>{fill(m.home.passport, { n: passeport.n, total: passeport.total })}</p>
-      <button type="button" className="ecran-retour accueil-retour" inert={!choix || sortie} onClick={() => (publics ? setPublics(false) : onBack())}><span>{m.mode.back}</span></button>
+      <button type="button" className="ecran-retour accueil-retour" inert={!choix || sortie} onClick={() => (publics ? setPublics(false) : pourMode ? setPourMode(null) : onBack())}><span>{m.mode.back}</span></button>
       <LogoTitle angle={logo.angle} visible={logo.visible} entree={apparition === 'fondu' ? 'fondu' : apparition === 'pop' ? 'pop' : 'deja'} sur={logo.sur} fondu={logo.fondu} />
       <div className="accueil-commandes" inert={choix || sortie}>
         <label className="accueil-nom">
@@ -107,7 +133,7 @@ export function Home({ lang, m, name, onLang, onName, logo, entree, canPlay, onP
         </div>
       </div>
       <div className="accueil-modes" inert={!choix || sortie}>
-        {publics && onMonuments ? (['enfant', 'adulte'] as const).map((p, k) => (
+        {pourMode ? <ChoixNiveau m={m} mode={pourMode} retenu={niveau} best={best} onChoose={onChoose} /> : publics && onMonuments ? (['enfant', 'adulte'] as const).map((p, k) => (
           <button key={p} type="button" className="mode-bouton mode-bouton--public" style={{ '--k': k } as CSSProperties} onClick={() => onMonuments(p)}>
             <span className="mode-nom"><span>{p === 'enfant' ? (lang === 'fr' ? 'Enfant' : 'Kids') : (lang === 'fr' ? 'Adulte' : 'Adults')}</span></span>
             <span className="record"><small>{TEMPS[p] / 1000} s {lang === 'fr' ? 'par monument' : 'per landmark'}</small></span>
@@ -121,17 +147,15 @@ export function Home({ lang, m, name, onLang, onName, logo, entree, canPlay, onP
             {defi.fait && <span className="record">{fill(m.mode.dailyDone, { score: defi.fait.score })}</span>}
           </button>,
           ...MODES.map((mode, k) => (
-          <button key={mode} type="button" className="mode-bouton" style={{ '--k': k + 1 } as CSSProperties} onClick={() => onChoose(mode)}>
+          <button key={mode} type="button" className="mode-bouton" style={{ '--k': k + 1 } as CSSProperties} onClick={() => setPourMode(mode)}>
             <span className="mode-nom">
               <span>{m.modes[mode]}</span>
               <span className="etoiles" aria-hidden="true">{'★'.repeat(STARS[mode])}<span className="etoiles-off">{'★'.repeat(3 - STARS[mode])}</span></span>
             </span>
-            {best[mode] === null
-              ? <span className="record record--nouveau">{m.mode.new}</span>
-              : <span className="record"><small>{m.mode.record}</small> {best[mode]}</span>}
+            <Record_ m={m} best={best[niveau][mode]} />
           </button>
         ))]}
-        {!publics && onMonuments && (
+        {!publics && !pourMode && onMonuments && (
           <button type="button" className="mode-bouton mode-bouton--beta" style={{ '--k': MODES.length + 1 } as CSSProperties} onClick={() => setPublics(true)}>
             <span className="mode-nom"><span>{lang === 'fr' ? 'Monuments' : 'Landmarks'}</span></span>
             <span className="mode-beta">{lang === 'fr' ? 'bêta' : 'beta'}</span>

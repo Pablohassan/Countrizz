@@ -38,6 +38,7 @@ test('partie : le vol tient lieu de 3-2-1, la grille monte à l’arrivée, puis
     new MutationObserver(() => { if (accueil.isConnected && accueil.classList.contains('accueil--sortie')) w.__sortie = true; }).observe(accueil, { attributes: true });
   });
   await page.locator('.accueil-modes .mode-bouton:not(.mode-bouton--defi)', { hasText: /Pays/ }).click();
+  await page.locator('.mode-bouton--niveau', { hasText: /Difficile|Hard/ }).click();   // niveaux (09/12)
   await expect.poll(() => page.evaluate(() => (window as unknown as { __sortie: boolean }).__sortie)).toBe(true);
   await expect(page.locator('.accueil')).toHaveCount(0, { timeout: 10_000 });
   expect((await gameState(page)).screen).toBe('flight');

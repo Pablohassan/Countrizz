@@ -5,17 +5,18 @@ import { describe, expect, it } from 'vitest';
 import type { KeyValueStorage } from '../game/prefs';
 import { openScoreBook } from '../game/scores';
 import { fr } from '../i18n/fr';
-import { bestScores, Home, type EntreeAccueil } from './Home';
+import { bestScores, ChoixNiveau, Home, type EntreeAccueil } from './Home';
 
 const memory = (): KeyValueStorage => { const m = new Map<string, string>(); return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => { m.set(k, v); }, removeItem: (k) => { m.delete(k); } }; };
 const noop = () => {};
 const book = openScoreBook(memory());
 book.write('flag', [{ name: 'Lina', score: 18, at: 1 }]);
 book.write('capital', [{ name: 'Lina', score: 0, at: 2 }]);
+book.write('flag', [{ name: 'Zoé', score: 7, at: 3 }], 'facile');
 const home = (p: { choix?: boolean; entree?: EntreeAccueil; visible?: boolean; sortie?: boolean; fait?: boolean } = {}) => renderToStaticMarkup(createElement(Home, {
   lang: 'fr', m: fr, name: 'Globetrotteur', onLang: noop, onName: noop, canPlay: true, onPlay: noop, onScores: noop, onAbout: noop,
   logo: { angle: null, visible: p.visible ?? true, sur: null, fondu: false }, entree: p.entree ?? 'fondu', choix: p.choix ?? false, sortie: p.sortie ?? false,
-  best: bestScores(book), onChoose: noop, onBack: noop,
+  best: { facile: bestScores(book, 'facile'), difficile: bestScores(book, 'difficile') }, niveau: 'difficile', onChoose: noop, onBack: noop,
   passeport: { n: 63, total: 197 }, onDefi: noop, onPartagerDefi: noop,
   defi: { mode: 'capital', fait: p.fait ? { jour: '2026-12-04', mode: 'capital', score: 80, bonnes: 8, cases: '' } : null },
 }));
@@ -33,7 +34,8 @@ describe('accueil : le choix du mode sur place (mise en scène du 24/10)', () =>
   });
 
   it('les modes : trois boutons, étoiles 1 à 3, record en pastille, « Nouveau » si jamais joué', () => {
-    expect(bestScores(book)).toEqual({ flag: 18, country: null, capital: 0 });
+    expect(bestScores(book, 'difficile')).toEqual({ flag: 18, country: null, capital: 0 });
+    expect(bestScores(book, 'facile')).toEqual({ flag: 7, country: null, capital: null });
     const c = home({ choix: true });
     expect(c.match(/class="mode-bouton"/g)).toHaveLength(3);
     expect(c).toContain('<small>Record</small> 18');
@@ -67,5 +69,18 @@ describe('accueil : le choix du mode sur place (mise en scène du 24/10)', () =>
     const fait = home({ choix: true, fait: true });
     expect(fait).toContain('✓ 80 pts');
     expect(fait).toContain('Fait · toucher pour partager');
+  });
+
+  it('niveaux (09/12) : après un mode classique, Facile ou Difficile, chacun avec son record ; le dernier choisi marqué', () => {
+    const choix = renderToStaticMarkup(createElement(ChoixNiveau, {
+      m: fr, mode: 'flag', retenu: 'facile', best: { facile: bestScores(book, 'facile'), difficile: bestScores(book, 'difficile') }, onChoose: noop,
+    }));
+    expect(choix.match(/class="mode-bouton mode-bouton--niveau/g)).toHaveLength(2);
+    expect(choix.indexOf('Facile')).toBeLessThan(choix.indexOf('Difficile'));
+    expect(choix).toMatch(/mode-bouton--niveau mode-bouton--retenu"[^>]*><span class="mode-nom"><span>Facile<\/span>/);
+    expect(choix).toContain('<small>Record</small> 7');
+    expect(choix).toContain('<small>Record</small> 18');
+    expect(choix).toContain(fr.level.easySub);
+    expect(choix).toContain(fr.level.hardSub);
   });
 });

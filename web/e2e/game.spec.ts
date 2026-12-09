@@ -179,6 +179,7 @@ test('crédit EOX jamais recouvert : accueil, mode, premier vol, question, rév�
   await page.getByRole('button', { name: /^(Jouer|Play)/ }).click();
   await creditFree(page, 'mode');
   await page.locator('.mode-bouton:not(.mode-bouton--defi)', { hasText: /Pays/ }).click();
+  await page.locator('.mode-bouton--niveau', { hasText: /Difficile|Hard/ }).click();   // niveaux (09/12)
   expect((await gameState(page)).screen).toBe('flight');
   await creditFree(page, 'premier vol');
   await page.waitForFunction(() => window.__game?.state.screen === 'question', null, { timeout: 120_000 });
@@ -253,6 +254,7 @@ test.describe('bureau, mise en page', () => {
     await page.getByRole('button', { name: /^(Jouer|Play)/ }).click();
     expect((await box(page.locator('.accueil-modes'))).width).toBeLessThanOrEqual(480);
     await page.locator('.mode-bouton:not(.mode-bouton--defi)', { hasText: /Drapeau/ }).click();
+    await page.locator('.mode-bouton--niveau', { hasText: /Difficile|Hard/ }).click();   // niveaux (09/12)
     await page.waitForFunction(() => window.__game?.state.screen === 'question', null, { timeout: 120_000 });
     for (const b of await page.locator('.reponse-drapeau').all()) {
       const t = await box(b.locator('.reponse-touche')), img = await box(b.locator('img'));

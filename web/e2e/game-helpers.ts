@@ -12,11 +12,13 @@ export async function openHome(page: Page, query = '') {
   await expect(page.getByRole('button', { name: /^(Jouer|Play)/ })).toBeEnabled({ timeout: 180_000 });
 }
 
-/** De l'accueil au 3-2-1 dans le mode dont le bouton porte ce texte. */
-export async function startGame(page: Page, mode: RegExp) {
+/** De l'accueil au premier vol dans le mode dont le bouton porte ce texte, au niveau donné (Difficile sans niveau, 09/12). */
+export async function startGame(page: Page, mode: RegExp, niveau: 'facile' | 'difficile' = 'difficile') {
   await page.getByRole('button', { name: /^(Jouer|Play)/ }).click();
   await expect(page.locator('.mode-bouton')).toHaveCount(5); // le défi du jour (04/12), trois modes, Monuments (bêta, 28/11)
   await page.locator('.mode-bouton:not(.mode-bouton--defi)', { hasText: mode }).click();
+  await expect(page.locator('.mode-bouton--niveau')).toHaveCount(2);
+  await page.locator('.mode-bouton--niveau', { hasText: niveau === 'facile' ? /Facile|Easy/ : /Difficile|Hard/ }).click();
 }
 
 /** Attend la question suivante (ou la fin), répond juste (`ok`) ou faux et attend la révélation ; `false` : partie finie. */

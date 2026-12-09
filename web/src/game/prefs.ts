@@ -3,6 +3,8 @@ export type KeyValueStorage = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'
 
 export const PREF_KEYS = {
   name: 'countrizz:name', lang: 'countrizz:lang', vibrations: 'countrizz:vibrations', sounds: 'countrizz:sons',
+  /** Dernier niveau choisi (spec 2026-12-09) : marqué au choix du niveau, record affiché sur chaque mode. */
+  niveau: 'countrizz:niveau',
   /** « Plus tard » sur l'invitation à installer : on ne la remontre pas. */
   installLater: 'countrizz:installer-plus-tard',
   /** Caches déjà remplis d'avance (appli installée) : la liste des noms, pour ne pas recommencer. */

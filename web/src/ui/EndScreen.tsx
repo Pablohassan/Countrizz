@@ -40,7 +40,7 @@ export function EndScreen({ m, lang, name, result, rounds, records, onReplay, on
       <div className="fin-haut">
         <div>
           <h1 className="fin-titre">{onShareDefi ? m.end.daily : m.end.timeUp}</h1>
-          <p className="fin-mode">{fill(m.end.modeLine, { mode: m.modes[result.mode], name })}</p>
+          <p className="fin-mode">{fill(m.end.modeLine, { mode: result.niveau ? `${m.modes[result.mode]} · ${m.level[result.niveau]}` : m.modes[result.mode], name })}</p>
         </div>
         <div className="fin-passeport">
           <p className="sr">{fillBold(plural(lang, result.correct, m.end.correctOf), { correct: result.correct, total: result.total })} · {result.score} {plural(lang, result.score, m.end.points)}{result.record ? ` · ${m.end.newRecord}` : ''}</p>

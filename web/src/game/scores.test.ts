@@ -80,4 +80,17 @@ describe('carnet de scores sur l\'appareil', () => {
     none.write('country', [e('B', 20, 1)]);
     expect(none.read('country')).toEqual([e('B', 20, 1)]);
   });
+
+  it('niveaux (09/12) : le top 10 d’avant reste celui du Difficile ; le Facile a sa propre table', () => {
+    const m = new Map<string, string>([['countrizz:scores:flag', JSON.stringify([e('Lina', 240, 1)])]]);
+    const s: KeyValueStorage = { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => { m.set(k, v); }, removeItem: (k) => { m.delete(k); } };
+    const book = openScoreBook(s);
+    expect(book.read('flag')).toEqual([e('Lina', 240, 1)]);
+    expect(book.read('flag', 'difficile')).toEqual([e('Lina', 240, 1)]);
+    expect(book.read('flag', 'facile')).toEqual([]);
+    book.write('flag', [e('Malik', 30, 2)], 'facile');
+    expect(m.get('countrizz:scores:flag:facile')).toBe(JSON.stringify([e('Malik', 30, 2)]));
+    expect(openScoreBook(s).read('flag', 'facile')).toEqual([e('Malik', 30, 2)]);
+    expect(openScoreBook(s).read('flag', 'difficile')).toEqual([e('Lina', 240, 1)]);
+  });
 });

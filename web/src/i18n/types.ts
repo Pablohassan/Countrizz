@@ -1,4 +1,4 @@
-import type { Mode } from '../game/types';
+import type { Mode, Niveau } from '../game/types';
 
 /** Formes du pluriel, choisies par `plural` (Intl.PluralRules : en français, 0 et 1 au singulier). */
 export interface Plural { one: string; other: string }
@@ -10,6 +10,8 @@ export interface Messages {
   home: { yourName: string; defaultName: string; play: string; scores: string; about: string; language: string; soon: string; later: string; passport: string };
   /** `videoLabel` : la vidéo pour les lecteurs d'écran (les questions, décoratives, prennent `modes.*` : intro/questions.ts). */
   intro: { skip: string; videoLabel: string };
+  /** Niveaux d'un mode classique (spec 2026-12-09) : leur nom, et ce qui les distingue sur leur bouton. */
+  level: Record<Niveau, string> & { easySub: string; hardSub: string };
   mode: { back: string; player: string; choose: string; record: string; new: string; daily: string; dailySub: string; dailyDone: string; dailyShare: string };
   hud: { quit: string; score: string; secondsLeft: Plural; paused: string; bonus: string };
   reveal: { label: string; correct: string; wrong: string };

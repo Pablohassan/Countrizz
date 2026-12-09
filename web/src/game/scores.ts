@@ -1,5 +1,5 @@
 import { NAME_MAX, truncateGraphemes, type KeyValueStorage } from './prefs';
-import type { Mode } from './types';
+import type { Mode, Niveau } from './types';
 
 export type { KeyValueStorage } from './prefs';
 
@@ -20,15 +20,17 @@ export function insertScore(list: readonly ScoreEntry[], entry: ScoreEntry) {
   return { list: top, rank: i < 0 ? null : i + 1, record: entry.score > (previousBest ?? 0), previousBest };
 }
 
+/** Un top 10 par mode et par niveau (spec 2026-12-09) ; sans niveau : Difficile, la table d'avant les niveaux. */
 export interface ScoreBook {
-  read(mode: Mode): ScoreEntry[];
+  read(mode: Mode, niveau?: Niveau): ScoreEntry[];
   /** false : écrit en mémoire seulement (stockage absent, refusé ou plein). */
-  write(mode: Mode, list: ScoreEntry[]): boolean;
+  write(mode: Mode, list: ScoreEntry[], niveau?: Niveau): boolean;
   /** false : les scores ne survivront pas à la visite (« Ton score ne peut pas être gardé sur cet appareil »). */
   readonly persistent: boolean;
 }
 
-const key = (mode: Mode) => `countrizz:scores:${mode}`;
+/** Le Difficile garde la clé d'avant les niveaux (ses parties étaient jouées avec voisins imposés). */
+const key = (mode: Mode, niveau: Niveau = 'difficile') => `countrizz:scores:${mode}${niveau === 'facile' ? ':facile' : ''}`;
 
 /** Garde ce qui ressemble à une entrée ; nom recoupé ; top 10 trié. Rien d'étranger ne plante l'écran des scores. */
 function sanitize(raw: unknown): ScoreEntry[] {
@@ -49,20 +51,22 @@ function probe(storage: KeyValueStorage | null): boolean {
 export function openScoreBook(storage: KeyValueStorage | null): ScoreBook {
   let persistent = probe(storage);
   /** Ce qui n'a pas pu être écrit : prime sur le stockage pour la suite de la visite. */
-  const memory = new Map<Mode, ScoreEntry[]>();
+  const memory = new Map<string, ScoreEntry[]>();
   return {
     get persistent() { return persistent; },
-    read(mode) {
-      const kept = memory.get(mode);
+    read(mode, niveau) {
+      const k = key(mode, niveau);
+      const kept = memory.get(k);
       if (kept) return kept;
       if (!persistent) return [];
-      try { return sanitize(JSON.parse(storage!.getItem(key(mode)) ?? '[]')); } catch { return []; }
+      try { return sanitize(JSON.parse(storage!.getItem(k) ?? '[]')); } catch { return []; }
     },
-    write(mode, list) {
+    write(mode, list, niveau) {
+      const k = key(mode, niveau);
       if (persistent) {
-        try { storage!.setItem(key(mode), JSON.stringify(list)); memory.delete(mode); return true; } catch { persistent = false; }
+        try { storage!.setItem(k, JSON.stringify(list)); memory.delete(k); return true; } catch { persistent = false; }
       }
-      memory.set(mode, list);
+      memory.set(k, list);
       return false;
     },
   };

@@ -5,6 +5,7 @@ export const fr: Messages = {
   prompts: { flag: 'Quel est son drapeau ?', country: 'Quel est ce pays ?', capital: 'Quelle est sa capitale ?' },
   home: { yourName: 'Ton nom', defaultName: 'Globetrotteur', play: 'Jouer', scores: 'Scores', about: 'À propos', language: 'Langue', soon: 'Bientôt', later: 'Plus tard', passport: 'Passeport {n}/{total}' },
   intro: { skip: 'Passer ›', videoLabel: 'Countrizz : une Terre en pâte à modeler tombe du ciel et montre la France' },
+  level: { facile: 'Facile', difficile: 'Difficile', easySub: 'Vol lent, sans piège', hardSub: 'Vol rapide, voisins en piège' },
   mode: { back: '‹ Retour', player: 'Joueur :', choose: 'Choisis ton mode', record: 'Record', new: 'Nouveau', daily: 'Défi du jour', dailySub: '{mode} · 10 pays', dailyDone: '✓ {score} pts', dailyShare: 'Fait · toucher pour partager' },
   hud: { quit: 'Quitter', score: 'Score', secondsLeft: { one: '{seconds} seconde restante', other: '{seconds} secondes restantes' }, paused: 'Partie en pause', bonus: '+2 s' },
   reveal: { label: '{country} · {capital}', correct: 'Bonne réponse : {answer}', wrong: 'Raté : c’était {answer}' },

@@ -1,5 +1,5 @@
 import { Component, Suspense, lazy, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import type { Lang } from '../game/types';
+import type { Lang, Niveau } from '../game/types';
 import { PREF_KEYS, readPref, writePref, type KeyValueStorage } from '../game/prefs';
 import { detectLang, messages, type Messages } from '../i18n';
 import type { GlobeHandle } from '../globe/GlobeView';
@@ -118,6 +118,8 @@ export function App() {
   useState(() => { sons.setEnabled(sonsOn(readPref(storage, PREF_KEYS.sounds))); });
   useEffect(() => brancherSons(), []);
   const [book] = useState(() => openScoreBook(storage));
+  // le dernier niveau choisi (spec 2026-12-09) ; sans choix encore : Difficile, le niveau des records d'avant les niveaux
+  const [niveau, setNiveau] = useState<Niveau>(() => (readPref(storage, PREF_KEYS.niveau) === 'facile' ? 'facile' : 'difficile'));
   // spec 2026-12-04 : mémoire de chaque mode (poids du tirage), collection de tampons, défi du jour
   const [memoires] = useState(() => ouvrirMemoires(storage));
   const [collection] = useState(() => ouvrirCollection(storage));
@@ -251,8 +253,8 @@ export function App() {
       {homeShown && accueilMonte && !overlay && (
         <Home lang={lang} m={m} name={name} entree={accueilVu ? 'deja' : entree}
           logo={{ angle: logoAngle, visible: phase !== 'intro', sur: entree === 'fondu' ? titreVideo : null, fondu: phase === 'fondu' }}
-          choix={s.screen === 'mode'} sortie={sortie} best={bestScores(book)}
-          onChoose={(mode) => game.dispatch({ type: 'CHOOSE_MODE', mode, seed: seed(), memoire: memoires.lire(mode) })} onBack={() => game.dispatch({ type: 'BACK' })}
+          choix={s.screen === 'mode'} sortie={sortie} best={{ facile: bestScores(book, 'facile'), difficile: bestScores(book, 'difficile') }} niveau={niveau}
+          onChoose={(mode, n) => { setNiveau(n); writePref(storage, PREF_KEYS.niveau, n); game.dispatch({ type: 'CHOOSE_MODE', mode, niveau: n, seed: seed(), memoire: memoires.lire(mode) }); }} onBack={() => game.dispatch({ type: 'BACK' })}
           canPlay={canPlay} onPlay={() => game.dispatch({ type: 'PLAY' })} onScores={() => game.dispatch({ type: 'SHOW_SCORES' })} onAbout={() => setOverlay('about')}
           onLang={(l) => { setLang(l); writePref(storage, PREF_KEYS.lang, l); }}
           onName={(n) => { setName(n); writePref(storage, PREF_KEYS.name, n); }}
@@ -282,8 +284,8 @@ export function App() {
           onShareDefi={s.defi ? () => { const r = defis.lire(s.defi!); return r ? partagerDefi(r) : Promise.resolve('link' as const); } : undefined} />
       )}
       {s.screen === 'scores' && (
-        <ScoresScreen m={m} initialMode={s.mode ?? 'flag'} book={book} me={game.result} onBack={() => game.dispatch({ type: 'BACK' })}
-          onReplay={(mode) => game.dispatch({ type: 'REPLAY', seed: seed(), mode, memoire: memoires.lire(mode) })} />
+        <ScoresScreen m={m} initialMode={s.mode ?? 'flag'} initialNiveau={s.niveau ?? niveau} book={book} me={game.result} onBack={() => game.dispatch({ type: 'BACK' })}
+          onReplay={(mode, n) => game.dispatch({ type: 'REPLAY', seed: seed(), mode, niveau: n, memoire: memoires.lire(mode) })} />
       )}
       </>)}
       {errorShown && (

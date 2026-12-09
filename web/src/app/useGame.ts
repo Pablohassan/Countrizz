@@ -17,6 +17,8 @@ declare global {
   interface Window {
     /** Crochet des e2e (drapeau `countrizz:e2e` ou dev) : l'état du jeu et le résultat de la dernière partie. */
     __game?: { state: GameState; result: GameResult | null };
+    /** Crochet des e2e : durée prévue du dernier vol vers un pays (niveaux, spec 2026-12-09). */
+    __volMs?: number;
   }
 }
 
@@ -76,6 +78,7 @@ export function useGame(o: GameOptions) {
         const rec = records.get(c.cca3);
         if (!rec) continue;
         const vol = g.flyTo(rec, { rapide: c.rapide });
+        if (opts.current.hooks) window.__volMs = vol.durationMs;
         // le souffle du vol épouse sa durée ; un vol remplacé (partie quittée) l'éteint
         souffle.current?.arreter(0.3);
         const s = sons.jouer('vol', { taux: tauxVol(vol.durationMs) });
@@ -162,11 +165,11 @@ export function useGame(o: GameOptions) {
       // défi du jour : hors du top 10 du mode (conditions différentes) ; son résultat, une tentative par jour
       const t = state.tally;
       opts.current.defis?.ecrire({ jour: state.defi, mode: state.mode, score: t.score, bonnes: t.correct, cases: casesDe(t.rounds) });
-      setResult({ flight: state.flight, value: { mode: state.mode, score: t.score, correct: t.correct, total: t.rounds.length, record: false,
+      setResult({ flight: state.flight, value: { mode: state.mode, niveau: null, score: t.score, correct: t.correct, total: t.rounds.length, record: false,
         previousBest: null, rank: null, saved: true, entry: { name: opts.current.name, score: t.score, at: Date.now() } } });
       return;
     }
-    const value = finishGame(opts.current.book, state.mode, state.tally, opts.current.name, Date.now());
+    const value = finishGame(opts.current.book, state.mode, state.niveau ?? 'difficile', state.tally, opts.current.name, Date.now());
     setResult({ flight: state.flight, value });
     if (value.record) opts.current.haptics.play('record');
   }, [state.screen, state.mode, state.flight, state.tally, result]);

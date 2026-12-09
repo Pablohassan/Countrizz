@@ -1,10 +1,12 @@
 import { normalizeName } from '../game/prefs';
 import type { Tally } from '../game/rules';
 import { insertScore, type ScoreBook, type ScoreEntry } from '../game/scores';
-import type { Mode } from '../game/types';
+import type { Mode, Niveau } from '../game/types';
 
 export interface GameResult {
   mode: Mode;
+  /** Niveau joué (spec 2026-12-09) ; `null` : défi du jour. */
+  niveau: Niveau | null;
   score: number;
   correct: number;
   /** Manches répondues (la question en cours au zéro n'est pas comptée). */
@@ -18,12 +20,12 @@ export interface GameResult {
   entry: ScoreEntry;
 }
 
-/** La partie finie entre au top 10 de son mode (spec 2A §3 « Fin » et « Scores », section 5). */
-export function finishGame(book: ScoreBook, mode: Mode, tally: Tally, name: string, at: number): GameResult {
+/** La partie finie entre au top 10 de son mode et de son niveau (spec 2A §3 « Fin » et « Scores », section 5 ; spec 2026-12-09). */
+export function finishGame(book: ScoreBook, mode: Mode, niveau: Niveau, tally: Tally, name: string, at: number): GameResult {
   const entry: ScoreEntry = { name, score: tally.score, at };
-  const r = insertScore(book.read(mode), entry);
-  const saved = book.write(mode, r.list);
-  return { mode, score: tally.score, correct: tally.correct, total: tally.rounds.length, record: r.record, previousBest: r.previousBest, rank: r.rank, saved, entry };
+  const r = insertScore(book.read(mode, niveau), entry);
+  const saved = book.write(mode, r.list, niveau);
+  return { mode, niveau, score: tally.score, correct: tally.correct, total: tally.rounds.length, record: r.record, previousBest: r.previousBest, rank: r.rank, saved, entry };
 }
 
 /**

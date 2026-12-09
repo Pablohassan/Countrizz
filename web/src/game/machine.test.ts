@@ -241,3 +241,51 @@ describe('défi du jour (spec 2026-12-04 §5)', () => {
     expect([again.screen, again.defi]).toEqual(['flight', null]);
   });
 });
+
+describe('niveaux Facile et Difficile (09/12)', () => {
+  const proches = (s: GameState) => s.question!.options.filter((o) => o !== s.question!.cca3 && byCca3.get(s.question!.cca3)!.near.includes(o)).length;
+  const byCca3 = new Map(countries.map((c) => [c.cca3, c]));
+  /** Une partie entière de bonnes réponses : le nombre de leurres proches à chaque manche. */
+  const partie = (niveau: 'facile' | 'difficile', seed: number) => {
+    let s = run([{ type: 'PLAY' }, { type: 'CHOOSE_MODE', mode: 'country', niveau, seed }]);
+    const vus: number[] = [];
+    let t = 0;
+    for (let i = 0; i < 8 && s.screen === 'flight'; i++) {
+      s = reduce(s, { type: 'ARRIVED', flight: s.flight, now: (t += 1_000) });
+      vus.push(proches(s));
+      s = reduce(s, { type: 'ANSWER', index: s.question!.answer, now: (t += 500) });
+      s = reduce(s, { type: 'REVEAL_DONE', now: (t += 100) });
+    }
+    return { s, vus };
+  };
+
+  it('le niveau choisi voyage avec la partie ; sans niveau : Difficile', () => {
+    expect(run([{ type: 'PLAY' }, { type: 'CHOOSE_MODE', mode: 'flag', niveau: 'facile', seed: 1 }]).niveau).toBe('facile');
+    expect(run([{ type: 'PLAY' }, { type: 'CHOOSE_MODE', mode: 'flag', seed: 1 }]).niveau).toBe('difficile');
+  });
+
+  it('Facile : jamais de leurre proche, même sur une longue série', () => {
+    for (let seed = 1; seed <= 40; seed++) expect(partie('facile', seed).vus.every((n) => n === 0)).toBe(true);
+  });
+
+  it('Difficile : la difficulté progressive (1, puis 2 à la 3e bonne réponse d’affilée, 3 dès la 4e)', () => {
+    let monte = 0;
+    for (let seed = 1; seed <= 40; seed++) {
+      const { vus } = partie('difficile', seed);
+      expect(vus[0]).toBeGreaterThanOrEqual(1);
+      if ((vus[4] ?? 0) >= 3) monte++;
+    }
+    expect(monte).toBeGreaterThan(30);
+  });
+
+  it('Rejouer garde le niveau ; depuis les scores, celui de l’onglet', () => {
+    const end = reduce(partie('facile', 3).s, { type: 'TICK', now: 999_000 });
+    expect(reduce(end, { type: 'REPLAY', seed: 9 }).niveau).toBe('facile');
+    const sc = run([{ type: 'SHOW_SCORES' }]);
+    expect(reduce(sc, { type: 'REPLAY', seed: 5, mode: 'flag', niveau: 'facile' }).niveau).toBe('facile');
+  });
+
+  it('défi du jour : hors niveaux', () => {
+    expect(run([{ type: 'PLAY' }, { type: 'CHOOSE_DEFI', jour: '2026-12-09', mode: 'flag', seed: 1 }]).niveau).toBeNull();
+  });
+});

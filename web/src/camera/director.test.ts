@@ -365,6 +365,15 @@ describe('vol cinématique entre pays (spec 2026-12-04)', () => {
     expect(a.flyTo(japan).durationMs).toBeLessThanOrEqual(6000);
     expect(b.flyTo(japan).durationMs).toBeGreaterThanOrEqual(6300);
   });
+
+  it('vol rapide (niveau Difficile, 09/12) : le vol d’avant même avec le réglage pour les pays', () => {
+    const d = new CameraDirector({ ...ref, countryFlight: country });
+    d.update(0);
+    const t = d.flyTo(japan, { rapide: true });
+    expect(t.durationMs).toBeLessThanOrEqual(6000);
+    d.update(t.durationMs);
+    expect(d.flyTo(france).durationMs).toBeGreaterThanOrEqual(6300);
+  });
 });
 
 describe('dézoom au pincement pendant la question (09/12 : jamais de zoom avant, recul jusqu’à la vue d’ensemble)', () => {

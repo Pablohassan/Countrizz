@@ -50,6 +50,9 @@ const REFRAME_MS = { minMs: 300, maxMs: 600 } as const;
  * Pilote de caméra, sans three ni React : la boucle de rendu appelle `update(now)` à chaque frame et place la
  * caméra en `dir · (1 + altitude)`, regard vers l'origine, `up` en haut. Le jeu attend `flyTo`.
  */
+/** Options d'un vol vers un pays : `rapide`, le vol d'avant le 04/12 (niveau Difficile, spec 2026-12-09) même avec `countryFlight`. */
+export interface FlyOptions { rapide?: boolean }
+
 export class CameraDirector {
   private pose: Pose;
   private viewport: Viewport;
@@ -121,12 +124,12 @@ export class CameraDirector {
   setReducedMotion(on: boolean): void { this.reducedMotion = on; }
 
   /** Vole vers la calotte du pays ; `arrived` : true à l'arrivée, false si un autre vol le remplace. */
-  flyTo(target: FrameTarget): FlightTicket {
+  flyTo(target: FrameTarget, o: FlyOptions = {}): FlightTicket {
     this.target = target;
     this.atHome = false;
     const dir = toVec(target.cap.center);
     const altitude = arrivalAltitude(target, this.viewport, this.framing);
-    const c = this.opts.countryFlight;
+    const c = o.rapide ? undefined : this.opts.countryFlight;
     const flight: Partial<FlightParams> | undefined = c && {
       minMs: c.minMs, maxMs: c.maxMs, timeScale: c.timeScale,
       cinematic: { minPeakAltitude: c.peakShare * overviewAltitude(this.viewport, this.framing) },

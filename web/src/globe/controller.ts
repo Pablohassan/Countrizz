@@ -1,5 +1,5 @@
 import type * as THREE from 'three/webgpu';
-import { CameraDirector, type FlightTicket, type FramePose } from '../camera/director';
+import { CameraDirector, type FlightTicket, type FlyOptions, type FramePose } from '../camera/director';
 import { COUNTRY_FLIGHT, FLIGHT, FOV_Y_DEG, FRAMING, PINCH } from '../camera/config';
 import type { FramingParams, Viewport } from '../camera/framing';
 import { safeViewport, type SafeArea } from '../camera/safeArea';
@@ -176,7 +176,7 @@ export class GlobeController {
    * Vole vers le pays. `arrived` : true à l'arrivée (patch chargé, en retard ou en échec : la manche n'attend pas), false
    * si un autre vol l'a remplacé ou si `clear()` est passé entre-temps.
    */
-  flyTo(rec: CountryRecord): FlightTicket {
+  flyTo(rec: CountryRecord, o: FlyOptions = {}): FlightTicket {
     const left = this.target;
     this.target = rec;
     this.timeline = null;
@@ -192,7 +192,7 @@ export class GlobeController {
     this.levelTex = [];
     this.requestImage();
     this.apply();
-    const t = this.director.flyTo(rec);
+    const t = this.director.flyTo(rec, o);
     return {
       durationMs: t.durationMs,
       arrived: t.arrived.then((ok) => {

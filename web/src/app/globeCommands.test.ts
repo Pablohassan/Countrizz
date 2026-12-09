@@ -24,7 +24,7 @@ describe('commandes du globe à chaque changement d’état', () => {
     const [toMode, toFlight] = play(start);
     expect(toMode!.cmds).toEqual([]);
     expect(toFlight!.s.screen).toBe('flight');
-    expect(toFlight!.cmds).toEqual([{ kind: 'enterGame' }, { kind: 'fly', cca3: toFlight!.s.question!.cca3, flight: 1 }]);
+    expect(toFlight!.cmds).toEqual([{ kind: 'enterGame' }, { kind: 'fly', cca3: toFlight!.s.question!.cca3, flight: 1, rapide: true }]);
   });
 
   it('arrivée du premier vol : la question s’affiche une fois', () => {
@@ -40,7 +40,7 @@ describe('commandes du globe à chaque changement d’état', () => {
       { type: 'REVEAL_DONE', now: 3_200 }], q);
     expect(steps[0]!.cmds).toEqual([{ kind: 'answer', result: 'wrong' }]);
     expect(steps[1]!.cmds).toEqual([]);
-    expect(steps[2]!.cmds).toEqual([{ kind: 'fly', cca3: steps[2]!.s.question!.cca3, flight: 2 }]);
+    expect(steps[2]!.cmds).toEqual([{ kind: 'fly', cca3: steps[2]!.s.question!.cca3, flight: 2, rapide: true }]);
     const arrived = play([{ type: 'ARRIVED', flight: 2, now: 5_000 }], steps[2]!.s);
     expect(arrived[0]!.cmds).toEqual([{ kind: 'showQuestion' }]);
     const ok = play([{ type: 'ANSWER', index: arrived[0]!.s.question!.answer, now: 5_100 }], arrived[0]!.s);
@@ -60,9 +60,16 @@ describe('commandes du globe à chaque changement d’état', () => {
     expect(end.screen).toBe('end');
     const steps = play([{ type: 'SHOW_SCORES' }, { type: 'REPLAY', seed: 3 }], end);
     expect(steps[0]!.cmds).toEqual([]);
-    expect(steps[1]!.cmds).toEqual([{ kind: 'enterGame' }, { kind: 'fly', cca3: steps[1]!.s.question!.cca3, flight: steps[1]!.s.flight }]);
+    expect(steps[1]!.cmds).toEqual([{ kind: 'enterGame' }, { kind: 'fly', cca3: steps[1]!.s.question!.cca3, flight: steps[1]!.s.flight, rapide: true }]);
     const back = play([{ type: 'SHOW_SCORES' }, { type: 'BACK' }], end);
     expect(back[1]!.s.screen).toBe('home');
     expect(back[1]!.cmds).toEqual([]);
+  });
+
+  it('vol rapide en Difficile seulement (09/12) ; Facile et défi du jour : le vol lent', () => {
+    const vol = (e: GameEvent) => play([{ type: 'PLAY' }, e])[1]!.cmds.find((c) => c.kind === 'fly');
+    expect(vol({ type: 'CHOOSE_MODE', mode: 'flag', niveau: 'difficile', seed: 1 })).toMatchObject({ rapide: true });
+    expect(vol({ type: 'CHOOSE_MODE', mode: 'flag', niveau: 'facile', seed: 1 })).toMatchObject({ rapide: false });
+    expect(vol({ type: 'CHOOSE_DEFI', jour: '2026-12-09', mode: 'flag', seed: 1 })).toMatchObject({ rapide: false });
   });
 });

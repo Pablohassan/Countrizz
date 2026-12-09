@@ -6,6 +6,13 @@ export const MODES: readonly Mode[] = ['flag', 'country', 'capital'];
 
 export type Lang = 'fr' | 'en';
 
+/**
+ * Niveau d'une partie classique (spec 2026-12-09) : Facile, vol lent (6,3–9 s) et aucun voisin imposé parmi les réponses ;
+ * Difficile, vol d'avant le 04/12 (1,5–6 s) et voisins selon la série.
+ */
+export type Niveau = 'facile' | 'difficile';
+export const NIVEAUX: readonly Niveau[] = ['facile', 'difficile'];
+
 /** Ce dont le tirage a besoin d'un pays. */
 export type DrawCountry = Pick<CountryRecord, 'cca3' | 'region' | 'subregion' | 'neighbors' | 'near' | 'close' | 'cap' | 'name' | 'capital' | 'flag'>;
 

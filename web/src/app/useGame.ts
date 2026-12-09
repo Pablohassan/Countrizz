@@ -75,7 +75,7 @@ export function useGame(o: GameOptions) {
       else if (c.kind === 'fly') {
         const rec = records.get(c.cca3);
         if (!rec) continue;
-        const vol = g.flyTo(rec);
+        const vol = g.flyTo(rec, { rapide: c.rapide });
         // le souffle du vol épouse sa durée ; un vol remplacé (partie quittée) l'éteint
         souffle.current?.arreter(0.3);
         const s = sons.jouer('vol', { taux: tauxVol(vol.durationMs) });

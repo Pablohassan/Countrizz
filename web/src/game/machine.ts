@@ -3,7 +3,7 @@ import { drawQuestion, prochesPour } from './draw';
 import { noter, poids, type Memoire } from './memoire';
 import { createRng } from './rng';
 import { BONUS_MS, emptyTally, GAME_MS, pointsPour, recordAnswer, type Tally } from './rules';
-import type { DrawCountry, Lang, Mode, Question } from './types';
+import type { DrawCountry, Lang, Mode, Niveau, Question } from './types';
 
 /** Écrans du parcours (spec 2A §2) ; « À propos », erreurs et « Tourne ton téléphone » sont des calques de l'interface. */
 export type Screen = 'home' | 'mode' | 'flight' | 'question' | 'reveal' | 'end' | 'scores';
@@ -16,6 +16,8 @@ export interface GameState {
   screen: Screen;
   lang: Lang;
   mode: Mode | null;
+  /** Niveau de la partie classique (spec 2026-12-09) ; `null` : défi du jour (ses propres règles) ou hors partie. */
+  niveau: Niveau | null;
   seed: number;
   /** État du générateur après le dernier tirage (réducteur pur). */
   rngState: number;
@@ -43,7 +45,7 @@ export type GameEvent =
   | { type: 'PLAY' }
   | { type: 'BACK' }
   | { type: 'SHOW_SCORES' }
-  | { type: 'CHOOSE_MODE'; mode: Mode; seed: number; memoire?: Memoire }
+  | { type: 'CHOOSE_MODE'; mode: Mode; niveau?: Niveau; seed: number; memoire?: Memoire }
   | { type: 'CHOOSE_DEFI'; jour: string; mode: Mode; seed: number }
   | { type: 'ARRIVED'; flight: number; now: number }
   | { type: 'ANSWER'; index: number; now: number }
@@ -52,11 +54,11 @@ export type GameEvent =
   | { type: 'PAUSE'; reason: 'hidden' | 'rotate'; now: number }
   | { type: 'RESUME'; reason: 'hidden' | 'rotate'; now: number }
   | { type: 'QUIT' }
-  | { type: 'REPLAY'; seed: number; mode?: Mode; memoire?: Memoire }
+  | { type: 'REPLAY'; seed: number; mode?: Mode; niveau?: Niveau; memoire?: Memoire }
   | { type: 'CHANGE_MODE' };
 
 export const initialState = (lang: Lang): GameState => ({
-  screen: 'home', lang, mode: null, seed: 0, rngState: 0, asked: [], question: null, streak: 0,
+  screen: 'home', lang, mode: null, niveau: null, seed: 0, rngState: 0, asked: [], question: null, streak: 0,
   tally: emptyTally(), clock: createClock(GAME_MS), arrived: false, picked: null, flight: 0, memoire: null, defi: null,
 });
 
@@ -74,8 +76,12 @@ export function drawNext(countries: DrawCountry[], s: GameState, first?: Readonl
   return question ? { question, rngState: rng.state } : null;
 }
 
-/** Leurres proches : selon la série, ou au défi selon le numéro de la manche (mêmes questions pour tous). */
-const prochesDe = (s: Pick<GameState, 'defi' | 'streak' | 'tally'>) => prochesPour(s.defi ? s.tally.rounds.length : s.streak);
+/**
+ * Leurres proches : aucun en Facile (spec 2026-12-09) ; en Difficile selon la série ; au défi selon le numéro de la manche
+ * (mêmes questions pour tous).
+ */
+const prochesDe = (s: Pick<GameState, 'defi' | 'niveau' | 'streak' | 'tally'>) =>
+  s.defi ? prochesPour(s.tally.rounds.length) : s.niveau === 'facile' ? 0 : prochesPour(s.streak);
 const optionsDe = (s: Pick<GameState, 'memoire'>, first?: ReadonlySet<string>) => {
   const m = s.memoire;
   return { first, poids: m ? (cca3: string) => poids(m, cca3) : undefined };
@@ -90,12 +96,12 @@ export function createGame(countries: DrawCountry[], gameMs: number = GAME_MS, f
    * Nouvelle partie : première manche tirée, son vol part tout de suite ; il tient lieu de 3-2-1 (retiré le 24/10 : il
    * doublait le vol, chacun sur son horloge). Chrono pas encore lancé, en pause « vol » : il démarre à l'arrivée.
    */
-  function newGame(s: GameState, mode: Mode, seed: number, memoire: Memoire | null, defi: string | null): GameState {
+  function newGame(s: GameState, mode: Mode, niveau: Niveau | null, seed: number, memoire: Memoire | null, defi: string | null): GameState {
     const rng = createRng(seed);
-    const question = drawQuestion(countries, [], prochesPour(0), mode, s.lang, rng, optionsDe({ memoire }, first));
+    const question = drawQuestion(countries, [], prochesDe({ defi, niveau, streak: 0, tally: emptyTally() }), mode, s.lang, rng, optionsDe({ memoire }, first));
     if (!question) throw new Error('jeu : aucun pays à demander');
     return {
-      ...s, screen: 'flight', mode, seed, rngState: rng.state, asked: [question.cca3], question, streak: 0,
+      ...s, screen: 'flight', mode, niveau, seed, rngState: rng.state, asked: [question.cca3], question, streak: 0,
       tally: emptyTally(), clock: createClock(gameMs, ['flight']), arrived: false, picked: null,
       flight: s.flight + 1, memoire, defi,
     };
@@ -115,9 +121,9 @@ export function createGame(countries: DrawCountry[], gameMs: number = GAME_MS, f
         if (s.screen === 'scores') return { ...s, screen: 'home' };
         return s;
       case 'CHOOSE_MODE':
-        return s.screen === 'mode' ? newGame(s, e.mode, e.seed, e.memoire ?? null, null) : s;
+        return s.screen === 'mode' ? newGame(s, e.mode, e.niveau ?? 'difficile', e.seed, e.memoire ?? null, null) : s;
       case 'CHOOSE_DEFI':
-        return s.screen === 'mode' ? newGame(s, e.mode, e.seed, null, e.jour) : s;
+        return s.screen === 'mode' ? newGame(s, e.mode, null, e.seed, null, e.jour) : s;
       case 'ARRIVED':
         if (e.flight !== s.flight) return s; // un vol remplacé (partie quittée, manche suivante) n'arrive plus
         if (s.screen !== 'flight') return s;
@@ -159,9 +165,10 @@ export function createGame(countries: DrawCountry[], gameMs: number = GAME_MS, f
       case 'QUIT':
         return IN_GAME.includes(s.screen) ? { ...initialState(s.lang), flight: s.flight } : s;
       case 'REPLAY': {
-        // Depuis la fin (même mode) ou l'écran des scores (mode de l'onglet ouvert).
+        // Depuis la fin (même mode, même niveau ; après un défi : Difficile) ou l'écran des scores (onglet ouvert).
         const mode = e.mode ?? s.mode;
-        return (s.screen === 'end' || s.screen === 'scores') && mode ? newGame(s, mode, e.seed, e.memoire ?? null, null) : s;
+        const niveau = e.niveau ?? s.niveau ?? 'difficile';
+        return (s.screen === 'end' || s.screen === 'scores') && mode ? newGame(s, mode, niveau, e.seed, e.memoire ?? null, null) : s;
       }
       case 'CHANGE_MODE':
         return s.screen === 'end' ? { ...s, screen: 'mode' } : s;

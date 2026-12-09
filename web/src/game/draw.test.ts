@@ -172,3 +172,20 @@ describe('drawQuestion', () => {
     for (const c of cibles.slice(3)) expect(first.has(c)).toBe(false);
   });
 });
+
+describe('niveau Facile (09/12) : aucun voisin imposé', () => {
+  it('5 000 graines à 0 proche : aucun leurre parmi les pays proches, quatre réponses distinctes, jamais de drapeaux jumeaux', () => {
+    for (let seed = 1; seed <= 5000; seed++) {
+      const meta = createRng(seed ^ 0x51ed);
+      const mode = MODES[Math.floor(meta.next() * 3)]!;
+      const lang: Lang = meta.next() < 0.5 ? 'fr' : 'en';
+      const q = drawQuestion(all, [], 0, mode, lang, createRng(seed))!;
+      const t = by.get(q.cca3)!;
+      const leurres = q.options.filter((o) => o !== q.cca3);
+      // un pays au continent trop petit peut puiser plus loin, jamais dans ses proches tant qu'il reste mieux
+      expect(leurres.filter((o) => t.near.includes(o)), `graine ${seed} : ${q.cca3} [${leurres.join(' ')}]`).toEqual([]);
+      expect(new Set(q.options.map((o) => labelOf(by.get(o)!, mode, lang))).size).toBe(4);
+      if (mode === 'flag') for (const [a, b] of FLAG_LOOKALIKES) expect(q.options.includes(a) && q.options.includes(b)).toBe(false);
+    }
+  });
+});

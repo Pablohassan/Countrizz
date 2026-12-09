@@ -48,7 +48,8 @@ export { chargerMaquette, tirerMonument } from './monuments/charger';
 
 export interface GlobeHandle {
   /** Vole vers le pays : `durationMs` (le 3-2-1 s'y règle) ; `arrived` à true à l'arrivée, false si remplacé. */
-  flyTo(rec: CountryRecord): FlightTicket;
+  /** `rapide` : le vol d'avant le 04/12 (niveau Difficile, spec 2026-12-09). */
+  flyTo(rec: CountryRecord, o?: { rapide?: boolean }): FlightTicket;
   prefetch(rec: CountryRecord): void;
   showQuestion(): void;
   answer(kind: 'correct' | 'wrong'): void;
@@ -237,7 +238,7 @@ export function GlobeView({ ref, framing, onReady, startAtHome = false, active =
     };
   }, [controller]);
   useImperativeHandle(ref, () => ({
-    flyTo: (rec) => controller.flyTo(rec),
+    flyTo: (rec, o) => controller.flyTo(rec, o),
     prefetch: (rec) => controller.prefetch(rec),
     showQuestion: () => controller.showQuestion(performance.now()),
     answer: (kind) => controller.answer(kind, performance.now()),

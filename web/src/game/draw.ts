@@ -6,10 +6,10 @@ export const FLAG_LOOKALIKES: readonly (readonly [string, string])[] = [['IDN', 
 
 /**
  * Leurres « proches » (voisins terrestres, sinon par la mer : `near`) selon la série de bonnes réponses en cours — décision
- * de l'utilisateur du 04/12 : 1 au départ (« ça doit rester accessible »), 2 à la 3e bonne réponse d'affilée, 3 dès la 4e.
+ * de l'utilisateur du 04/12 (niveau Difficile ; Facile : 0, spec 2026-12-09) : 1 au départ (« ça doit rester accessible »), 2 à la 3e bonne réponse d'affilée, 3 dès la 4e.
  * Au défi du jour, la même échelle suit le numéro de la manche (mêmes questions pour tous).
  */
-export type Proches = 1 | 2 | 3;
+export type Proches = 0 | 1 | 2 | 3;
 export const prochesPour = (n: number): Proches => (n >= 4 ? 3 : n >= 3 ? 2 : 1);
 
 /**

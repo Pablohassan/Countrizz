@@ -33,7 +33,8 @@ export const FLIGHT: Omit<FlightParams, 'alphaRad' | 'reducedMotion' | 'zoom'> =
 export const COUNTRY_FLIGHT: CountryFlight = { minMs: 6300, maxMs: 9000, timeScale: 1 / 0.9, peakShare: 0.75 };
 
 /**
- * Pendant la question, le joueur peut reculer au pincement pour situer le pays (décision du 04/12, après l'essai du 30/11) :
- * dézoom seulement, 15 % au plus ; doigts levés ou réponse donnée, la vue revient au cadrage en 0,8 s.
+ * Pendant la question, le joueur peut reculer au pincement pour situer le pays (essai du 30/11, décisions du 04/12 et du
+ * 09/12) : jamais de zoom avant ; un pincement complet (doigts rapprochés ×2,5) recule jusqu'à la vue d'ensemble, 15 % au
+ * moins pour un pays déjà vu de haut ; doigts levés ou réponse donnée, la vue revient au cadrage en 0,8 s.
  */
-export const PINCH: PinchParams = { maxOut: 1.15, returnMs: 800 };
+export const PINCH: PinchParams = { gestureSpan: 2.5, minOut: 1.15, returnMs: 800 };

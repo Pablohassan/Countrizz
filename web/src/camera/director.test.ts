@@ -367,8 +367,9 @@ describe('vol cinématique entre pays (spec 2026-12-04)', () => {
   });
 });
 
-describe('dézoom au pincement pendant la question (décision du 04/12 : dézoom seulement, 15 % au plus)', () => {
-  const pinch = { maxOut: 1.15, returnMs: 800 };
+describe('dézoom au pincement pendant la question (09/12 : jamais de zoom avant, recul jusqu’à la vue d’ensemble)', () => {
+  const pinch = { gestureSpan: 2.5, minOut: 1.15, returnMs: 800 };
+  const overview = 1.4;   // vue d'ensemble de `opts` (paysage)
   /** Arrivé sur le Japon, question ouverte au pincement ; rend le directeur et l'altitude d'arrivée. */
   const arrive = async () => {
     const d = new CameraDirector({ ...opts, pinch });
@@ -380,13 +381,29 @@ describe('dézoom au pincement pendant la question (décision du 04/12 : dézoom
     return { d, h, t0: t.durationMs + 1 };
   };
 
-  it('rapprocher les doigts (f > 1) recule, au plus de 15 %', async () => {
+  it('un pincement complet (doigts rapprochés ×2,5) recule jusqu’à la vue d’ensemble, pas au-delà', async () => {
+    const { d, h, t0 } = await arrive();
+    expect(h).toBeLessThan(overview / 2);
+    d.allowPinch(true);
+    d.pinch(2.5);
+    expect(d.update(t0 + 2000).altitude).toBeCloseTo(overview, 6);
+    d.pinch(10);
+    expect(d.update(t0 + 4000).altitude).toBeCloseTo(overview, 6);
+  });
+
+  it('à mi-geste, à mi-chemin (échelle log) entre le cadrage du pays et la vue d’ensemble', async () => {
     const { d, h, t0 } = await arrive();
     d.allowPinch(true);
-    d.pinch(1.1);
-    expect(d.update(t0 + 2000).altitude).toBeCloseTo(h * 1.1, 6);
-    d.pinch(10);
-    expect(d.update(t0 + 4000).altitude).toBeCloseTo(h * 1.15, 6);
+    d.pinch(Math.sqrt(2.5));
+    expect(d.update(t0 + 2000).altitude).toBeCloseTo(Math.sqrt(h * overview), 6);
+  });
+
+  it('pays déjà vu de haut : au moins 15 % de recul', async () => {
+    const d = new CameraDirector({ ...opts, pinch });
+    d.update(0);
+    d.allowPinch(true);   // vue d'ensemble, sans pays visé
+    d.pinch(2.5);
+    expect(d.update(2000).altitude).toBeCloseTo(overview * 1.15, 6);
   });
 
   it('écarter les doigts (f < 1) ne zoome jamais plus près que le cadrage du pays', async () => {
@@ -394,7 +411,7 @@ describe('dézoom au pincement pendant la question (décision du 04/12 : dézoom
     d.allowPinch(true);
     d.pinch(0.5);
     expect(d.update(t0 + 2000).altitude).toBeCloseTo(h, 9);
-    d.pinch(1.1); d.update(t0 + 4000);
+    d.pinch(1.5); d.update(t0 + 4000);
     d.pinch(0.1);
     expect(d.update(t0 + 6000).altitude).toBeCloseTo(h, 6);
   });
@@ -402,27 +419,36 @@ describe('dézoom au pincement pendant la question (décision du 04/12 : dézoom
   it('sans question ouverte (vol, révélation) : le pincement est ignoré', async () => {
     const { d, h, t0 } = await arrive();
     expect(d.pinchOpen).toBe(false);
-    d.pinch(1.15);
+    d.pinch(2.5);
     expect(d.update(t0 + 2000).altitude).toBeCloseTo(h, 9);
   });
 
   it('doigts levés : retour au cadrage du pays en 800 ms, sans à-coup', async () => {
     const { d, h, t0 } = await arrive();
     d.allowPinch(true);
-    d.pinch(1.15); d.update(t0 + 2000);
+    d.pinch(2.5); d.update(t0 + 2000);
     d.releasePinch();
     const a = d.update(t0 + 2000);
     const mid = d.update(t0 + 2400).altitude;
-    expect(a.altitude).toBeCloseTo(h * 1.15, 6);
-    expect(mid).toBeLessThan(h * 1.15);
+    expect(a.altitude).toBeCloseTo(overview, 6);
+    expect(mid).toBeLessThan(overview);
     expect(mid).toBeGreaterThan(h);
     expect(d.update(t0 + 2800).altitude).toBeCloseTo(h, 9);
+  });
+
+  it('un nouveau pincement après le retour repart du cadrage du pays', async () => {
+    const { d, h, t0 } = await arrive();
+    d.allowPinch(true);
+    d.pinch(2.5); d.update(t0 + 2000);
+    d.releasePinch(); d.update(t0 + 2000); d.update(t0 + 2800);
+    d.pinch(Math.sqrt(2.5));
+    expect(d.update(t0 + 5000).altitude).toBeCloseTo(Math.sqrt(h * overview), 6);
   });
 
   it('réponse donnée : le pincement se ferme et la vue revient', async () => {
     const { d, h, t0 } = await arrive();
     d.allowPinch(true);
-    d.pinch(1.15); d.update(t0 + 2000);
+    d.pinch(2.5); d.update(t0 + 2000);
     d.allowPinch(false);
     expect(d.pinchOpen).toBe(false);
     d.update(t0 + 2000);
@@ -432,7 +458,7 @@ describe('dézoom au pincement pendant la question (décision du 04/12 : dézoom
   it('un vol parti en plein dézoom repart de la vue affichée, sans saut', async () => {
     const { d, t0 } = await arrive();
     d.allowPinch(true);
-    d.pinch(1.15);
+    d.pinch(2.5);
     const vue = d.update(t0 + 2000).altitude;
     d.flyTo(france);
     expect(d.update(t0 + 2000).altitude).toBeCloseTo(vue, 6);

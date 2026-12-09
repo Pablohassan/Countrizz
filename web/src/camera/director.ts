@@ -7,8 +7,12 @@ export interface FrameTarget { areaKm2: number; cap: { center: LngLat; radiusDeg
 
 export interface CountryFlight { minMs: number; maxMs: number; timeScale: number; peakShare: number }
 
-/** Dézoom du joueur pendant la question (décision du 04/12) : facteur d'altitude maximal, durée du retour au cadrage. */
-export interface PinchParams { maxOut: number; returnMs: number }
+/**
+ * Dézoom du joueur pendant la question (09/12 : jamais de zoom avant, recul jusqu'à la vue d'ensemble) : `gestureSpan`,
+ * rapport d'écart des doigts qui parcourt tout le recul ; `minOut`, recul minimal permis (pays déjà vu de haut) ;
+ * `returnMs`, durée du retour au cadrage.
+ */
+export interface PinchParams { gestureSpan: number; minOut: number; returnMs: number }
 
 export interface DirectorOptions {
   viewport: Viewport;
@@ -70,6 +74,8 @@ export class CameraDirector {
   /** Dézoom du joueur : facteur d'altitude affiché et visé (1 = cadrage du pays), ouvert ou non, retour en cours. */
   private pinchNow = 1;
   private pinchTarget = 1;
+  /** Avancée du geste, de 0 (cadrage du pays) à 1 (vue d'ensemble), en échelle log. */
+  private pinchU = 0;
   private pinchAllowed = false;
   private pinchReleased = false;
   private pinchReturn: { from: number; t0: number } | null = null;
@@ -130,7 +136,7 @@ export class CameraDirector {
 
   /**
    * Ouvre (question affichée) ou ferme (réponse, sortie) le dézoom au pincement ; fermé, la vue revient au cadrage du pays.
-   * Décision du 04/12 : dézoom seulement, au pincement seulement, `pinch.maxOut` au plus.
+   * Dézoom seulement, au pincement seulement, jusqu'à la vue d'ensemble (09/12).
    */
   allowPinch(on: boolean): void {
     this.pinchAllowed = on && !!this.opts.pinch;
@@ -139,10 +145,16 @@ export class CameraDirector {
 
   get pinchOpen(): boolean { return this.pinchAllowed; }
 
-  /** Écart des doigts avant / après le geste : `f` > 1 (doigts rapprochés) recule. Borné entre le cadrage du pays (aucun zoom avant) et `pinch.maxOut`. */
+  /**
+   * Écart des doigts avant / après le geste : `f` > 1 (doigts rapprochés) recule. Borné entre le cadrage du pays (aucun zoom
+   * avant) et la vue d'ensemble (au moins `minOut`) ; un rapprochement de `gestureSpan` parcourt tout le recul.
+   */
   pinch(f: number): void {
     if (!this.pinchAllowed || this.flight || !(f > 0)) return;
-    this.pinchTarget = Math.min(this.opts.pinch!.maxOut, Math.max(1, this.pinchTarget * f));
+    const p = this.opts.pinch!;
+    const cap = Math.max(p.minOut, overviewAltitude(this.viewport, this.framing) / this.pose.altitude);
+    this.pinchU = Math.min(1, Math.max(0, this.pinchU + Math.log(f) / Math.log(p.gestureSpan)));
+    this.pinchTarget = Math.exp(this.pinchU * Math.log(cap));
     this.pinchReleased = false;
     this.pinchReturn = null;
   }
@@ -171,6 +183,7 @@ export class CameraDirector {
     // le dézoom du joueur est repris dans la pose de départ : aucun saut
     if (this.pinchNow !== 1) this.pose = { ...this.pose, altitude: this.pose.altitude * this.pinchNow };
     this.pinchNow = this.pinchTarget = 1;
+    this.pinchU = 0;
     this.pinchAllowed = this.pinchReleased = false;
     this.pinchReturn = null;
     this.spinDegPerSec = 0;
@@ -245,6 +258,7 @@ export class CameraDirector {
     if (this.pinchReleased) {
       this.pinchReleased = false;
       this.pinchTarget = 1;
+      this.pinchU = 0;
       this.pinchReturn = this.pinchNow !== 1 ? { from: Math.log(this.pinchNow), t0: nowMs } : null;
     }
     if (this.pinchReturn) {

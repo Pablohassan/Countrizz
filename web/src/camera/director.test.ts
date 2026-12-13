@@ -374,6 +374,26 @@ describe('vol cinématique entre pays (spec 2026-12-04)', () => {
     d.update(t.durationMs);
     expect(d.flyTo(france).durationMs).toBeGreaterThanOrEqual(6300);
   });
+
+  it('vol rapide (13/12 : « 1 à 2 s de plus pour ceux qui atteignent les 6 s ») : plafond à 7,5 s, les vols plus courts inchangés', () => {
+    // le jeu : cadrage retenu et vol d'avant le 04/12, au format du téléphone
+    const jeu = { ...opts, viewport: { width: 412, height: 915, fovYDeg: 50 }, framing: FRAMING, flight: FLIGHT, countryFlight: country };
+    const singapour = { areaKm2: 728, cap: { center: [103.8, 1.35] as [number, number], radiusDeg: 0.15 } };
+    const espagne = { areaKm2: 505990, cap: { center: [-3.7, 40.2] as [number, number], radiusDeg: 5 } };
+    const sans = new CameraDirector(jeu), avec = new CameraDirector({ ...jeu, rapideCapMs: 7500 });
+    sans.update(0); avec.update(0);
+    expect(sans.flyTo(singapour, { rapide: true }).durationMs).toBe(6000);   // petit pays au loin : touchait le plafond
+    const long = avec.flyTo(singapour, { rapide: true }).durationMs;
+    expect(long).toBeGreaterThan(6000);
+    expect(long).toBeLessThanOrEqual(7500);
+    const a = new CameraDirector(jeu), b = new CameraDirector({ ...jeu, rapideCapMs: 7500 });
+    a.update(0); b.update(0);
+    const court = a.flyTo(espagne, { rapide: true }).durationMs;
+    expect(court).toBeLessThan(6000);
+    expect(b.flyTo(espagne, { rapide: true }).durationMs).toBe(court);
+    // les autres vols (vue d'ensemble, accueil) gardent leur plafond de 6 s
+    expect(avec.flyToOverview().durationMs).toBeLessThanOrEqual(6000);
+  });
 });
 
 describe('dézoom au pincement pendant la question (09/12 : jamais de zoom avant, recul jusqu’à la vue d’ensemble)', () => {

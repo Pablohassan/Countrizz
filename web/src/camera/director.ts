@@ -26,6 +26,8 @@ export interface DirectorOptions {
    * moins à `peakShare` de l'altitude de vue d'ensemble. Absent : les vols entre pays prennent `flight`.
    */
   countryFlight?: CountryFlight;
+  /** Plafond des vols rapides vers un pays (niveau Difficile, 13/12) ; absent : celui de `flight`. */
+  rapideCapMs?: number;
   /** Dézoom au pincement pendant la question ; absent : jamais ouvert. */
   pinch?: PinchParams;
   /** Démarrer sur la vue d'accueil « lever de Terre » (home.ts) plutôt qu'en vue d'ensemble au-dessus de `start`. */
@@ -130,10 +132,10 @@ export class CameraDirector {
     const dir = toVec(target.cap.center);
     const altitude = arrivalAltitude(target, this.viewport, this.framing);
     const c = o.rapide ? undefined : this.opts.countryFlight;
-    const flight: Partial<FlightParams> | undefined = c && {
+    const flight: Partial<FlightParams> | undefined = c ? {
       minMs: c.minMs, maxMs: c.maxMs, timeScale: c.timeScale,
       cinematic: { minPeakAltitude: c.peakShare * overviewAltitude(this.viewport, this.framing) },
-    };
+    } : o.rapide && this.opts.rapideCapMs !== undefined ? { capMs: this.opts.rapideCapMs } : undefined;
     return this.flyToPose({ dir, altitude, up: northUp(dir) }, 0, this.axisTarget, arrivalZoom(target, this.viewport, this.framing), flight);
   }
 

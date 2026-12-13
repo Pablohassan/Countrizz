@@ -83,7 +83,7 @@ for (const [mode, bouton] of MODES) {
         } else {
           const attendu = Math.min(prochesPour(m.streak), dispo);
           if (n !== attendu) e.push(`${t} : ${n} leurre(s) voisin(s) à la série ${m.streak} (attendu ${attendu})`);
-          if (m.volMs > 6000) e.push(`${t} : vol de ${m.volMs} ms en Difficile (6 000 au plus)`);
+          if (m.volMs > 7500) e.push(`${t} : vol de ${m.volMs} ms en Difficile (7 500 au plus, 13/12)`);
         }
       });
       console.log(`${mode} ${niveau}`, JSON.stringify(ms.map((m) => [m.cca3, m.streak, prochesDans(m).n, Math.round(m.volMs)])));

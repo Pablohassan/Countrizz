@@ -33,6 +33,13 @@ export const FLIGHT: Omit<FlightParams, 'alphaRad' | 'reducedMotion' | 'zoom'> =
 export const COUNTRY_FLIGHT: CountryFlight = { minMs: 6300, maxMs: 9000, timeScale: 1 / 0.9, peakShare: 0.75 };
 
 /**
+ * Niveau Difficile (vol d'avant le 04/12) : les vols qui touchaient le plafond de 6 s arrivaient de façon abrupte ; retour de
+ * l'utilisateur du 13/12 : « rajouter 1 à 2 secondes pour ceux qui atteignent les 6 secondes ». Plafond porté à 7,5 s pour les
+ * vols vers un pays de ce niveau ; les vols plus courts ne changent pas.
+ */
+export const RAPIDE_CAP_MS = 7500;
+
+/**
  * Pendant la question, le joueur peut reculer au pincement pour situer le pays (essai du 30/11, décisions du 04/12 et du
  * 09/12) : jamais de zoom avant ; un pincement complet (doigts rapprochés ×2,5) recule jusqu'à la vue d'ensemble, 15 % au
  * moins pour un pays déjà vu de haut ; doigts levés ou réponse donnée, la vue revient au cadrage en 0,8 s.

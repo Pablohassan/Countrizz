@@ -9,12 +9,17 @@ const R = Math.PI / 180;
 /** Demi-côté (px) de la boîte de repli autour de la balise. */
 const REPLI = 20;
 
-/** Pure : `data` = pixels RGBA de l'image SDF (rouge > 128 : dedans) ; un texel sur deux, comme l'essai. */
+/**
+ * Pure : `data` = pixels RGBA de l'image SDF (rouge > 128 : dedans) ; un texel sur deux, comme l'essai. Seuls les texels du
+ * bord (un voisin de la grille dehors) sont projetés : la boîte d'un pays vu en entier est celle de son bord, et projeter tout
+ * l'intérieur bloquait la page 26 à 45 ms à chaque révélation (processeur ×4, mesure du 13/12).
+ */
 export function empriseDepuis(patch: CountryRecord['patch'], data: Uint8ClampedArray, projette: Projette, balise: LngLat): Rect | null {
   const l0 = patch.center[0] * R, f0 = patch.center[1] * R, n = patch.size;
+  const dedans = (i: number, j: number) => i >= 0 && j >= 0 && i < n && j < n && data[(j * n + i) * 4]! > 128;
   let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
   for (let j = 0; j < n; j += 2) for (let i = 0; i < n; i += 2) {
-    if (data[(j * n + i) * 4]! <= 128) continue;
+    if (!dedans(i, j) || (dedans(i - 2, j) && dedans(i + 2, j) && dedans(i, j - 2) && dedans(i, j + 2))) continue;
     // projection azimutale équidistante inverse du patch (patchFrame.ts)
     const x = ((i + 0.5) / n * 2 - 1) * patch.extentRad, y = -((j + 0.5) / n * 2 - 1) * patch.extentRad, c = Math.hypot(x, y);
     const f = c < 1e-9 ? f0 : Math.asin(Math.cos(c) * Math.sin(f0) + (y * Math.sin(c) * Math.cos(f0)) / c);
@@ -29,14 +34,28 @@ export function empriseDepuis(patch: CountryRecord['patch'], data: Uint8ClampedA
 }
 
 const sdfs = new Map<string, Promise<Uint8ClampedArray>>();
+/**
+ * Pixels de l'image SDF du pays. Décodée hors du fil principal (`createImageBitmap`) : `drawImage` d'une `<img>` la décodait
+ * sur place, 17 à 28 ms à chaque révélation (processeur ×4, mesure du 13/12). Sans `OffscreenCanvas` : l'ancien chemin.
+ */
 function lireSdf(url: string): Promise<Uint8ClampedArray> {
   let p = sdfs.get(url);
   if (!p) {
-    p = new Promise<HTMLImageElement>((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = ko; i.src = url; }).then((i) => {
-      const c = document.createElement('canvas'); c.width = i.naturalWidth; c.height = i.naturalHeight;
-      const g = c.getContext('2d', { willReadFrequently: true })!; g.drawImage(i, 0, 0);
-      return g.getImageData(0, 0, c.width, c.height).data;
-    });
+    p = typeof OffscreenCanvas === 'function' && typeof createImageBitmap === 'function'
+      ? fetch(url).then((r) => { if (!r.ok) throw new Error(`${url} : ${r.status}`); return r.blob(); })
+        .then((b) => createImageBitmap(b, { colorSpaceConversion: 'none', premultiplyAlpha: 'none' }))
+        .then((bmp) => {
+          const { width: w, height: h } = bmp;
+          const g = new OffscreenCanvas(w, h).getContext('2d', { willReadFrequently: true })!;
+          g.drawImage(bmp, 0, 0); bmp.close();
+          return g.getImageData(0, 0, w, h).data;
+        })
+      : new Promise<HTMLImageElement>((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = ko; i.src = url; }).then((i) => {
+        const c = document.createElement('canvas'); c.width = i.naturalWidth; c.height = i.naturalHeight;
+        const g = c.getContext('2d', { willReadFrequently: true })!; g.drawImage(i, 0, 0);
+        return g.getImageData(0, 0, c.width, c.height).data;
+      });
+    p.catch(() => sdfs.delete(url));
     sdfs.set(url, p);
   }
   return p;

@@ -26,6 +26,22 @@ describe('empriseDepuis', () => {
     expect(empriseDepuis(PATCH, sdf(() => false), projette, [11, 21])).toEqual({ x0: 190, y0: 370, x1: 230, y1: 410 });
   });
 
+  it('ne projette que le bord du pays (13/12 : à-coup à chaque révélation sur le Pixel) — même boîte que tout l’intérieur', () => {
+    // patch de 16 × 16 ; carré plein [2 ; 14) et son anneau seul (sans [4 ; 12)) : 36 texels lus, dont 20 au bord
+    const P16 = { ...PATCH, size: 16 };
+    const masque = (f: (i: number, j: number) => boolean) => {
+      const d = new Uint8ClampedArray(16 * 16 * 4);
+      for (let j = 0; j < 16; j++) for (let i = 0; i < 16; i++) d[(j * 16 + i) * 4] = f(i, j) ? 255 : 0;
+      return d;
+    };
+    const dans = (a: number, b: number) => (i: number, j: number) => i >= a && i < b && j >= a && j < b;
+    let appels = 0;
+    const compte = (p: LngLat) => { appels++; return projette(p); };
+    const plein = empriseDepuis(P16, masque(dans(2, 14)), compte, [10, 20]);
+    expect(appels).toBe(20);
+    expect(plein).toEqual(empriseDepuis(P16, masque((i, j) => dans(2, 14)(i, j) && !dans(4, 12)(i, j)), projette, [10, 20]));
+  });
+
   it('pays derrière l’horizon et balise invisible : rien', () => {
     expect(empriseDepuis(PATCH, sdf(() => true), (p: LngLat) => ({ ...projette(p), visible: false }), [10, 20])).toBeNull();
   });

@@ -1,6 +1,8 @@
 import * as THREE from 'three/webgpu';
 import { describe, expect, it } from 'vitest';
-import { Globe } from './globe';
+import { DERIVE_CIEL, Globe } from './globe';
+import type { FramePose } from '../camera/director';
+import { toVec } from '../geo/vec';
 
 describe('patchs retirés (pays suivant pas prêt, 404)', () => {
   it('setPatch(null) et setImageLevels(null, null) délient les textures : le cache peut les libérer sans réenvoi', () => {
@@ -70,5 +72,29 @@ describe('Globe.dispose', () => {
     globe.dispose();
     expect(disposed).toBe(owned.size); // une fois chacune
     expect(lent).toBe(0);
+  });
+});
+
+describe('voûte céleste : une toile lointaine qui dérive lentement (14/12)', () => {
+  // « les étoiles tournent trop vite […] elles doivent rester plus lentes au vu de leur distance » : fixé à la Terre, le ciel
+  // défilait aussi vite qu'elle quand la caméra tourne autour ; il ne suit plus que DERIVE_CIEL de son mouvement à l'écran
+  const textures = { day: new THREE.Texture(), night: new THREE.Texture(), surface: new THREE.Texture() };
+  const pose = (lng: number, cut = false): FramePose => ({ dir: toVec([lng, 0]), altitude: 1.4, up: [0, 1, 0], cut, pitch: 0, axisY: 0 });
+  /** Rotation apparente du ciel (vu de la caméra) entre deux images, en degrés. */
+  const apparente = (cut: boolean) => {
+    const g = new Globe('game', { textures }), cam = new THREE.PerspectiveCamera();
+    g.applyPose(pose(0), cam);
+    const avant = cam.quaternion.clone().invert().multiply(g.orientationCiel);
+    g.applyPose(pose(30, cut), cam);
+    const apres = cam.quaternion.clone().invert().multiply(g.orientationCiel);
+    return (avant.angleTo(apres) * 180) / Math.PI;
+  };
+  it('la caméra tourne de 30° autour de la Terre : le ciel ne glisse que de DERIVE_CIEL × 30° à l’écran', () => {
+    expect(DERIVE_CIEL).toBeGreaterThan(0);
+    expect(DERIVE_CIEL).toBeLessThanOrEqual(0.2);
+    expect(apparente(false)).toBeCloseTo(30 * DERIVE_CIEL, 3);
+  });
+  it('coupe franche (pose.cut) : le ciel garde sa place à l’écran, pas de saut', () => {
+    expect(apparente(true)).toBeCloseTo(0, 3);
   });
 });

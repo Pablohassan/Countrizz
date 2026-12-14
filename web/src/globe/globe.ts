@@ -22,6 +22,13 @@ export type GlobeMode = 'mask' | 'game';
 
 /** Durée du fondu d'apparition du ciel (s) : il arrive après le globe, sans à-coup. */
 export const CIEL_FONDU_S = 2.5;
+/**
+ * Part du mouvement de la caméra que le ciel montre à l'écran (14/12) : fixé à la Terre, il défilait aussi vite qu'elle à
+ * chaque vol et pendant la rotation de l'accueil (« les étoiles tournent trop vite […] au vu de leur distance »). Comme au
+ * cinéma, une toile lointaine qui glisse à peine pendant que la planète tourne au premier plan : le ciel suit la caméra
+ * pour 1 − DERIVE_CIEL de sa rotation. Réglable à l'essai : `?derive=` dans l'adresse.
+ */
+export const DERIVE_CIEL = 0.1;
 /** Intensité de la Voie lactée ajoutée au bleu nuit (linéaire ; la texture vaut 1 au plus brillant du bulbe). */
 export const INTENSITE_VOIE_LACTEE = 0.12;
 export type CountryState = keyof typeof STATE;
@@ -64,6 +71,11 @@ export class Globe {
   /** Réglages de la voûte céleste : intensité de la Voie lactée, éclat des étoiles (× 1). */
   readonly reglageCiel = { voie: uniform(INTENSITE_VOIE_LACTEE), etoiles: uniform(1) };
   private ciel: ReturnType<typeof createCiel> | null = null;
+  /** Étoiles et Voie lactée, tournées ensemble (dérive lente, `majCiel`). */
+  private readonly cielGroupe = new THREE.Group();
+  private camPrecedente: THREE.Quaternion | null = null;
+  /** Part du mouvement de la caméra visible sur le ciel (DERIVE_CIEL ; `?derive=`). */
+  deriveCiel = DERIVE_CIEL;
   private cielPose = false;
   private cielDepuis: number | null = null;
   /**
@@ -96,7 +108,9 @@ export class Globe {
       this.setSaturation = earth.setSaturation;
       // voûte céleste vide, compilée avec la scène sous la vidéo ; remplie après l'intro (setCiel)
       this.ciel = createCiel(this.apparitionCiel, this.reglageCiel);
-      this.root.add(sunDisc.sprite, this.beacon.sprite, this.ciel.etoiles, this.ciel.voie);
+      this.cielGroupe.add(this.ciel.etoiles, this.ciel.voie);
+      this.cielGroupe.name = 'voûte céleste';
+      this.root.add(sunDisc.sprite, this.beacon.sprite, this.cielGroupe);
       if (sky) {
         // lumière du soleil et du ciel de la bibliothèque ; l'image garde la couche pays sans voile (canal « pays »)
         this.sunListeners.push(sky.setSun);
@@ -237,9 +251,26 @@ export class Globe {
     // zone libre (D1) : l'axe optique au milieu de la zone, pays vu d'aplomb
     if (camera instanceof OffsetCamera) camera.axisY = pose.axisY;
     camera.updateProjectionMatrix();
+    this.majCiel(camera.quaternion, pose.cut);
     this.setSun(sunDirection(pose));
     this.setLift(liftFactor(pose.altitude));
     for (const f of this.altitudeListeners) f(pose.altitude);
+  }
+
+  /** Orientation de la voûte céleste dans le monde (contrôles). */
+  get orientationCiel(): THREE.Quaternion { return this.cielGroupe.quaternion; }
+
+  /**
+   * Le ciel suit la rotation de la caméra depuis l'image précédente pour 1 − `deriveCiel` : à l'écran, il ne glisse que de
+   * `deriveCiel` de ce mouvement. Coupe franche : il la suit entièrement (garde sa place à l'écran, pas de saut).
+   */
+  private majCiel(cam: THREE.Quaternion, cut: boolean): void {
+    if (this.camPrecedente) {
+      const delta = cam.clone().multiply(this.camPrecedente.clone().invert());
+      const suivi = new THREE.Quaternion().slerp(delta, cut ? 1 : 1 - this.deriveCiel);
+      this.cielGroupe.quaternion.premultiply(suivi).normalize();
+    }
+    (this.camPrecedente ??= new THREE.Quaternion()).copy(cam);
   }
 
   /**

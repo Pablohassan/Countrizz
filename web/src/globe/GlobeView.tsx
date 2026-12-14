@@ -136,7 +136,8 @@ interface Props {
   /**
    * La voûte céleste peut venir (ciel.ts) : l'appli la retient jusqu'à la fin du fondu de l'intro — au fondu, le fond reste la
    * nuit de la vidéo (24/10). Vrai par défaut. `?sansciel` dans l'adresse : jamais (e2e, comparaison de fluidité) ;
-   * `?voie=x`, `?etoiles=x` : réglages à l'essai (intensité de la Voie lactée, éclat des étoiles).
+   * `?voie=x`, `?etoiles=x`, `?derive=x` : réglages à l'essai (intensité de la Voie lactée, éclat des étoiles, part du
+   * mouvement de la caméra que montre le ciel).
    */
   ciel?: boolean;
   /** Progression du chargement des fichiers du globe, 0 à 1 (écran de chargement, D15) ; repart de 0 à chaque essai. */
@@ -451,6 +452,7 @@ function GlobeScene({ controller, generation, active, warmUp, ciel: cielPermis, 
     const reel = (k: string) => { const v = Number(q.get(k)); return q.has(k) && Number.isFinite(v) && v >= 0 ? v : null; };
     if (reel('voie') !== null) globe.reglageCiel.voie.value = reel('voie')!;
     if (reel('etoiles') !== null) globe.reglageCiel.etoiles.value = reel('etoiles')!;
+    if (reel('derive') !== null) globe.deriveCiel = Math.min(1, reel('derive')!);
     const c: { globe: Globe; tex: THREE.Texture | null } = { globe, tex: null };
     ciel.current = c;
     void Promise.all([

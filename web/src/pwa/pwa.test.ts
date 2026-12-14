@@ -100,6 +100,12 @@ describe('service worker : ce qu’il garde (vite.config.ts, runtimeCaching)', (
   it('les affiches, les ancres et la petite Terre de l’intro restent gardées', () => {
     for (const u of ['/intro/affiche-portrait.webp', '/intro/ancres.json', 'https://countrizz.fr/intro/logo-terre.webp']) expect(MOTIF_LOURD.test(u), u).toBe(true);
   });
+  it('le ciel (étoiles, Voie lactée, 14/12) est gardé hors ligne et marqué par une empreinte : changé, il est remplacé', () => {
+    for (const u of ['/ciel/etoiles.bin', '/ciel/voie-lactee.webp', 'https://countrizz.fr/ciel/voie-lactee.webp']) expect(MOTIF_LOURD.test(u), u).toBe(true);
+    const conf = readFileSync(new URL('../../vite.config.ts', import.meta.url), 'utf8');
+    const dossiers = conf.slice(conf.indexOf('function empreintesFichiers'), conf.indexOf('const index ='));
+    expect(dossiers).toContain("'ciel'");
+  });
   it('les niveaux de photos d’un pays vu restent gardés ; le cache des pays tient un tour complet (700 entrées)', () => {
     for (const u of ['/data/patches/img/vat-4-2048.ktx2', '/data/patches/img/fra-0-1024.ktx2', 'https://countrizz.fr/data/patches/img/mco-3-2048.ktx2']) expect(MOTIF_PAYS.test(u), u).toBe(true);
     const conf = readFileSync(new URL('../../vite.config.ts', import.meta.url), 'utf8');

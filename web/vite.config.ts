@@ -25,7 +25,7 @@ const P = 'public';
  */
 function empreintesFichiers(): Record<string, string> {
   const out: Record<string, string> = {};
-  for (const dir of ['textures', 'basis', 'intro', 'fonts', 'icons', 'data/flags', 'data/patches/sdf']) {
+  for (const dir of ['textures', 'basis', 'intro', 'fonts', 'icons', 'ciel', 'data/flags', 'data/patches/sdf']) {
     const d = `${P}/${dir}`;
     if (!existsSync(d)) continue;
     for (const f of readdirSync(d).sort()) if (statSync(`${d}/${f}`).isFile()) out[`/${dir}/${f}`] = empreinte(`${d}/${f}`);

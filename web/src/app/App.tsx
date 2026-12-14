@@ -237,7 +237,7 @@ export function App() {
       <Encre />
       <CodeDuGlobe texts={m.errors} onError={() => setGlobeReady(true)}>
         <Suspense fallback={null}>
-          <GlobeView ref={globe} startAtHome active={phase !== 'intro'} warmUp={homeShown}
+          <GlobeView ref={globe} startAtHome active={phase !== 'intro'} warmUp={homeShown} ciel={phase === 'accueil'}
             onReady={(info) => { setGlobeReady(true); setTier(info.tier); setGlobeError(null); }}
             // globe en échec : le fondu part quand même, et l'écran d'erreur (« Réessayer ») apparaît sous l'accueil
             onError={(e) => { setGlobeReady(true); setGlobeError(e.reason === 'unsupported' ? 'unsupported' : 'load'); }} texts={m.errors} errorUi={false} credit={{ zIndex: 20 }} />

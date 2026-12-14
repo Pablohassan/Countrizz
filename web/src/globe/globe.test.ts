@@ -54,6 +54,7 @@ describe('Globe.dispose', () => {
   it('libère ses géométries et ses matériaux, pas les textures prêtées par l’appelant', () => {
     const textures = { day: new THREE.Texture(), night: new THREE.Texture(), surface: new THREE.Texture() };
     const globe = new Globe('game', { textures, borders: [[[0, 0], [1, 1], [2, 1]]] });
+    globe.setCiel({ n: 1, dir: new Float32Array([1, 0, 0]), mag: new Float32Array([1]), couleur: new Float32Array([1, 1, 1]) }, new THREE.Texture());
     // Ressources distinctes : les sprites (balise, soleil) partagent la géométrie statique de three.
     const owned = new Set<{ addEventListener(type: 'dispose', cb: () => void): void }>();
     globe.root.traverse((o) => {

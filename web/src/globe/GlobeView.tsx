@@ -26,6 +26,7 @@ import { cachesReady } from '../pwa/cache';
 import { createPostProcessing, postOptions } from './postprocessing';
 import { installPhysicalSky, physicalSkyOf, setKeep } from './physicalSky';
 import { fondNuit } from './nuit';
+import { lireCatalogue, preparerVoieLactee } from './ciel';
 import { float } from 'three/tsl';
 import { createRenderer, qualityTier, type Backend, type QualityTier } from './renderer';
 import { lookAt } from './reveal';
@@ -107,6 +108,8 @@ export interface GlobeDebug {
    * processeur plusieurs centaines de millisecondes au démarrage et fausse une mesure de cadence (rotation, 20/10).
    */
   skyReady(): boolean;
+  /** Voûte céleste (ciel.ts) : avancement de son fondu, 0 (pas encore là, au fondu de l'intro) à 1 (entière). */
+  ciel(): number;
 }
 declare global { interface Window { __globe?: GlobeDebug } }
 
@@ -130,6 +133,12 @@ interface Props {
   active?: boolean;
   /** Inactif : compiler maintenant (une image) ; l'appelant le demande peu avant le fondu, pas pendant l'intro. */
   warmUp?: boolean;
+  /**
+   * La voûte céleste peut venir (ciel.ts) : l'appli la retient jusqu'à la fin du fondu de l'intro — au fondu, le fond reste la
+   * nuit de la vidéo (24/10). Vrai par défaut. `?sansciel` dans l'adresse : jamais (e2e, comparaison de fluidité) ;
+   * `?voie=x`, `?etoiles=x` : réglages à l'essai (intensité de la Voie lactée, éclat des étoiles).
+   */
+  ciel?: boolean;
   /** Progression du chargement des fichiers du globe, 0 à 1 (écran de chargement, D15) ; repart de 0 à chaque essai. */
   onLoading?(progress: number): void;
   /** Le GPU a été perdu : le renderer se recrée (`onReady` suivra, ou `onError` « lost »). */
@@ -166,7 +175,7 @@ class Unsupported extends Component<{ children: ReactNode; ui: boolean; texts: M
 }
 
 /** Globe plein cadre : R3F habille `Globe` ; l'état (caméra, pays, patchs) vit dans `GlobeController`. */
-export function GlobeView({ ref, framing, onReady, startAtHome = false, active = true, warmUp = false, onLoading, onLost, onError, texts = fr.errors, errorUi = true, credit }: Props) {
+export function GlobeView({ ref, framing, onReady, startAtHome = false, active = true, warmUp = false, ciel = true, onLoading, onLost, onError, texts = fr.errors, errorUi = true, credit }: Props) {
   const [controller] = useState(() => new GlobeController('/', matchMedia('(prefers-reduced-motion: reduce)').matches, startAtHome));
   const [generation, setGeneration] = useState(0);
   // Caméra décentrée (zone libre, D1) : une par GlobeView, réutilisée par les Canvas recréés après une perte du GPU.
@@ -285,7 +294,7 @@ export function GlobeView({ ref, framing, onReady, startAtHome = false, active =
             return info.renderer;
           }}
         >
-          <GlobeScene controller={controller} generation={generation} active={active} warmUp={warmUp} onReady={(info) => { recreating.current = false; onReady?.(info); }}
+          <GlobeScene controller={controller} generation={generation} active={active} warmUp={warmUp} ciel={ciel} onReady={(info) => { recreating.current = false; onReady?.(info); }}
             onLoading={(p) => signals.current.onLoading?.(p)}
             onError={(e) => { setLoadError(String(e)); fail({ reason: 'load', detail: String(e) }); }} onCut={() => setCuts((c) => c + 1)} onDpr={setDprProp}
             degradation={degradation} onDegrade={onDegrade} events={events} measure={measure} />
@@ -304,14 +313,14 @@ export function GlobeView({ ref, framing, onReady, startAtHome = false, active =
 }
 
 interface SceneProps {
-  controller: GlobeController; generation: number; active: boolean; warmUp: boolean; onReady?: Props['onReady'];
+  controller: GlobeController; generation: number; active: boolean; warmUp: boolean; ciel: boolean; onReady?: Props['onReady'];
   onLoading(p: number): void; onError(e: unknown): void; onCut(): void; onDpr(dpr: number): void;
   /** Repli en cours (tenu par GlobeView) ; `onDegrade` le fait avancer, `events` l'historise, `measure` nourrit l'encart. */
   degradation: Degradation; onDegrade(d: Degradation, reason: 'lenteur' | 'format'): void;
   events: { current: MeasureState['events'] }; measure: { current: MeasureState | null };
 }
 
-function GlobeScene({ controller, generation, active, warmUp, onReady, onLoading, onError, onCut, onDpr, degradation, onDegrade, events, measure }: SceneProps) {
+function GlobeScene({ controller, generation, active, warmUp, ciel: cielPermis, onReady, onLoading, onError, onCut, onDpr, degradation, onDegrade, events, measure }: SceneProps) {
   const renderer = useThree((s) => s.gl) as unknown as THREE.WebGPURenderer & { userData: { backend: Backend; tier: QualityTier; maxTexture2D: number; gpuErrors: { n: number; first: string } } };
   const camera = useThree((s) => s.camera) as THREE.PerspectiveCamera;
   const scene = useThree((s) => s.scene) as unknown as THREE.Scene;
@@ -430,6 +439,35 @@ function GlobeScene({ controller, generation, active, warmUp, onReady, onLoading
     scene.background = new THREE.Color().setRGB(...fondNuit(physicalSkyOf(renderer)?.calibration.whiteBalance), THREE.LinearSRGBColorSpace);
   }, [scene, renderer]);
 
+  // Voûte céleste (ciel.ts, 14/12) : catalogue d'étoiles et Voie lactée chargés APRÈS le globe (rien au démarrage) et après
+  // le fondu de l'intro (`ciel`, posé par l'appli à l'accueil) : au fondu, le fond reste la nuit de la vidéo (24/10) ; puis
+  // le ciel entre en fondu. Une fois par globe. En échec (hors ligne, rien en cache), le ciel reste uni, comme avant.
+  const ciel = useRef<{ globe: Globe; tex: THREE.Texture | null } | null>(null);
+  useEffect(() => {
+    if (!globe || globe.mode !== 'game' || !active || !cielPermis || ciel.current?.globe === globe) return;
+    const q = new URLSearchParams(location.search);
+    if (q.has('sansciel')) return;
+    // réglages à l'essai sur téléphone : `?voie=0.2` (intensité de la Voie lactée), `?etoiles=1.5` (éclat des étoiles)
+    const reel = (k: string) => { const v = Number(q.get(k)); return q.has(k) && Number.isFinite(v) && v >= 0 ? v : null; };
+    if (reel('voie') !== null) globe.reglageCiel.voie.value = reel('voie')!;
+    if (reel('etoiles') !== null) globe.reglageCiel.etoiles.value = reel('etoiles')!;
+    const c: { globe: Globe; tex: THREE.Texture | null } = { globe, tex: null };
+    ciel.current = c;
+    void Promise.all([
+      fetch('/ciel/etoiles.bin').then((r) => { if (!r.ok) throw new Error(`etoiles.bin : HTTP ${r.status}`); return r.arrayBuffer(); }),
+      new THREE.TextureLoader().loadAsync('/ciel/voie-lactee.webp'),
+    ]).then(([bin, t]) => {
+      if (ciel.current !== c) { t.dispose(); return; }
+      c.tex = preparerVoieLactee(t);
+      globe.setCiel(lireCatalogue(bin), c.tex);
+    }, (e: unknown) => console.warn('ciel non chargé, le fond reste uni', e));
+  }, [globe, active, cielPermis]);
+  // le globe change (recréation après perte du GPU) ou la scène s'en va : son ciel part avec lui
+  useEffect(() => () => {
+    const c = ciel.current;
+    if (c && c.globe === globe) { c.tex?.dispose(); ciel.current = null; }
+  }, [globe]);
+
   // Accessoires (avion de l'accueil) : un hôte par scène, donc par renderer ; recréés après une perte du GPU.
   const host = useMemo(() => createAccessoryHost(scene, { unveil: (m) => setKeep(m, float(1)) }), [scene]);
   useEffect(() => {
@@ -495,6 +533,7 @@ function GlobeScene({ controller, generation, active, warmUp, onReady, onLoading
       beacon: () => globeRef.current?.beaconShown ?? false,
       imageSlots: () => controller.imageSlots,
       skyReady: () => skyReadyRef.current,
+      ciel: () => globeRef.current?.apparitionCiel.value ?? 0,
     };
     window.__globe = debug;
   }, [renderer, camera, size.width, size.height, generation]); // eslint-disable-line react-hooks/exhaustive-deps -- controller est stable, le globe passe par sa ref

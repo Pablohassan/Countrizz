@@ -1,5 +1,5 @@
 import * as THREE from 'three/webgpu';
-import { color } from 'three/tsl';
+import { color, uniform } from 'three/tsl';
 import type { FramePose } from '../camera/director';
 import { sunDirection } from '../camera/sun';
 import type { LngLat, PatchMeta } from '../data/types';
@@ -13,12 +13,17 @@ import { createEarthMaterial } from './earth';
 import { OffsetCamera } from './offsetCamera';
 import type { createImageLayer } from './imageLayer';
 import { tangentFrame } from './patchFrame';
-import { createStars } from './stars';
+import { createCiel, type Catalogue } from './ciel';
 import { createSunDisc } from './sunDisc';
 import { setKeep, type PhysicalSky } from './physicalSky';
 import type { GlobeTextures } from './textures';
 
 export type GlobeMode = 'mask' | 'game';
+
+/** Durée du fondu d'apparition du ciel (s) : il arrive après le globe, sans à-coup. */
+export const CIEL_FONDU_S = 2.5;
+/** Intensité de la Voie lactée ajoutée au bleu nuit (linéaire ; la texture vaut 1 au plus brillant du bulbe). */
+export const INTENSITE_VOIE_LACTEE = 0.12;
 export type CountryState = keyof typeof STATE;
 
 /** Habillage du mode jeu ; absent en mode masque. */
@@ -54,6 +59,13 @@ export class Globe {
   private beaconDir: Vec3 | null = null;
   private readonly cameraPosition = new THREE.Vector3(0, 0, 3);
   private hasPatch = false;
+  /** Fondu d'apparition de la voûte céleste (étoiles et Voie lactée, ciel.ts), 0 → 1 en `CIEL_FONDU_S` après son arrivée. */
+  readonly apparitionCiel = uniform(0);
+  /** Réglages de la voûte céleste : intensité de la Voie lactée, éclat des étoiles (× 1). */
+  readonly reglageCiel = { voie: uniform(INTENSITE_VOIE_LACTEE), etoiles: uniform(1) };
+  private ciel: ReturnType<typeof createCiel> | null = null;
+  private cielPose = false;
+  private cielDepuis: number | null = null;
   /**
    * Texture vide de la couche pays. Un patch retiré est remplacé par la texture vide DE SA couche (`clear`) avant que le
    * cache ne le libère : libérée mais encore liée, three la réenverrait (SDF depuis un ImageBitmap fermé ; KTX2 recréé,
@@ -82,7 +94,9 @@ export class Globe {
       const sunDisc = createSunDisc();
       this.sunListeners.push(earth.setSun, sunDisc.setDirection);
       this.setSaturation = earth.setSaturation;
-      this.root.add(createStars(), sunDisc.sprite, this.beacon.sprite);
+      // voûte céleste vide, compilée avec la scène sous la vidéo ; remplie après l'intro (setCiel)
+      this.ciel = createCiel(this.apparitionCiel, this.reglageCiel);
+      this.root.add(sunDisc.sprite, this.beacon.sprite, this.ciel.etoiles, this.ciel.voie);
       if (sky) {
         // lumière du soleil et du ciel de la bibliothèque ; l'image garde la couche pays sans voile (canal « pays »)
         this.sunListeners.push(sky.setSun);
@@ -186,12 +200,26 @@ export class Globe {
   /** Horloge des animations propres au globe (pulsation de la balise, fondu de la première photo), en secondes. */
   setTime(seconds: number): void {
     this.beacon.setTime(seconds);
+    if (this.cielPose && this.apparitionCiel.value < 1) {
+      this.cielDepuis ??= seconds;
+      this.apparitionCiel.value = Math.min(1, (seconds - this.cielDepuis) / CIEL_FONDU_S);
+    }
     const f = this.imageFade;
     if (f.progress < 1 && f.seconds > 0 && this.slotTex.some((t) => t !== null)) {
       f.since ??= seconds;
       f.progress = Math.min(1, (seconds - f.since) / f.seconds);
       this.images.forEach((img, i) => { img.uniforms.opacity.value = this.slotOpacity[i]! * f.progress; });
     }
+  }
+
+  /**
+   * Voûte céleste (ciel.ts) : les étoiles du catalogue et la Voie lactée (`voie`, texture prêtée : l'appelant la libère),
+   * chargées après le globe, posées une seule fois ; elles entrent en fondu.
+   */
+  setCiel(cat: Catalogue, voie: THREE.Texture | null): void {
+    if (!this.ciel || this.cielPose) return;
+    this.ciel.remplir(cat, voie);
+    this.cielPose = true;
   }
 
   /** Place la caméra (regard vers le centre, `up` en haut, puis tangage) et le soleil pour la pose de la frame. */
@@ -227,6 +255,7 @@ export class Globe {
       }
     });
     this.placeholder.dispose();
+    this.ciel?.provisoire.dispose();
     for (const img of this.images) img.dispose();
   }
 

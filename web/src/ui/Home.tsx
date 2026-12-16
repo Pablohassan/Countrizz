@@ -1,4 +1,4 @@
-import { useEffect, useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import type { Lang, Mode, Niveau } from '../game/types';
 import { MODES, NIVEAUX } from '../game/types';
 import { TEMPS, type Public } from './public-monuments';
@@ -46,6 +46,18 @@ export function ChoixNiveau({ m, mode, retenu, best, onChoose }: { m: Messages; 
       <Record_ m={m} best={best[n][mode]} />
     </button>
   ))}</>);
+}
+
+/**
+ * « Jouer » (16/12 : plus de nom par défaut, on écrit son nom avant de jouer) : sans nom, la partie ne part pas et le champ
+ * est désigné (`manque`) ; avec un nom, il est gardé (recoupé) puis la partie part. Vrai : la partie part.
+ */
+export function jouer(draft: string, h: { onName(name: string): void; onPlay(): void; manque(): void }): boolean {
+  const n = normalizeName(draft, '');
+  if (!n) { h.manque(); return false; }
+  h.onName(n);
+  h.onPlay();
+  return true;
 }
 
 interface Props {
@@ -100,7 +112,13 @@ export function Home({ lang, m, name, onLang, onName, logo, entree, canPlay, onP
   const [pourMode, setPourMode] = useState<Mode | null>(null);
   useEffect(() => { if (!choix) { setPublics(false); setPourMode(null); } }, [choix]);
   const [apparition] = useState(entree);
+  // « Jouer » touché sans nom : l'étiquette le demande et le champ secoue, jusqu'à ce qu'un nom soit écrit
+  const [manque, setManque] = useState(false);
+  const champ = useRef<HTMLInputElement>(null);
   const commit = () => { const n = normalizeName(draft, ''); setDraft(n); onName(n); };
+  const garder = (n: string) => { setDraft(n); if (n !== name) onName(n); };
+  const signaler = () => { setManque(false); requestAnimationFrame(() => setManque(true)); champ.current?.focus(); };
+  const sansNom = manque && !normalizeName(draft, '');
   const cls = `accueil accueil--${apparition}${logo.visible ? ' accueil--visible' : ''}${choix ? ' accueil--choix' : ''}${sortie ? ' accueil--sortie' : ''}`;
   return (
     <div className={cls}>
@@ -113,15 +131,15 @@ export function Home({ lang, m, name, onLang, onName, logo, entree, canPlay, onP
       <button type="button" className="ecran-retour accueil-retour" inert={!choix || sortie} onClick={() => (publics ? setPublics(false) : pourMode ? setPourMode(null) : onBack())}><span>{m.mode.back}</span></button>
       <LogoTitle angle={logo.angle} visible={logo.visible} entree={apparition === 'fondu' ? 'fondu' : apparition === 'pop' ? 'pop' : 'deja'} sur={logo.sur} fondu={logo.fondu} />
       <div className="accueil-commandes" inert={choix || sortie}>
-        <label className="accueil-nom">
-          <span className="accueil-nom-etiquette">{m.home.yourName}</span>
+        <label className={`accueil-nom${sansNom ? ' accueil-nom--manque' : ''}`}>
+          <span className="accueil-nom-etiquette" aria-live="polite">{sansNom ? m.home.nameRequired : m.home.yourName}</span>
           <span className="accueil-nom-puits">
-            <input value={draft} placeholder={m.home.defaultName} maxLength={NAME_MAX * 4} autoComplete="nickname" spellCheck={false}
+            <input ref={champ} value={draft} placeholder={m.home.namePrompt} maxLength={NAME_MAX * 4} autoComplete="nickname" spellCheck={false}
               onChange={(e) => setDraft(e.target.value)} onBlur={commit} onKeyDown={(e) => { if (e.key === 'Enter') (e.target as HTMLInputElement).blur(); }} />
             <svg className="accueil-nom-crayon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.25V21h3.75L17.8 9.94l-3.75-3.75L3 17.25z" fill="currentColor" /><path d="M20.7 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z" fill="currentColor" opacity=".7" /></svg>
           </span>
         </label>
-        <button type="button" className="accueil-jouer" disabled={!canPlay} onClick={onPlay}>
+        <button type="button" className="accueil-jouer" disabled={!canPlay} onClick={() => jouer(draft, { onName: garder, onPlay, manque: signaler })}>
           <span className="accueil-jouer-3d"><span className="accueil-jouer-face">
             <span className="accueil-jouer-texte">{m.home.play}</span>
             <svg viewBox="0 0 66 43" aria-hidden="true"><path className="chevron chevron-3" fill="#fff" d="M40 0l26 21.5L40 43H30l26-21.5L30 0z" /><path className="chevron chevron-2" fill="#fff" opacity=".8" d="M20 0l26 21.5L20 43H10l26-21.5L10 0z" /><path className="chevron chevron-1" fill="#f7dc6f" d="M0 0l26 21.5L0 43h0l16-21.5L0 0z" /></svg>

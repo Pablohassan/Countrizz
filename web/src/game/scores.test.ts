@@ -94,3 +94,11 @@ describe('carnet de scores sur l\'appareil', () => {
     expect(openScoreBook(s).read('flag', 'difficile')).toEqual([e('Lina', 240, 1)]);
   });
 });
+
+describe('scores sans nom (16/12 : « efface les scores de Globetrotteur »)', () => {
+  it('une partie enregistrée sans nom, ou sous le nom par défaut, n\'est plus relue : le top 10 ne garde que des joueurs nommés', () => {
+    const s = memory();
+    s.setItem('countrizz:scores:flag', JSON.stringify([e('', 300, 1), e('Globetrotteu', 250, 2), e('Globetrotter', 240, 3), e('  ', 230, 4), e('Lina', 120, 5)]));
+    expect(openScoreBook(s).read('flag').map((x) => x.name)).toEqual(['Lina']);
+  });
+});

@@ -32,12 +32,18 @@ export interface ScoreBook {
 /** Le Difficile garde la clé d'avant les niveaux (ses parties étaient jouées avec voisins imposés). */
 const key = (mode: Mode, niveau: Niveau = 'difficile') => `countrizz:scores:${mode}${niveau === 'facile' ? ':facile' : ''}`;
 
-/** Garde ce qui ressemble à une entrée ; nom recoupé ; top 10 trié. Rien d'étranger ne plante l'écran des scores. */
+/**
+ * Partie sans nom : enregistrée vide (affichée « Globetrotteur »), ou sous le nom par défaut. Le nom est obligatoire depuis
+ * le 16/12 et ces parties sont effacées à la demande de l'utilisateur (« efface les scores de Globetrotteur »).
+ */
+const sansNom = (name: string) => !name.trim() || /^globe-?trott/i.test(name.trim());
+
+/** Garde ce qui ressemble à une entrée nommée ; nom recoupé ; top 10 trié. Rien d'étranger ne plante l'écran des scores. */
 function sanitize(raw: unknown): ScoreEntry[] {
   if (!Array.isArray(raw)) return [];
   return raw
     .filter((x): x is ScoreEntry => !!x && typeof x === 'object' && typeof x.name === 'string'
-      && Number.isFinite(x.score) && Number.isFinite(x.at))
+      && Number.isFinite(x.score) && Number.isFinite(x.at) && !sansNom(x.name))
     .map((x) => ({ name: truncateGraphemes(x.name, NAME_MAX), score: x.score, at: x.at }))
     .sort(order)
     .slice(0, TOP);

@@ -41,15 +41,14 @@ describe('écrans hors partie (D12, D13 ; le choix du mode D9 vit dans l’accue
 
   it('scores S2 : onglet du mode, 1ᵉʳ en jaune, la partie du joueur en violet « · toi », liste vide', () => {
     const book = openScoreBook(memory());
-    // un joueur sans nom est enregistré sans nom : l'écran montre le nom par défaut de la langue, entier (« Globetrotteur »
-    // a 13 caractères, un nom saisi 12 au plus : enregistré tel quel, il serait recoupé à la relecture)
-    book.write('country', [{ name: 'Lina', score: 240, at: 1 }, { name: '', score: 190, at: 3 }]);
-    const html = renderToStaticMarkup(createElement(ScoresScreen, { m: fr, initialMode: 'country', initialNiveau: 'difficile', book, me: result({ entry: { name: '', score: 190, at: 3 } }), onBack: noop, onReplay: noop }));
+    // le nom est obligatoire depuis le 16/12 : les parties sans nom ne sont plus relues (scores.test.ts)
+    book.write('country', [{ name: 'Lina', score: 240, at: 1 }, { name: 'Tom', score: 190, at: 3 }]);
+    const html = renderToStaticMarkup(createElement(ScoresScreen, { m: fr, initialMode: 'country', initialNiveau: 'difficile', book, me: result({ entry: { name: 'Tom', score: 190, at: 3 } }), onBack: noop, onReplay: noop }));
     expect(html).toContain('Top scores');
     expect(html).toContain('aria-selected="true" class="onglet"><span>Pays</span>');
     expect(html).toContain('scores-ligne scores-ligne--premier');
     expect(html).toContain('scores-ligne scores-ligne--toi');
-    expect(html).toContain('Globetrotteur · toi');
+    expect(html).toContain('Tom · toi');
     const empty = renderToStaticMarkup(createElement(ScoresScreen, { m: fr, initialMode: 'flag', initialNiveau: 'difficile', book, me: null, onBack: noop, onReplay: noop }));
     expect(empty).toContain('Pas encore de score dans ce mode');
   });
@@ -57,11 +56,11 @@ describe('écrans hors partie (D12, D13 ; le choix du mode D9 vit dans l’accue
   it('scores par niveau (09/12) : choix Facile / Difficile sous les modes ; la partie « · toi » seulement dans son niveau', () => {
     const book = openScoreBook(memory());
     book.write('country', [{ name: 'Lina', score: 240, at: 1 }]);
-    book.write('country', [{ name: '', score: 190, at: 3 }], 'facile');
-    const me = result({ niveau: 'facile', entry: { name: '', score: 190, at: 3 } });
+    book.write('country', [{ name: 'Tom', score: 190, at: 3 }], 'facile');
+    const me = result({ niveau: 'facile', entry: { name: 'Tom', score: 190, at: 3 } });
     const facile = renderToStaticMarkup(createElement(ScoresScreen, { m: fr, initialMode: 'country', initialNiveau: 'facile', book, me, onBack: noop, onReplay: noop }));
     expect(facile).toContain('aria-selected="true" class="onglet onglet--niveau"><span>Facile</span>');
-    expect(facile).toContain('Globetrotteur · toi');
+    expect(facile).toContain('Tom · toi');
     expect(facile).not.toContain('Lina');
     const difficile = renderToStaticMarkup(createElement(ScoresScreen, { m: fr, initialMode: 'country', initialNiveau: 'difficile', book, me, onBack: noop, onReplay: noop }));
     expect(difficile).toContain('Lina');

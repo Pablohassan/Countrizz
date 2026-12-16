@@ -111,7 +111,7 @@ test('défi du jour : 10 manches, vol lent, leurres selon le numéro de la manch
   });
   // un autre joueur, le même jour : les mêmes trois premières manches
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, locale: 'fr-FR', serviceWorkers: 'block',
-    storageState: { cookies: [], origins: [{ origin: new URL(page.url()).origin, localStorage: [{ name: 'countrizz:e2e', value: '1' }] }] } });
+    storageState: { cookies: [], origins: [{ origin: new URL(page.url()).origin, localStorage: [{ name: 'countrizz:e2e', value: '1' }, { name: 'countrizz:name', value: 'Testeur' }] }] } });
   const autre = await ctx.newPage();
   await openHome(autre, '&partie=600000');
   await autre.getByRole('button', { name: /^(Jouer|Play)/ }).click();

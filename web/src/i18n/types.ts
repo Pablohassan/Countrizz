@@ -7,7 +7,7 @@ export interface Plural { one: string; other: string }
 export interface Messages {
   modes: Record<Mode, string>;
   prompts: Record<Mode, string>;
-  home: { yourName: string; defaultName: string; play: string; scores: string; about: string; language: string; soon: string; later: string; passport: string };
+  home: { yourName: string; defaultName: string; namePrompt: string; nameRequired: string; play: string; scores: string; about: string; language: string; soon: string; later: string; passport: string };
   /** `videoLabel` : la vidéo pour les lecteurs d'écran (les questions, décoratives, prennent `modes.*` : intro/questions.ts). */
   intro: { skip: string; videoLabel: string };
   /** Niveaux d'un mode classique (spec 2026-12-09) : leur nom, et ce qui les distingue sur leur bouton. */

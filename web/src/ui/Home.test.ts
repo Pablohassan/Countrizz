@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import type { KeyValueStorage } from '../game/prefs';
 import { openScoreBook } from '../game/scores';
 import { fr } from '../i18n/fr';
-import { bestScores, ChoixNiveau, Home, type EntreeAccueil } from './Home';
+import { bestScores, ChoixNiveau, Home, jouer, type EntreeAccueil } from './Home';
 
 const memory = (): KeyValueStorage => { const m = new Map<string, string>(); return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => { m.set(k, v); }, removeItem: (k) => { m.delete(k); } }; };
 const noop = () => {};
@@ -82,5 +82,23 @@ describe('accueil : le choix du mode sur place (mise en scène du 24/10)', () =>
     expect(choix).toContain('<small>Record</small> 18');
     expect(choix).toContain(fr.level.easySub);
     expect(choix).toContain(fr.level.hardSub);
+  });
+});
+
+describe('accueil : un nom avant de jouer (16/12)', () => {
+  it('pas de nom par défaut dans le champ : une invite à l\'écrire', () => {
+    const html = home();
+    expect(html).toContain('placeholder="Écris ton nom"');
+    expect(html).not.toContain('placeholder="Globetrotteur"');
+  });
+
+  it('« Jouer » sans nom : la partie ne part pas, le champ du nom est désigné ; avec un nom : il est gardé, la partie part', () => {
+    const appels: string[] = [];
+    const h = { onName: (n: string) => appels.push(`nom:${n}`), onPlay: () => appels.push('jouer'), manque: () => appels.push('manque') };
+    expect(jouer('   ', h)).toBe(false);
+    expect(appels).toEqual(['manque']);
+    appels.length = 0;
+    expect(jouer('  Lina  B ', h)).toBe(true);
+    expect(appels).toEqual(['nom:Lina B', 'jouer']);
   });
 });

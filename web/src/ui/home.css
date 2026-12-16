@@ -86,7 +86,13 @@
 .accueil-nom-puits { display: flex; align-items: center; gap: 8px; background: #0b0c27; border-radius: 11px; padding: 9px 12px;
   box-shadow: inset 0 4px 8px rgb(0 0 0 / .75), inset 0 -1px 0 rgb(255 255 255 / .1); transition: box-shadow .2s; }
 .accueil-nom input { flex: 1; min-width: 0; font: 22px var(--cartoon); color: var(--jaune); background: transparent; border: 0; outline: none; padding: 2px 0; text-shadow: var(--relief-jaune-2); caret-color: #fff; }
-.accueil-nom input::placeholder { color: var(--jaune); opacity: .85; }
+.accueil-nom input::placeholder { color: var(--jaune); opacity: .4; }
+/* « Jouer » sans nom (16/12) : l'étiquette passe au corail et le demande, le champ secoue ; rien ne bouge autour */
+.accueil-nom--manque { animation: accueil-nom-secoue .42s ease-in-out; }
+.accueil-nom--manque .accueil-nom-etiquette { background: #ff8a7a; }
+.accueil-nom--manque .accueil-nom-puits { box-shadow: inset 0 4px 8px rgb(0 0 0 / .75), 0 0 0 3px #ff8a7a, 0 0 18px rgb(255 138 122 / .5); }
+@keyframes accueil-nom-secoue { 20% { transform: translateX(-7px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(2px); } }
+@media (prefers-reduced-motion: reduce) { .accueil-nom--manque { animation: none; } }
 .accueil-nom-crayon { flex: none; width: 20px; height: 20px; color: var(--jaune); opacity: .7; transition: opacity .2s, transform .2s; }
 .accueil-nom:focus-within .accueil-nom-puits { box-shadow: inset 0 4px 8px rgb(0 0 0 / .75), 0 0 0 3px var(--jaune), 0 0 18px rgb(247 220 111 / .45); }
 .accueil-nom:focus-within .accueil-nom-crayon { opacity: 1; transform: rotate(-12deg); }

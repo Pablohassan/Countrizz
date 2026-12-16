@@ -29,7 +29,8 @@ export default defineConfig({
     serviceWorkers: 'block',
     // Le drapeau qui installe les crochets de test (window.__globe, window.__intro) ; voir GlobeView.tsx et Intro.tsx.
     // Partout (site déployé, `vite preview` en local) : sans lui, une version de production n'installe aucun crochet.
-    storageState: { cookies: [], origins: [{ origin: new URL(E2E_TARGET).origin, localStorage: [{ name: 'countrizz:e2e', value: '1' }] }] },
+    // Un nom d'office : « Jouer » ne lance plus de partie sans nom (16/12).
+    storageState: { cookies: [], origins: [{ origin: new URL(E2E_TARGET).origin, localStorage: [{ name: 'countrizz:e2e', value: '1' }, { name: 'countrizz:name', value: 'Testeur' }] }] },
   },
   ...(LOCAL ? {
     webServer: {

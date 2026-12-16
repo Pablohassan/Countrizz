@@ -3,7 +3,7 @@ import type { Messages } from './types';
 export const fr: Messages = {
   modes: { flag: 'Drapeau', country: 'Pays', capital: 'Capitale' },
   prompts: { flag: 'Quel est son drapeau ?', country: 'Quel est ce pays ?', capital: 'Quelle est sa capitale ?' },
-  home: { yourName: 'Ton nom', defaultName: 'Globetrotteur', play: 'Jouer', scores: 'Scores', about: 'À propos', language: 'Langue', soon: 'Bientôt', later: 'Plus tard', passport: 'Passeport {n}/{total}' },
+  home: { yourName: 'Ton nom', defaultName: 'Globetrotteur', namePrompt: 'Écris ton nom', nameRequired: 'Ton nom pour jouer !', play: 'Jouer', scores: 'Scores', about: 'À propos', language: 'Langue', soon: 'Bientôt', later: 'Plus tard', passport: 'Passeport {n}/{total}' },
   intro: { skip: 'Passer ›', videoLabel: 'Countrizz : une Terre en pâte à modeler tombe du ciel et montre la France' },
   level: { facile: 'Facile', difficile: 'Difficile', easySub: 'Vol lent, sans piège', hardSub: 'Vol rapide, voisins en piège' },
   mode: { back: '‹ Retour', player: 'Joueur :', choose: 'Choisis ton mode', record: 'Record', new: 'Nouveau', daily: 'Défi du jour', dailySub: '{mode} · 10 pays', dailyDone: '✓ {score} pts', dailyShare: 'Fait · toucher pour partager' },

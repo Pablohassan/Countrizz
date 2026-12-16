@@ -35,6 +35,7 @@ import { ScoresScreen } from '../ui/ScoresScreen';
 import { useRotated } from '../ui/rotate';
 import { playerName } from './finish';
 import { e2eOverrides, hooksEnabled, newSeed } from './hooks';
+import { creerStats } from './stats';
 import { useGame } from './useGame';
 import { useMonument } from './useMonument';
 import { PAYS_MAQUETTES } from '../globe/monuments/charger';
@@ -113,6 +114,9 @@ export function App() {
   const rotated = useRotated();
   const hooks = useMemo(() => hooksEnabled(import.meta.env.DEV, storage), []);
   const overrides = useMemo(() => (hooks ? e2eOverrides(location.search) : {}), [hooks]);
+  // fréquentation (16/12) : ouverture, début et fin de partie, sous un numéro tiré au hasard ; rien en dev ni en test
+  const [stats] = useState(() => creerStats({ actif: !hooks, storage, now: Date.now }));
+  useEffect(() => { stats('ouverture', { lang, app: matchMedia('(display-mode: standalone)').matches ? 1 : 0 }); }, []); // eslint-disable-line react-hooks/exhaustive-deps -- une fois
   const [haptics] = useState(() => createHaptics(browserEngine(), vibrationsOn(readPref(storage, PREF_KEYS.vibrations))));
   // les sons : le réglage mémorisé, puis le premier geste ouvre le son et chaque bouton fait son clic
   useState(() => { sons.setEnabled(sonsOn(readPref(storage, PREF_KEYS.sounds))); });
@@ -131,6 +135,12 @@ export function App() {
   const game = useGame({ countries, lang, globe, haptics, book, name, rotated, gameMs: overrides.gameMs, revealMs: overrides.revealMs, first: pilote, homeSpin: HOME_SPIN_DEG_PER_S, hooks, memoires, collection, defis });
   const s = game.state;
   useMonument(globe, s, !!pilote);
+  const finComptee = useRef(-1);
+  useEffect(() => {
+    if (s.screen !== 'end' || !s.mode || finComptee.current === s.flight) return;
+    finComptee.current = s.flight;
+    stats('fin', { mode: s.mode, niveau: s.defi ? 'defi' : (s.niveau ?? 'difficile'), score: s.tally.score });
+  }, [s.screen, s.flight]); // eslint-disable-line react-hooks/exhaustive-deps
   const inGame = s.screen === 'flight' || s.screen === 'question' || s.screen === 'reveal';
   // dès le fondu : il n'a lieu que le globe prêt (un « Jouer » grisé jusqu'à la fin du fondu s'allumait sèchement, 24/10)
   const canPlay = phase !== 'intro' && globeReady && countries.length > 0 && !globeError;
@@ -254,13 +264,13 @@ export function App() {
         <Home lang={lang} m={m} name={name} entree={accueilVu ? 'deja' : entree}
           logo={{ angle: logoAngle, visible: phase !== 'intro', sur: entree === 'fondu' ? titreVideo : null, fondu: phase === 'fondu' }}
           choix={s.screen === 'mode'} sortie={sortie} best={{ facile: bestScores(book, 'facile'), difficile: bestScores(book, 'difficile') }} niveau={niveau}
-          onChoose={(mode, n) => { setNiveau(n); writePref(storage, PREF_KEYS.niveau, n); game.dispatch({ type: 'CHOOSE_MODE', mode, niveau: n, seed: seed(), memoire: memoires.lire(mode) }); }} onBack={() => game.dispatch({ type: 'BACK' })}
+          onChoose={(mode, n) => { setNiveau(n); writePref(storage, PREF_KEYS.niveau, n); game.dispatch({ type: 'CHOOSE_MODE', mode, niveau: n, seed: seed(), memoire: memoires.lire(mode) }); stats('partie', { mode, niveau: n }); }} onBack={() => game.dispatch({ type: 'BACK' })}
           canPlay={canPlay} onPlay={() => game.dispatch({ type: 'PLAY' })} onScores={() => game.dispatch({ type: 'SHOW_SCORES' })} onAbout={() => setOverlay('about')}
           onLang={(l) => { setLang(l); writePref(storage, PREF_KEYS.lang, l); }}
           onName={(n) => { setName(n); writePref(storage, PREF_KEYS.name, n); }}
-          onMonuments={(pub) => setEssai({ pub, seed: seed() })}
+          onMonuments={(pub) => { setEssai({ pub, seed: seed() }); stats('partie', { mode: 'monuments', niveau: pub }); }}
           passeport={{ n: game.tampons, total: countries.length || 197 }} defi={{ mode: defiMode, fait: defiFait }}
-          onDefi={() => game.dispatch({ type: 'CHOOSE_DEFI', jour, mode: defiMode, seed: graineDu(jour) })}
+          onDefi={() => { game.dispatch({ type: 'CHOOSE_DEFI', jour, mode: defiMode, seed: graineDu(jour) }); stats('partie', { mode: defiMode, niveau: 'defi' }); }}
           onPartagerDefi={() => (defiFait ? partagerDefi(defiFait) : Promise.resolve('link' as const))} />
       )}
       {essai && globe.current && (
@@ -279,13 +289,13 @@ export function App() {
       )}
       {s.screen === 'end' && game.result && (
         <EndScreen m={m} lang={lang} name={shownName} result={game.result} rounds={s.tally.rounds} records={game.records}
-          onReplay={() => game.dispatch({ type: 'REPLAY', seed: seed(), memoire: s.mode ? memoires.lire(s.mode) : undefined })} onChangeMode={() => game.dispatch({ type: 'CHANGE_MODE' })}
+          onReplay={() => { game.dispatch({ type: 'REPLAY', seed: seed(), memoire: s.mode ? memoires.lire(s.mode) : undefined }); if (s.mode) stats('partie', { mode: s.mode, niveau: s.niveau ?? 'difficile', rejouer: 1 }); }} onChangeMode={() => game.dispatch({ type: 'CHANGE_MODE' })}
           onScores={() => game.dispatch({ type: 'SHOW_SCORES' })} nouveaux={game.nouveaux}
           onShareDefi={s.defi ? () => { const r = defis.lire(s.defi!); return r ? partagerDefi(r) : Promise.resolve('link' as const); } : undefined} />
       )}
       {s.screen === 'scores' && (
         <ScoresScreen m={m} initialMode={s.mode ?? 'flag'} initialNiveau={s.niveau ?? niveau} book={book} me={game.result} onBack={() => game.dispatch({ type: 'BACK' })}
-          onReplay={(mode, n) => game.dispatch({ type: 'REPLAY', seed: seed(), mode, niveau: n, memoire: memoires.lire(mode) })} />
+          onReplay={(mode, n) => { game.dispatch({ type: 'REPLAY', seed: seed(), mode, niveau: n, memoire: memoires.lire(mode) }); stats('partie', { mode, niveau: n, rejouer: 1 }); }} />
       )}
       </>)}
       {errorShown && (

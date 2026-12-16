@@ -1,0 +1,611 @@
+# Généré par deploy/grafana/gen_frequentation.py — ne pas modifier à la main.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: grafana-dashboard-countrizz-frequentation
+  namespace: monitoring
+  labels:
+    grafana_dashboard: "1"
+  annotations:
+    grafana_folder: Countrizz
+data:
+  countrizz-frequentation.json: |
+    {
+      "title": "Countrizz — fréquentation",
+      "uid": "countrizz-frequentation",
+      "editable": false,
+      "schemaVersion": 42,
+      "version": 1,
+      "description": "Joueurs et parties de countrizz.fr, comptés dans le journal nginx des pods (Loki). Source : deploy/grafana/gen_frequentation.py du dépôt Countrizz.",
+      "tags": [
+        "countrizz",
+        "frequentation"
+      ],
+      "timezone": "browser",
+      "refresh": "5m",
+      "graphTooltip": 1,
+      "time": {
+        "from": "now-30d",
+        "to": "now"
+      },
+      "templating": {
+        "list": [
+          {
+            "name": "ds",
+            "label": "Source de données",
+            "type": "datasource",
+            "query": "loki",
+            "hide": 0,
+            "includeAll": false,
+            "multi": false,
+            "refresh": 1,
+            "regex": "",
+            "options": []
+          }
+        ]
+      },
+      "annotations": {
+        "list": []
+      },
+      "links": [],
+      "panels": [
+        {
+          "id": 1,
+          "type": "stat",
+          "title": "Joueurs (24 h)",
+          "description": "Appareils différents qui ont ouvert le jeu dans les dernières 24 h (un numéro tiré au hasard par appareil).",
+          "datasource": {
+            "type": "loki",
+            "uid": "${ds}"
+          },
+          "gridPos": {
+            "h": 5,
+            "w": 6,
+            "x": 0,
+            "y": 0
+          },
+          "targets": [
+            {
+              "expr": "count(count by (v) (count_over_time({namespace=\"countrizz\"} |= \"/__stats?\" | regexp \"[?&]v=(?P<v>[0-9a-f]+)\" [24h])))",
+              "legendFormat": "",
+              "refId": "A",
+              "queryType": "instant"
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "unit": "none",
+              "color": {
+                "mode": "fixed",
+                "fixedColor": "yellow"
+              },
+              "decimals": 0
+            },
+            "overrides": []
+          },
+          "options": {
+            "reduceOptions": {
+              "calcs": [
+                "lastNotNull"
+              ],
+              "fields": "",
+              "values": false
+            },
+            "colorMode": "value",
+            "graphMode": "none",
+            "textMode": "value",
+            "justifyMode": "center"
+          }
+        },
+        {
+          "id": 2,
+          "type": "stat",
+          "title": "Joueurs (7 jours)",
+          "description": "Appareils différents sur 7 jours.",
+          "datasource": {
+            "type": "loki",
+            "uid": "${ds}"
+          },
+          "gridPos": {
+            "h": 5,
+            "w": 6,
+            "x": 6,
+            "y": 0
+          },
+          "targets": [
+            {
+              "expr": "count(count by (v) (count_over_time({namespace=\"countrizz\"} |= \"/__stats?\" | regexp \"[?&]v=(?P<v>[0-9a-f]+)\" [7d])))",
+              "legendFormat": "",
+              "refId": "A",
+              "queryType": "instant"
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "unit": "none",
+              "color": {
+                "mode": "fixed",
+                "fixedColor": "yellow"
+              },
+              "decimals": 0
+            },
+            "overrides": []
+          },
+          "options": {
+            "reduceOptions": {
+              "calcs": [
+                "lastNotNull"
+              ],
+              "fields": "",
+              "values": false
+            },
+            "colorMode": "value",
+            "graphMode": "none",
+            "textMode": "value",
+            "justifyMode": "center"
+          }
+        },
+        {
+          "id": 3,
+          "type": "stat",
+          "title": "Joueurs (30 jours)",
+          "description": "Appareils différents sur 30 jours.",
+          "datasource": {
+            "type": "loki",
+            "uid": "${ds}"
+          },
+          "gridPos": {
+            "h": 5,
+            "w": 6,
+            "x": 12,
+            "y": 0
+          },
+          "targets": [
+            {
+              "expr": "count(count by (v) (count_over_time({namespace=\"countrizz\"} |= \"/__stats?\" | regexp \"[?&]v=(?P<v>[0-9a-f]+)\" [30d])))",
+              "legendFormat": "",
+              "refId": "A",
+              "queryType": "instant"
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "unit": "none",
+              "color": {
+                "mode": "fixed",
+                "fixedColor": "yellow"
+              },
+              "decimals": 0
+            },
+            "overrides": []
+          },
+          "options": {
+            "reduceOptions": {
+              "calcs": [
+                "lastNotNull"
+              ],
+              "fields": "",
+              "values": false
+            },
+            "colorMode": "value",
+            "graphMode": "none",
+            "textMode": "value",
+            "justifyMode": "center"
+          }
+        },
+        {
+          "id": 4,
+          "type": "stat",
+          "title": "Parties (24 h)",
+          "description": "Parties lancées dans les dernières 24 h (modes, défi du jour, Monuments, « Rejouer » compris).",
+          "datasource": {
+            "type": "loki",
+            "uid": "${ds}"
+          },
+          "gridPos": {
+            "h": 5,
+            "w": 6,
+            "x": 18,
+            "y": 0
+          },
+          "targets": [
+            {
+              "expr": "sum(count_over_time({namespace=\"countrizz\"} |= \"/__stats?\" |= \"e=partie\" [24h]))",
+              "legendFormat": "",
+              "refId": "A",
+              "queryType": "instant"
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "unit": "none",
+              "color": {
+                "mode": "fixed",
+                "fixedColor": "yellow"
+              },
+              "decimals": 0
+            },
+            "overrides": []
+          },
+          "options": {
+            "reduceOptions": {
+              "calcs": [
+                "lastNotNull"
+              ],
+              "fields": "",
+              "values": false
+            },
+            "colorMode": "value",
+            "graphMode": "none",
+            "textMode": "value",
+            "justifyMode": "center"
+          }
+        },
+        {
+          "id": 5,
+          "type": "timeseries",
+          "title": "Joueurs par jour",
+          "description": "Appareils différents par jour ; « ont joué » : au moins une partie lancée.",
+          "datasource": {
+            "type": "loki",
+            "uid": "${ds}"
+          },
+          "gridPos": {
+            "h": 9,
+            "w": 12,
+            "x": 0,
+            "y": 5
+          },
+          "targets": [
+            {
+              "expr": "count(count by (v) (count_over_time({namespace=\"countrizz\"} |= \"/__stats?\" | regexp \"[?&]v=(?P<v>[0-9a-f]+)\" [$__interval])))",
+              "legendFormat": "ont ouvert le jeu",
+              "refId": "A",
+              "queryType": "range"
+            },
+            {
+              "expr": "count(count by (v) (count_over_time({namespace=\"countrizz\"} |= \"/__stats?\" |= \"e=partie\" | regexp \"[?&]v=(?P<v>[0-9a-f]+)\" [$__interval])))",
+              "legendFormat": "ont joué",
+              "refId": "B",
+              "queryType": "range"
+            }
+          ],
+          "interval": "1d",
+          "maxDataPoints": 400,
+          "fieldConfig": {
+            "defaults": {
+              "unit": "none",
+              "decimals": 0,
+              "min": 0,
+              "color": {
+                "mode": "palette-classic"
+              },
+              "custom": {
+                "drawStyle": "bars",
+                "fillOpacity": 70,
+                "lineWidth": 1,
+                "showPoints": "never",
+                "stacking": {
+                  "mode": "none",
+                  "group": "A"
+                }
+              }
+            },
+            "overrides": []
+          },
+          "options": {
+            "legend": {
+              "displayMode": "list",
+              "placement": "bottom",
+              "calcs": [
+                "sum"
+              ]
+            },
+            "tooltip": {
+              "mode": "multi",
+              "sort": "desc"
+            }
+          }
+        },
+        {
+          "id": 6,
+          "type": "timeseries",
+          "title": "Parties par jour et par mode",
+          "description": "flag = Drapeau, country = Pays, capital = Capitale, monuments = Monuments (bêta).",
+          "datasource": {
+            "type": "loki",
+            "uid": "${ds}"
+          },
+          "gridPos": {
+            "h": 9,
+            "w": 12,
+            "x": 12,
+            "y": 5
+          },
+          "targets": [
+            {
+              "expr": "sum by (mode) (count_over_time({namespace=\"countrizz\"} |= \"/__stats?\" |= \"e=partie\" | regexp \"[?&]mode=(?P<mode>[a-z]+)\" [$__interval]))",
+              "legendFormat": "{{mode}}",
+              "refId": "A",
+              "queryType": "range"
+            }
+          ],
+          "interval": "1d",
+          "maxDataPoints": 400,
+          "fieldConfig": {
+            "defaults": {
+              "unit": "none",
+              "decimals": 0,
+              "min": 0,
+              "color": {
+                "mode": "palette-classic"
+              },
+              "custom": {
+                "drawStyle": "bars",
+                "fillOpacity": 70,
+                "lineWidth": 1,
+                "showPoints": "never",
+                "stacking": {
+                  "mode": "normal",
+                  "group": "A"
+                }
+              }
+            },
+            "overrides": []
+          },
+          "options": {
+            "legend": {
+              "displayMode": "list",
+              "placement": "bottom",
+              "calcs": [
+                "sum"
+              ]
+            },
+            "tooltip": {
+              "mode": "multi",
+              "sort": "desc"
+            }
+          }
+        },
+        {
+          "id": 7,
+          "type": "timeseries",
+          "title": "Parties par niveau",
+          "description": "facile, difficile, defi (défi du jour), enfant / adulte (Monuments).",
+          "datasource": {
+            "type": "loki",
+            "uid": "${ds}"
+          },
+          "gridPos": {
+            "h": 9,
+            "w": 12,
+            "x": 0,
+            "y": 14
+          },
+          "targets": [
+            {
+              "expr": "sum by (niveau) (count_over_time({namespace=\"countrizz\"} |= \"/__stats?\" |= \"e=partie\" | regexp \"[?&]niveau=(?P<niveau>[a-z]+)\" [$__interval]))",
+              "legendFormat": "{{niveau}}",
+              "refId": "A",
+              "queryType": "range"
+            }
+          ],
+          "interval": "1d",
+          "maxDataPoints": 400,
+          "fieldConfig": {
+            "defaults": {
+              "unit": "none",
+              "decimals": 0,
+              "min": 0,
+              "color": {
+                "mode": "palette-classic"
+              },
+              "custom": {
+                "drawStyle": "bars",
+                "fillOpacity": 70,
+                "lineWidth": 1,
+                "showPoints": "never",
+                "stacking": {
+                  "mode": "normal",
+                  "group": "A"
+                }
+              }
+            },
+            "overrides": []
+          },
+          "options": {
+            "legend": {
+              "displayMode": "list",
+              "placement": "bottom",
+              "calcs": [
+                "sum"
+              ]
+            },
+            "tooltip": {
+              "mode": "multi",
+              "sort": "desc"
+            }
+          }
+        },
+        {
+          "id": 8,
+          "type": "timeseries",
+          "title": "Appli installée ou navigateur",
+          "description": "Ouvertures du jeu : app=1 depuis l’appli installée (écran d’accueil du téléphone), app=0 dans le navigateur.",
+          "datasource": {
+            "type": "loki",
+            "uid": "${ds}"
+          },
+          "gridPos": {
+            "h": 9,
+            "w": 12,
+            "x": 12,
+            "y": 14
+          },
+          "targets": [
+            {
+              "expr": "sum by (app) (count_over_time({namespace=\"countrizz\"} |= \"/__stats?\" |= \"e=ouverture\" | regexp \"[?&]app=(?P<app>[01])\" [$__interval]))",
+              "legendFormat": "app={{app}}",
+              "refId": "A",
+              "queryType": "range"
+            }
+          ],
+          "interval": "1d",
+          "maxDataPoints": 400,
+          "fieldConfig": {
+            "defaults": {
+              "unit": "none",
+              "decimals": 0,
+              "min": 0,
+              "color": {
+                "mode": "palette-classic"
+              },
+              "custom": {
+                "drawStyle": "bars",
+                "fillOpacity": 70,
+                "lineWidth": 1,
+                "showPoints": "never",
+                "stacking": {
+                  "mode": "normal",
+                  "group": "A"
+                }
+              }
+            },
+            "overrides": []
+          },
+          "options": {
+            "legend": {
+              "displayMode": "list",
+              "placement": "bottom",
+              "calcs": [
+                "sum"
+              ]
+            },
+            "tooltip": {
+              "mode": "multi",
+              "sort": "desc"
+            }
+          }
+        },
+        {
+          "id": 9,
+          "type": "timeseries",
+          "title": "Parties finies par jour",
+          "description": "Parties menées jusqu’à l’écran de fin.",
+          "datasource": {
+            "type": "loki",
+            "uid": "${ds}"
+          },
+          "gridPos": {
+            "h": 9,
+            "w": 12,
+            "x": 0,
+            "y": 23
+          },
+          "targets": [
+            {
+              "expr": "sum(count_over_time({namespace=\"countrizz\"} |= \"/__stats?\" |= \"e=fin\" [$__interval]))",
+              "legendFormat": "parties finies",
+              "refId": "A",
+              "queryType": "range"
+            }
+          ],
+          "interval": "1d",
+          "maxDataPoints": 400,
+          "fieldConfig": {
+            "defaults": {
+              "unit": "none",
+              "decimals": 0,
+              "min": 0,
+              "color": {
+                "mode": "palette-classic"
+              },
+              "custom": {
+                "drawStyle": "bars",
+                "fillOpacity": 70,
+                "lineWidth": 1,
+                "showPoints": "never",
+                "stacking": {
+                  "mode": "none",
+                  "group": "A"
+                }
+              }
+            },
+            "overrides": []
+          },
+          "options": {
+            "legend": {
+              "displayMode": "list",
+              "placement": "bottom",
+              "calcs": [
+                "sum"
+              ]
+            },
+            "tooltip": {
+              "mode": "multi",
+              "sort": "desc"
+            }
+          }
+        },
+        {
+          "id": 10,
+          "type": "timeseries",
+          "title": "Avant le compteur : adresses IP par jour (approximatif)",
+          "description": "Adresses IP différentes qui ont ouvert la page (ou vérifié l’appli installée) : robots compris, une box peut cacher plusieurs personnes. Gardé pour comparer avec les jours d’avant le 16/12.",
+          "datasource": {
+            "type": "loki",
+            "uid": "${ds}"
+          },
+          "gridPos": {
+            "h": 9,
+            "w": 12,
+            "x": 12,
+            "y": 23
+          },
+          "targets": [
+            {
+              "expr": "count(count by (ip) (count_over_time({namespace=\"countrizz\"} != \"Blackbox\" != \"/__stats\" !~ \"(?i)bot|crawl|spider|preview|curl|python|wget|HeadlessChrome|Playwright\" | pattern `<_> - - [<_>] \"<_> <path> <_>\" <_> <_> \"<_>\" \"<_>\" \"<ip>\"` | path=~\"/(\\\\?.*)?|/sw\\\\.js\" | ip!~\"192\\\\.168\\\\..*\" [$__interval])))",
+              "legendFormat": "adresses IP",
+              "refId": "A",
+              "queryType": "range"
+            }
+          ],
+          "interval": "1d",
+          "maxDataPoints": 400,
+          "fieldConfig": {
+            "defaults": {
+              "unit": "none",
+              "decimals": 0,
+              "min": 0,
+              "color": {
+                "mode": "palette-classic"
+              },
+              "custom": {
+                "drawStyle": "bars",
+                "fillOpacity": 70,
+                "lineWidth": 1,
+                "showPoints": "never",
+                "stacking": {
+                  "mode": "none",
+                  "group": "A"
+                }
+              }
+            },
+            "overrides": []
+          },
+          "options": {
+            "legend": {
+              "displayMode": "list",
+              "placement": "bottom",
+              "calcs": [
+                "sum"
+              ]
+            },
+            "tooltip": {
+              "mode": "multi",
+              "sort": "desc"
+            }
+          }
+        }
+      ]
+    }

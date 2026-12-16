@@ -23,6 +23,9 @@ export function LegalScreen({ m, onBack }: { m: Messages; onBack(): void }) {
         <pre>{['Modèles 3D des monuments', ...mentionsMonuments()].join('\n')}</pre>
         <pre>{['Sons', 'Bruitages générés avec Woosh-Flow (Sony AI), poids sous licence CC BY-NC 4.0 — https://sonyresearch.github.io/Woosh',
           'Souffles et sons de l’intro : synthèse propre à Countrizz.'].join('\n')}</pre>
+        <pre>{['Statistiques de fréquentation', 'À l’ouverture et à chaque partie, le jeu envoie à son serveur l’événement (mode, niveau, score) et un numéro tiré au hasard,',
+          'gardé sur cet appareil 13 mois au plus : ni nom, ni donnée personnelle, aucun service tiers. Ces comptes servent seulement à savoir',
+          'combien de personnes jouent. Pour ne plus être compté : effacer les données du site dans le navigateur.'].join('\n')}</pre>
       </div>
     </div>
   );

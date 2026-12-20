@@ -48,6 +48,17 @@ spec:
               cpu: 150m
               memory: 128Mi
 ---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: countrizz-web
+  namespace: countrizz
+spec:
+  maxUnavailable: 1
+  selector:
+    matchLabels:
+      app: countrizz-web
+---
 apiVersion: v1
 kind: Service
 metadata:

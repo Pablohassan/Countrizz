@@ -1,0 +1,7 @@
+{
+ "passage": {"texte": "A small single-engine propeller airplane flies low overhead and passes by, recorded outdoors, no voice, no music", "label": "propeller airplane flying past"},
+ "decollage": {"texte": "A light propeller airplane engine revs up to full throttle and the plane takes off from a grass airfield, no voice, no music", "label": "propeller plane taking off"},
+ "vol": {"texte": "The steady drone of a small propeller airplane flying in the sky, recorded from the ground, no voice, no music", "label": "propeller airplane engine drone"},
+ "cabine": {"texte": "Inside the cockpit of a small propeller plane in flight, loud piston engine drone and wind, no voice, no music", "label": "small plane cockpit engine"},
+ "lointain": {"texte": "A small propeller plane flies by in the distance on a calm day, no voice, no music", "label": "distant propeller plane"}
+}

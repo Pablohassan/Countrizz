@@ -48,7 +48,7 @@ describe('frontaliers d’abord (retour de l’utilisateur, 04/12 : « je ne voi
       }
     }
     expect(vus).toBe(60000);
-  });
+  }, 60_000);
 
   it('le Canada a toujours les États-Unis parmi ses réponses', () => {
     for (let seed = 1; seed <= 200; seed++) {

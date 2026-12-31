@@ -108,6 +108,8 @@ describe('écran de partie (D1-D4, D10)', () => {
     }
     for (const depart of [
       { type: 'CHOOSE_MODE', mode: 'country', niveau: 'facile', seed: 42 },
+      { type: 'CHOOSE_MODE', mode: 'flag', niveau: 'normal', seed: 42 },
+      { type: 'CHOOSE_MODE', mode: 'capital', niveau: 'normal', seed: 42 },
       { type: 'CHOOSE_MODE', mode: 'flag', niveau: 'difficile', seed: 42 },
       { type: 'CHOOSE_MODE', mode: 'capital', niveau: 'difficile', seed: 42 },
       { type: 'CHOOSE_DEFI', jour: '2026-12-31', mode: 'flag', seed: 42 },

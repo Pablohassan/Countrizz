@@ -122,9 +122,9 @@ export function App() {
   useState(() => { sons.setEnabled(sonsOn(readPref(storage, PREF_KEYS.sounds))); });
   useEffect(() => brancherSons(), []);
   const [book] = useState(() => openScoreBook(storage));
-  // le dernier niveau choisi (spec 2026-12-09) ; sans choix encore : Difficile pour qui a des records d'avant les niveaux,
-  // Facile pour un nouveau joueur (31/12)
-  const [niveau, setNiveau] = useState<Niveau>(() => niveauInitial(readPref(storage, PREF_KEYS.niveau), MODES.some((mode) => book.read(mode, 'difficile').length > 0)));
+  // le dernier niveau choisi (spec 2026-12-09) ; sans choix encore : celui d'avant les trois niveaux, sinon Difficile pour
+  // qui a des records d'avant les niveaux, Facile pour un nouveau joueur (31/12)
+  const [niveau, setNiveau] = useState<Niveau>(() => niveauInitial(readPref(storage, PREF_KEYS.niveau), readPref(storage, PREF_KEYS.niveauAvant), MODES.some((mode) => book.read(mode, 'difficile').length > 0)));
   // spec 2026-12-04 : mémoire de chaque mode (poids du tirage), collection de tampons, défi du jour
   const [memoires] = useState(() => ouvrirMemoires(storage));
   const [collection] = useState(() => ouvrirCollection(storage));
@@ -264,7 +264,7 @@ export function App() {
       {homeShown && accueilMonte && !overlay && (
         <Home lang={lang} m={m} name={name} entree={accueilVu ? 'deja' : entree}
           logo={{ angle: logoAngle, visible: phase !== 'intro', sur: entree === 'fondu' ? titreVideo : null, fondu: phase === 'fondu' }}
-          choix={s.screen === 'mode'} sortie={sortie} best={{ facile: bestScores(book, 'facile'), difficile: bestScores(book, 'difficile') }} niveau={niveau}
+          choix={s.screen === 'mode'} sortie={sortie} best={{ facile: bestScores(book, 'facile'), normal: bestScores(book, 'normal'), difficile: bestScores(book, 'difficile') }} niveau={niveau}
           onChoose={(mode, n) => { setNiveau(n); writePref(storage, PREF_KEYS.niveau, n); game.dispatch({ type: 'CHOOSE_MODE', mode, niveau: n, seed: seed(), memoire: memoires.lire(mode) }); stats('partie', { mode, niveau: n }); }} onBack={() => game.dispatch({ type: 'BACK' })}
           canPlay={canPlay} onPlay={() => game.dispatch({ type: 'PLAY' })} onScores={() => game.dispatch({ type: 'SHOW_SCORES' })} onAbout={() => setOverlay('about')}
           onLang={(l) => { setLang(l); writePref(storage, PREF_KEYS.lang, l); }}

@@ -6,7 +6,7 @@ export const FLAG_LOOKALIKES: readonly (readonly [string, string])[] = [['IDN', 
 
 /**
  * Leurres « proches » (voisins terrestres, sinon par la mer : `near`) selon la série de bonnes réponses en cours — décision
- * de l'utilisateur du 04/12 (niveau Difficile ; Facile : 0, spec 2026-12-09) : 1 au départ (« ça doit rester accessible »), 2 à la 3e bonne réponse d'affilée, 3 dès la 4e.
+ * de l'utilisateur du 04/12 (niveau Difficile ; Facile et Normal : 0, spec 2026-12-09) : 1 au départ (« ça doit rester accessible »), 2 à la 3e bonne réponse d'affilée, 3 dès la 4e.
  * Au défi du jour, la même échelle suit le numéro de la manche (mêmes questions pour tous).
  */
 export type Proches = 0 | 1 | 2 | 3;
@@ -63,13 +63,15 @@ export interface DrawOptions {
   first?: ReadonlySet<string>;
   /** Poids de chaque pays pour la cible (mémoire d'une partie à l'autre, `memoire.ts`) ; 1 partout sans. */
   poids?: (cca3: string) => number;
+  /** Mauvaises réponses d'un autre continent que le pays demandé (Facile en mode Pays, 31/12 : `reponsesLointaines`). */
+  ailleurs?: boolean;
 }
 
 /**
  * Prochaine manche (spec 2026-12-04) : un pays jamais demandé de la partie, jamais trop près du dernier demandé (l'exclusion
  * tombe s'il ne reste qu'eux), tiré selon `poids` ; trois mauvaises réponses : `proches` parmi les frontaliers terrestres (`neighbors`), complétés au besoin dans `near`, le reste du même
- * continent (hors `near`), élargi tant qu'il en manque ; quatre libellés distincts dans la langue jouée ; en mode Drapeau,
- * jamais deux drapeaux jumeaux. `null` : plus aucun pays à demander.
+ * continent (hors `near`), élargi tant qu'il en manque ; avec `ailleurs`, d'un autre continent d'abord ; quatre libellés
+ * distincts dans la langue jouée ; en mode Drapeau, jamais deux drapeaux jumeaux. `null` : plus aucun pays à demander.
  */
 export function drawQuestion(all: DrawCountry[], asked: readonly string[], proches: Proches, mode: Mode, lang: Lang, rng: Rng, opts: DrawOptions = {}): Question | null {
   const deja = new Set(asked);
@@ -99,6 +101,8 @@ export function drawQuestion(all: DrawCountry[], asked: readonly string[], proch
   };
   // frontaliers terrestres d'abord ; les plus proches par la mer seulement quand il n'y en a plus (îles, pays à un voisin)
   const near = new Set(target.near), voisins = new Set(target.neighbors);
+  // Facile en mode Pays : d'un autre continent, et jamais un proche d'en face (l'Espagne pour le Maroc), qui reste un piège
+  if (opts.ailleurs) take(all.filter((c) => c.region !== target.region && !near.has(c.cca3) && !voisins.has(c.cca3)), 3);
   take(all.filter((c) => voisins.has(c.cca3)), proches);
   take(all.filter((c) => near.has(c.cca3) && !voisins.has(c.cca3)), proches);
   take(all.filter((c) => c.region === target.region && !near.has(c.cca3)), 3);

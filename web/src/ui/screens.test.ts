@@ -25,6 +25,7 @@ describe('écrans hors partie (D12, D13 ; le choix du mode D9 vit dans l’accue
     expect(html).toContain('Mode Pays · Difficile · Globetrotteur');
     const facile = renderToStaticMarkup(createElement(EndScreen, { m: fr, lang: 'fr', name: 'Globetrotteur', result: result({ niveau: 'facile' }), rounds, records, onReplay: noop, onChangeMode: noop, onScores: noop }));
     expect(facile).toContain('Mode Pays · Facile · Globetrotteur');
+    expect(renderToStaticMarkup(createElement(EndScreen, { m: fr, lang: 'fr', name: 'Globetrotteur', result: result({ niveau: 'normal' }), rounds, records, onReplay: noop, onChangeMode: noop, onScores: noop }))).toContain('Mode Pays · Normal · Globetrotteur');
     expect(renderToStaticMarkup(createElement(EndScreen, { m: fr, lang: 'fr', name: 'Globetrotteur', result: result({ niveau: null }), rounds, records, onReplay: noop, onChangeMode: noop, onScores: noop }))).toContain('Mode Pays · Globetrotteur');
     expect(html).toContain('<b>19</b> bonnes réponses sur <b>24</b>');
     expect(html).toContain('Ancien record : 160');
@@ -53,13 +54,18 @@ describe('écrans hors partie (D12, D13 ; le choix du mode D9 vit dans l’accue
     expect(empty).toContain('Pas encore de score dans ce mode');
   });
 
-  it('scores par niveau (09/12) : choix Facile / Difficile sous les modes ; la partie « · toi » seulement dans son niveau', () => {
+  it('scores par niveau (09/12 ; trois depuis le 31/12) : choix Facile / Normal / Difficile sous les modes ; la partie « · toi » seulement dans son niveau', () => {
     const book = openScoreBook(memory());
     book.write('country', [{ name: 'Lina', score: 240, at: 1 }]);
     book.write('country', [{ name: 'Tom', score: 190, at: 3 }], 'facile');
     const me = result({ niveau: 'facile', entry: { name: 'Tom', score: 190, at: 3 } });
     const facile = renderToStaticMarkup(createElement(ScoresScreen, { m: fr, initialMode: 'country', initialNiveau: 'facile', book, me, onBack: noop, onReplay: noop }));
     expect(facile).toContain('aria-selected="true" class="onglet onglet--niveau"><span>Facile</span>');
+    expect(facile.match(/class="onglet onglet--niveau"/g)).toHaveLength(3);
+    expect(facile.indexOf('<span>Facile</span>')).toBeLessThan(facile.indexOf('<span>Normal</span>'));
+    expect(facile.indexOf('<span>Normal</span>')).toBeLessThan(facile.indexOf('<span>Difficile</span>'));
+    const normal = renderToStaticMarkup(createElement(ScoresScreen, { m: fr, initialMode: 'country', initialNiveau: 'normal', book, me, onBack: noop, onReplay: noop }));
+    expect(normal).toContain('Pas encore de score dans ce mode');
     expect(facile).toContain('Tom · toi');
     expect(facile).not.toContain('Lina');
     const difficile = renderToStaticMarkup(createElement(ScoresScreen, { m: fr, initialMode: 'country', initialNiveau: 'difficile', book, me, onBack: noop, onReplay: noop }));

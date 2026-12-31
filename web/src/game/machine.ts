@@ -2,7 +2,7 @@ import { addTime, createClock, pauseClock, remainingMs, resumeClock, startClock,
 import { drawQuestion, prochesPour } from './draw';
 import { noter, poids, type Memoire } from './memoire';
 import { createRng } from './rng';
-import { BONUS_MS, emptyTally, GAME_MS, pointsPour, recordAnswer, type Tally } from './rules';
+import { BONUS_MS, emptyTally, GAME_MS, pointsPour, recordAnswer, reponsesLointaines, type Tally } from './rules';
 import type { DrawCountry, Lang, Mode, Niveau, Question } from './types';
 
 /** Écrans du parcours (spec 2A §2) ; « À propos », erreurs et « Tourne ton téléphone » sont des calques de l'interface. */
@@ -77,14 +77,15 @@ export function drawNext(countries: DrawCountry[], s: GameState, first?: Readonl
 }
 
 /**
- * Leurres proches : aucun en Facile (spec 2026-12-09) ; en Difficile selon la série ; au défi selon le numéro de la manche
- * (mêmes questions pour tous).
+ * Leurres proches : aucun en Facile ni en Normal (spec 2026-12-09) ; en Difficile selon la série ; au défi selon le numéro
+ * de la manche (mêmes questions pour tous).
  */
 const prochesDe = (s: Pick<GameState, 'defi' | 'niveau' | 'streak' | 'tally'>) =>
-  s.defi ? prochesPour(s.tally.rounds.length) : s.niveau === 'facile' ? 0 : prochesPour(s.streak);
-const optionsDe = (s: Pick<GameState, 'memoire'>, first?: ReadonlySet<string>) => {
+  s.defi ? prochesPour(s.tally.rounds.length) : s.niveau === 'difficile' ? prochesPour(s.streak) : 0;
+/** `ailleurs` : en Facile, le mode Pays propose des réponses d'autres continents (31/12) ; jamais au défi du jour. */
+const optionsDe = (s: Pick<GameState, 'memoire' | 'mode' | 'niveau' | 'defi'>, first?: ReadonlySet<string>) => {
   const m = s.memoire;
-  return { first, poids: m ? (cca3: string) => poids(m, cca3) : undefined };
+  return { first, poids: m ? (cca3: string) => poids(m, cca3) : undefined, ailleurs: !s.defi && !!s.mode && reponsesLointaines(s.mode, s.niveau) };
 };
 
 /**
@@ -98,7 +99,7 @@ export function createGame(countries: DrawCountry[], gameMs: number = GAME_MS, f
    */
   function newGame(s: GameState, mode: Mode, niveau: Niveau | null, seed: number, memoire: Memoire | null, defi: string | null): GameState {
     const rng = createRng(seed);
-    const question = drawQuestion(countries, [], prochesDe({ defi, niveau, streak: 0, tally: emptyTally() }), mode, s.lang, rng, optionsDe({ memoire }, first));
+    const question = drawQuestion(countries, [], prochesDe({ defi, niveau, streak: 0, tally: emptyTally() }), mode, s.lang, rng, optionsDe({ memoire, mode, niveau, defi }, first));
     if (!question) throw new Error('jeu : aucun pays à demander');
     return {
       ...s, screen: 'flight', mode, niveau, seed, rngState: rng.state, asked: [question.cca3], question, streak: 0,

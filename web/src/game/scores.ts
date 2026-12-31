@@ -20,7 +20,7 @@ export function insertScore(list: readonly ScoreEntry[], entry: ScoreEntry) {
   return { list: top, rank: i < 0 ? null : i + 1, record: entry.score > (previousBest ?? 0), previousBest };
 }
 
-/** Un top 10 par mode et par niveau (spec 2026-12-09) ; sans niveau : Difficile, la table d'avant les niveaux. */
+/** Un top 10 par mode et par niveau (spec 2026-12-09, trois niveaux depuis le 31/12) ; sans niveau : Difficile, la table d'avant les niveaux. */
 export interface ScoreBook {
   read(mode: Mode, niveau?: Niveau): ScoreEntry[];
   /** false : écrit en mémoire seulement (stockage absent, refusé ou plein). */
@@ -29,8 +29,13 @@ export interface ScoreBook {
   readonly persistent: boolean;
 }
 
-/** Le Difficile garde la clé d'avant les niveaux (ses parties étaient jouées avec voisins imposés). */
-const key = (mode: Mode, niveau: Niveau = 'difficile') => `countrizz:scores:${mode}${niveau === 'facile' ? ':facile' : ''}`;
+/**
+ * Chaque table garde les scores faits à ses règles : le Difficile a la clé d'avant les niveaux (parties jouées avec voisins
+ * imposés) ; le Normal a la clé « :facile » de l'ancien Facile, dont il a gardé les règles (31/12) ; le Facile d'aujourd'hui
+ * (pays nommé, réponses lointaines) a la sienne.
+ */
+const SUFFIXE: Record<Niveau, string> = { facile: ':debutant', normal: ':facile', difficile: '' };
+const key = (mode: Mode, niveau: Niveau = 'difficile') => `countrizz:scores:${mode}${SUFFIXE[niveau]}`;
 
 /**
  * Partie sans nom : enregistrée vide (affichée « Globetrotteur »), ou sous le nom par défaut. Le nom est obligatoire depuis

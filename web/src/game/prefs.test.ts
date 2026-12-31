@@ -31,12 +31,17 @@ describe('préférences', () => {
 });
 
 describe('niveau marqué à l\'ouverture', () => {
-  it('le dernier choisi ; sans choix : Difficile pour qui a des records d\'avant les niveaux, Facile pour un nouveau joueur (31/12)', () => {
-    expect(niveauInitial('facile', true)).toBe('facile');
-    expect(niveauInitial('difficile', false)).toBe('difficile');
-    expect(niveauInitial(null, true)).toBe('difficile');
-    expect(niveauInitial(null, false)).toBe('facile');
-    expect(niveauInitial('nimporte', false)).toBe('facile');
-    expect(niveauInitial('nimporte', true)).toBe('difficile');
+  it('le dernier choisi ; sinon celui d\'avant les trois niveaux (l\'ancien Facile avait les règles du Normal) ; sinon Difficile pour qui y a des records, Facile pour un nouveau joueur (31/12)', () => {
+    expect(niveauInitial('facile', 'difficile', true)).toBe('facile');
+    expect(niveauInitial('normal', null, false)).toBe('normal');
+    expect(niveauInitial('difficile', 'facile', false)).toBe('difficile');
+    expect(niveauInitial(null, 'facile', true)).toBe('normal');
+    expect(niveauInitial(null, 'difficile', false)).toBe('difficile');
+    expect(niveauInitial(null, null, true)).toBe('difficile');
+    expect(niveauInitial(null, null, false)).toBe('facile');
+    expect(niveauInitial('nimporte', 'nimporte', false)).toBe('facile');
+    // le choix des trois niveaux a sa clé : l'ancienne garde ses valeurs d'avant, où « facile » voulait dire Normal
+    expect(PREF_KEYS.niveauAvant).toBe('countrizz:niveau');
+    expect(PREF_KEYS.niveau).not.toBe(PREF_KEYS.niveauAvant);
   });
 });

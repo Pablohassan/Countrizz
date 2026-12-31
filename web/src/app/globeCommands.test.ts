@@ -66,10 +66,11 @@ describe('commandes du globe à chaque changement d’état', () => {
     expect(back[1]!.cmds).toEqual([]);
   });
 
-  it('vol rapide en Difficile seulement (09/12) ; Facile et défi du jour : le vol lent', () => {
+  it('vol rapide en Difficile seulement (09/12) ; Facile, Normal et défi du jour : le vol lent', () => {
     const vol = (e: GameEvent) => play([{ type: 'PLAY' }, e])[1]!.cmds.find((c) => c.kind === 'fly');
     expect(vol({ type: 'CHOOSE_MODE', mode: 'flag', niveau: 'difficile', seed: 1 })).toMatchObject({ rapide: true });
     expect(vol({ type: 'CHOOSE_MODE', mode: 'flag', niveau: 'facile', seed: 1 })).toMatchObject({ rapide: false });
+    expect(vol({ type: 'CHOOSE_MODE', mode: 'flag', niveau: 'normal', seed: 1 })).toMatchObject({ rapide: false });
     expect(vol({ type: 'CHOOSE_DEFI', jour: '2026-12-09', mode: 'flag', seed: 1 })).toMatchObject({ rapide: false });
   });
 });

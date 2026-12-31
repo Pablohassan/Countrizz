@@ -5,7 +5,7 @@ import type { GameState, Screen } from '../game/machine';
  * premier dès le choix du mode, plus de 3-2-1 depuis le 24/10 ; contrat 2A-4 : zone libre à l'entrée en partie, retirée en
  * sortie). Pur : `useGame` exécute la liste.
  * - `enterGame` : rotation d'accueil arrêtée (la zone libre est posée par l'écran de jeu, qui la mesure) ;
- * - `fly` : vol vers le pays (`rapide` : niveau Difficile, spec 2026-12-09) ; `ARRIVED { flight }` seulement si le ticket rend `true` ;
+ * - `fly` : vol vers le pays (`rapide` : niveau Difficile seulement, spec 2026-12-09) ; `ARRIVED { flight }` seulement si le ticket rend `true` ;
  * - `showQuestion` / `answer` : surbrillance du pays, puis vert ou rouge (R3) ;
  * - `leaveGame` : zone libre retirée, surbrillance effacée, vue d'accueil et rotation lente (décision 1 du plan).
  */

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { BONUS_MS, emptyTally, GAME_MS, paysNomme, pointsPour, POINTS_PER_ANSWER, recordAnswer, SERIE_DOUBLE } from './rules';
+import { BONUS_MS, emptyTally, GAME_MS, paysNomme, pointsPour, reponsesLointaines, POINTS_PER_ANSWER, recordAnswer, SERIE_DOUBLE } from './rules';
 import { MODES } from './types';
 
 describe('score', () => {
@@ -17,14 +17,21 @@ describe('score', () => {
     expect(recordAnswer(emptyTally(), 'FRA', true, 20).score).toBe(20);
     expect(recordAnswer(emptyTally(), 'FRA', false, 20).score).toBe(0);
   });
-  it('pays nommé (31/12) : en Facile, Drapeau et Capitale nomment le pays ; jamais en mode Pays, en Difficile ni au défi', () => {
+  it('pays nommé (31/12) : en Facile, Drapeau et Capitale nomment le pays ; jamais en mode Pays, en Normal, en Difficile ni au défi', () => {
     expect(paysNomme('flag', 'facile')).toBe(true);
     expect(paysNomme('capital', 'facile')).toBe(true);
     expect(paysNomme('country', 'facile')).toBe(false);
     for (const mode of MODES) {
+      expect(paysNomme(mode, 'normal'), mode).toBe(false);
       expect(paysNomme(mode, 'difficile'), mode).toBe(false);
       expect(paysNomme(mode, null), mode).toBe(false);
     }
+  });
+  it('réponses lointaines (31/12) : en Facile, le mode Pays propose des pays d\'autres continents ; nulle part ailleurs', () => {
+    expect(reponsesLointaines('country', 'facile')).toBe(true);
+    expect(reponsesLointaines('flag', 'facile')).toBe(false);
+    expect(reponsesLointaines('capital', 'facile')).toBe(false);
+    for (const mode of MODES) for (const niveau of ['normal', 'difficile', null] as const) expect(reponsesLointaines(mode, niveau), `${mode} ${niveau}`).toBe(false);
   });
   it('constantes du spec', () => {
     expect([POINTS_PER_ANSWER, GAME_MS, SERIE_DOUBLE, BONUS_MS]).toEqual([10, 60_000, 5, 2_000]);

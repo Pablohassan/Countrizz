@@ -81,16 +81,21 @@ describe('carnet de scores sur l\'appareil', () => {
     expect(none.read('country')).toEqual([e('B', 20, 1)]);
   });
 
-  it('niveaux (09/12) : le top 10 d’avant reste celui du Difficile ; le Facile a sa propre table', () => {
-    const m = new Map<string, string>([['countrizz:scores:flag', JSON.stringify([e('Lina', 240, 1)])]]);
+  it('niveaux (09/12 ; trois depuis le 31/12) : la table d’avant reste celle du Difficile, celle de l’ancien Facile devient celle du Normal (mêmes règles), le Facile a la sienne', () => {
+    const m = new Map<string, string>([['countrizz:scores:flag', JSON.stringify([e('Lina', 240, 1)])], ['countrizz:scores:flag:facile', JSON.stringify([e('Zoé', 70, 3)])]]);
     const s: KeyValueStorage = { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => { m.set(k, v); }, removeItem: (k) => { m.delete(k); } };
     const book = openScoreBook(s);
     expect(book.read('flag')).toEqual([e('Lina', 240, 1)]);
     expect(book.read('flag', 'difficile')).toEqual([e('Lina', 240, 1)]);
+    expect(book.read('flag', 'normal')).toEqual([e('Zoé', 70, 3)]);
     expect(book.read('flag', 'facile')).toEqual([]);
     book.write('flag', [e('Malik', 30, 2)], 'facile');
-    expect(m.get('countrizz:scores:flag:facile')).toBe(JSON.stringify([e('Malik', 30, 2)]));
+    expect(m.get('countrizz:scores:flag:debutant')).toBe(JSON.stringify([e('Malik', 30, 2)]));
+    expect(m.get('countrizz:scores:flag:facile')).toBe(JSON.stringify([e('Zoé', 70, 3)]));   // la table du Normal n'a pas bougé
+    book.write('flag', [e('Zoé', 70, 3), e('Tom', 40, 4)], 'normal');
+    expect(m.get('countrizz:scores:flag:facile')).toBe(JSON.stringify([e('Zoé', 70, 3), e('Tom', 40, 4)]));
     expect(openScoreBook(s).read('flag', 'facile')).toEqual([e('Malik', 30, 2)]);
+    expect(openScoreBook(s).read('flag', 'normal')).toEqual([e('Zoé', 70, 3), e('Tom', 40, 4)]);
     expect(openScoreBook(s).read('flag', 'difficile')).toEqual([e('Lina', 240, 1)]);
   });
 });

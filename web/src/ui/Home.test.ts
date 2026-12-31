@@ -16,7 +16,7 @@ book.write('flag', [{ name: 'Zoé', score: 7, at: 3 }], 'facile');
 const home = (p: { choix?: boolean; entree?: EntreeAccueil; visible?: boolean; sortie?: boolean; fait?: boolean } = {}) => renderToStaticMarkup(createElement(Home, {
   lang: 'fr', m: fr, name: 'Globetrotteur', onLang: noop, onName: noop, canPlay: true, onPlay: noop, onScores: noop, onAbout: noop,
   logo: { angle: null, visible: p.visible ?? true, sur: null, fondu: false }, entree: p.entree ?? 'fondu', choix: p.choix ?? false, sortie: p.sortie ?? false,
-  best: { facile: bestScores(book, 'facile'), difficile: bestScores(book, 'difficile') }, niveau: 'difficile', onChoose: noop, onBack: noop,
+  best: { facile: bestScores(book, 'facile'), normal: bestScores(book, 'normal'), difficile: bestScores(book, 'difficile') }, niveau: 'difficile', onChoose: noop, onBack: noop,
   passeport: { n: 63, total: 197 }, onDefi: noop, onPartagerDefi: noop,
   defi: { mode: 'capital', fait: p.fait ? { jour: '2026-12-04', mode: 'capital', score: 80, bonnes: 8, cases: '' } : null },
 }));
@@ -71,27 +71,32 @@ describe('accueil : le choix du mode sur place (mise en scène du 24/10)', () =>
     expect(fait).toContain('Fait · toucher pour partager');
   });
 
-  it('niveaux (09/12) : après un mode classique, Facile ou Difficile, chacun avec son record ; le dernier choisi marqué', () => {
-    const choix = renderToStaticMarkup(createElement(ChoixNiveau, {
-      m: fr, mode: 'flag', retenu: 'facile', best: { facile: bestScores(book, 'facile'), difficile: bestScores(book, 'difficile') }, onChoose: noop,
-    }));
-    expect(choix.match(/class="mode-bouton mode-bouton--niveau/g)).toHaveLength(2);
-    expect(choix.indexOf('Facile')).toBeLessThan(choix.indexOf('Difficile'));
+  it('niveaux (09/12 ; trois depuis le 31/12) : après un mode classique, Facile, Normal ou Difficile, chacun avec son record ; le dernier choisi marqué', () => {
+    const best = { facile: bestScores(book, 'facile'), normal: bestScores(book, 'normal'), difficile: bestScores(book, 'difficile') };
+    const choix = renderToStaticMarkup(createElement(ChoixNiveau, { m: fr, mode: 'flag', retenu: 'facile', best, onChoose: noop }));
+    expect(choix.match(/class="mode-bouton mode-bouton--niveau/g)).toHaveLength(3);
+    expect(choix.indexOf('<span>Facile</span>')).toBeLessThan(choix.indexOf('<span>Normal</span>'));
+    expect(choix.indexOf('<span>Normal</span>')).toBeLessThan(choix.indexOf('<span>Difficile</span>'));
     expect(choix).toMatch(/mode-bouton--niveau mode-bouton--retenu"[^>]*><span class="mode-nom"><span>Facile<\/span>/);
+    expect(choix.match(/mode-bouton--retenu/g)).toHaveLength(1);
     expect(choix).toContain('<small>Record</small> 7');
     expect(choix).toContain('<small>Record</small> 18');
-    expect(choix).toContain(fr.level.hardSub);
-    // Facile (31/12) : Drapeau et Capitale annoncent le pays nommé ; le mode Pays garde « vol lent, sans piège »
-    const sous = (mode: 'flag' | 'country' | 'capital') => renderToStaticMarkup(createElement(ChoixNiveau, {
-      m: fr, mode, retenu: 'facile', best: { facile: bestScores(book, 'facile'), difficile: bestScores(book, 'difficile') }, onChoose: noop,
-    }));
-    expect(fr.level.easySubNamed).not.toBe(fr.level.easySub);
+    // ce qui distingue chaque niveau, mode par mode (31/12) : en Facile, Drapeau et Capitale nomment le pays, le mode Pays
+    // propose des réponses d'autres continents ; le Normal est l'ancien Facile
+    const sous = (mode: 'flag' | 'country' | 'capital') => renderToStaticMarkup(createElement(ChoixNiveau, { m: fr, mode, retenu: 'normal', best, onChoose: noop }));
+    const textes = [fr.level.easySubNamed, fr.level.easySubFar, fr.level.normalSub, fr.level.hardSub];
+    expect(new Set(textes).size).toBe(4);
     for (const mode of ['flag', 'capital'] as const) {
       expect(sous(mode), mode).toContain(fr.level.easySubNamed);
-      expect(sous(mode), mode).not.toContain(fr.level.easySub);
+      expect(sous(mode), mode).not.toContain(fr.level.easySubFar);
     }
-    expect(sous('country')).toContain(fr.level.easySub);
+    expect(sous('country')).toContain(fr.level.easySubFar);
     expect(sous('country')).not.toContain(fr.level.easySubNamed);
+    for (const mode of ['flag', 'country', 'capital'] as const) {
+      expect(sous(mode), mode).toContain(fr.level.normalSub);
+      expect(sous(mode), mode).toContain(fr.level.hardSub);
+      expect(sous(mode), mode).toMatch(/mode-bouton--niveau mode-bouton--retenu"[^>]*><span class="mode-nom"><span>Normal<\/span>/);
+    }
   });
 });
 

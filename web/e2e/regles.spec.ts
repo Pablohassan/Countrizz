@@ -65,7 +65,7 @@ const prochesDans = (m: Manche) => {
 const MODES: [Mode, RegExp][] = [['flag', /Drapeau/], ['country', /Pays/], ['capital', /Capitale/]];
 
 for (const [mode, bouton] of MODES) {
-  for (const niveau of ['facile', 'difficile'] as const) {
+  for (const niveau of ['facile', 'normal', 'difficile'] as const) {
     test(`${mode} ${niveau} : ${MANCHES} manches, règles du tirage, de l'exclusion, des leurres et du vol`, async ({ page }) => {
       const erreurs: string[] = [];
       page.on('pageerror', (x) => erreurs.push(String(x)));
@@ -77,9 +77,12 @@ for (const [mode, bouton] of MODES) {
       ms.forEach((m, i) => {
         const t = `manche ${i + 1} (${m.cca3}, graine ${m.seed})`;
         const { n, dispo } = prochesDans(m);
-        if (niveau === 'facile') {
-          if (n > 0) e.push(`${t} : ${n} leurre(s) voisin(s) en Facile`);
-          if (m.volMs < 6300) e.push(`${t} : vol de ${m.volMs} ms en Facile (6 300 au moins)`);
+        if (niveau !== 'difficile') {
+          if (n > 0) e.push(`${t} : ${n} leurre(s) voisin(s) en ${niveau}`);
+          if (m.volMs < 6300) e.push(`${t} : vol de ${m.volMs} ms en ${niveau} (6 300 au moins)`);
+          // Facile, mode Pays (31/12) : les mauvaises réponses viennent d'autres continents
+          const memes = m.options.filter((k) => k !== m.cca3 && rec(k).region === rec(m.cca3).region);
+          if (niveau === 'facile' && mode === 'country' && memes.length > 0) e.push(`${t} : réponse(s) du même continent en Facile ${memes}`);
         } else {
           const attendu = Math.min(prochesPour(m.streak), dispo);
           if (n !== attendu) e.push(`${t} : ${n} leurre(s) voisin(s) à la série ${m.streak} (attendu ${attendu})`);

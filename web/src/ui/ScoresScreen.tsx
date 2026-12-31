@@ -10,7 +10,8 @@ interface Props { m: Messages; initialMode: Mode; initialNiveau: Niveau; book: S
 /**
  * Scores S2 (D13) : top 10 local du mode en bandes inclinées, 1ᵉʳ en jaune, la partie du joueur en violet « · toi ». Une
  * partie jouée sans nom est enregistrée sans nom et montrée sous le nom par défaut de la langue. Un top 10 par niveau
- * (spec 2026-12-09) : Facile / Difficile sous les onglets des modes ; « Rejouer » relance ce mode à ce niveau.
+ * (spec 2026-12-09, trois niveaux depuis le 31/12) : Facile / Normal / Difficile sous les onglets des modes ; « Rejouer »
+ * relance ce mode à ce niveau.
  */
 export function ScoresScreen({ m, initialMode, initialNiveau, book, me, onBack, onReplay }: Props) {
   const [tab, setTab] = useState<Mode>(initialMode);

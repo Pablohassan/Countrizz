@@ -5,8 +5,10 @@ export type KeyValueStorage = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'
 
 export const PREF_KEYS = {
   name: 'countrizz:name', lang: 'countrizz:lang', vibrations: 'countrizz:vibrations', sounds: 'countrizz:sons',
-  /** Dernier niveau choisi (spec 2026-12-09) : marqué au choix du niveau, record affiché sur chaque mode. */
-  niveau: 'countrizz:niveau',
+  /** Dernier niveau choisi (spec 2026-12-09) : marqué au choix du niveau, record affiché sur chaque mode. Trois niveaux (31/12). */
+  niveau: 'countrizz:niveau3',
+  /** Le choix d'avant les trois niveaux, lu seulement : son « facile » désignait les règles du Normal d'aujourd'hui. */
+  niveauAvant: 'countrizz:niveau',
   /** « Plus tard » sur l'invitation à installer : on ne la remontre pas. */
   installLater: 'countrizz:installer-plus-tard',
   /** Caches déjà remplis d'avance (appli installée) : la liste des noms, pour ne pas recommencer. */
@@ -14,12 +16,14 @@ export const PREF_KEYS = {
 } as const;
 
 /**
- * Niveau marqué à l'ouverture : le dernier choisi ; sans choix encore, Difficile pour qui a des records d'avant les niveaux
- * (spec 2026-12-09 : sa table est celle du Difficile), Facile pour un nouveau joueur (31/12 : le Difficile marqué d'office
- * le poussait vers le niveau le plus dur dès sa première partie).
+ * Niveau marqué à l'ouverture : le dernier choisi (`pref`) ; sinon celui d'avant les trois niveaux (`avant` : l'ancien Facile
+ * avait les règles du Normal) ; sinon Difficile pour qui a des records d'avant les niveaux (spec 2026-12-09 : sa table est
+ * celle du Difficile), Facile pour un nouveau joueur (31/12 : le Difficile marqué d'office le poussait vers le plus dur).
  */
-export function niveauInitial(pref: string | null, recordsDifficile: boolean): Niveau {
-  if (pref === 'facile' || pref === 'difficile') return pref;
+export function niveauInitial(pref: string | null, avant: string | null, recordsDifficile: boolean): Niveau {
+  if (pref === 'facile' || pref === 'normal' || pref === 'difficile') return pref;
+  if (avant === 'facile') return 'normal';
+  if (avant === 'difficile') return 'difficile';
   return recordsDifficile ? 'difficile' : 'facile';
 }
 

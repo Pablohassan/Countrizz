@@ -175,7 +175,21 @@ describe('drawQuestion', () => {
   });
 });
 
-describe('niveau Facile (09/12) : aucun voisin imposé', () => {
+describe('niveaux Facile et Normal : aucun voisin imposé (09/12)', () => {
+  it('Facile en mode Pays (31/12) : avec `ailleurs`, les trois mauvaises réponses sont d\'un autre continent ; le pays demandé ne change pas', () => {
+    for (let seed = 1; seed <= 2000; seed++) {
+      const lang: Lang = seed % 2 ? 'fr' : 'en';
+      const q = drawQuestion(all, [], 0, 'country', lang, createRng(seed), { ailleurs: true })!;
+      const t = by.get(q.cca3)!;
+      for (const o of q.options) if (o !== q.cca3) expect(by.get(o)!.region, `graine ${seed} : ${q.cca3} / ${o}`).not.toBe(t.region);
+      // un voisin d'en face (l'Espagne pour le Maroc) est d'un autre continent, mais reste un piège : jamais non plus
+      expect(q.options.filter((o) => o !== q.cca3 && (t.near.includes(o) || t.neighbors.includes(o))), `graine ${seed} : ${q.cca3}`).toEqual([]);
+      expect(new Set(q.options.map((o) => labelOf(by.get(o)!, 'country', lang))).size).toBe(4);
+      expect(q.options[q.answer]).toBe(q.cca3);
+      expect(drawQuestion(all, [], 0, 'country', lang, createRng(seed))!.cca3).toBe(q.cca3);
+    }
+  });
+
   it('5 000 graines à 0 proche : aucun leurre parmi les pays proches, quatre réponses distinctes, jamais de drapeaux jumeaux', () => {
     for (let seed = 1; seed <= 5000; seed++) {
       const meta = createRng(seed ^ 0x51ed);

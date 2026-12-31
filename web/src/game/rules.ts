@@ -11,10 +11,16 @@ export const pointsPour = (serieApres: number): number => (serieApres >= SERIE_D
 
 /**
  * Pays nommé (retour d'une joueuse, 31/12) : en Facile, les modes Drapeau et Capitale disent de quel pays il s'agit, pour
- * n'avoir qu'une chose à trouver, comme en mode Pays (dont le nom est la réponse). Difficile et défi du jour (`null`) :
- * inchangés, le pays reste à reconnaître.
+ * n'avoir qu'une chose à trouver, comme en mode Pays (dont le nom est la réponse). Normal, Difficile et défi du jour
+ * (`null`) : le pays reste à reconnaître.
  */
 export const paysNomme = (mode: Mode, niveau: Niveau | null): boolean => niveau === 'facile' && mode !== 'country';
+
+/**
+ * Réponses lointaines (31/12) : en Facile, le mode Pays propose trois mauvaises réponses d'autres continents. C'est ce qui
+ * le sépare du Normal, où elles sont du continent du pays : le nom ne peut pas y être donné, il est la réponse.
+ */
+export const reponsesLointaines = (mode: Mode, niveau: Niveau | null): boolean => niveau === 'facile' && mode === 'country';
 
 /** Une manche répondue : le pays et la réponse (la fin de partie montre les drapeaux, erreurs grisées). */
 export interface Round { cca3: string; ok: boolean }

@@ -242,30 +242,48 @@ describe('défi du jour (spec 2026-12-04 §5)', () => {
   });
 });
 
-describe('niveaux Facile et Difficile (09/12)', () => {
+describe('niveaux Facile, Normal et Difficile (09/12 ; trois depuis le 31/12)', () => {
   const proches = (s: GameState) => s.question!.options.filter((o) => o !== s.question!.cca3 && byCca3.get(s.question!.cca3)!.near.includes(o)).length;
   const byCca3 = new Map(countries.map((c) => [c.cca3, c]));
   /** Une partie entière de bonnes réponses : le nombre de leurres proches à chaque manche. */
-  const partie = (niveau: 'facile' | 'difficile', seed: number) => {
-    let s = run([{ type: 'PLAY' }, { type: 'CHOOSE_MODE', mode: 'country', niveau, seed }]);
-    const vus: number[] = [];
+  const partie = (niveau: 'facile' | 'normal' | 'difficile', seed: number, mode: 'flag' | 'country' | 'capital' = 'country') => {
+    let s = run([{ type: 'PLAY' }, { type: 'CHOOSE_MODE', mode, niveau, seed }]);
+    const vus: number[] = [], qs: NonNullable<GameState['question']>[] = [];
     let t = 0;
     for (let i = 0; i < 8 && s.screen === 'flight'; i++) {
       s = reduce(s, { type: 'ARRIVED', flight: s.flight, now: (t += 1_000) });
       vus.push(proches(s));
+      qs.push(s.question!);
       s = reduce(s, { type: 'ANSWER', index: s.question!.answer, now: (t += 500) });
       s = reduce(s, { type: 'REVEAL_DONE', now: (t += 100) });
     }
-    return { s, vus };
+    return { s, vus, qs };
   };
 
   it('le niveau choisi voyage avec la partie ; sans niveau : Difficile', () => {
     expect(run([{ type: 'PLAY' }, { type: 'CHOOSE_MODE', mode: 'flag', niveau: 'facile', seed: 1 }]).niveau).toBe('facile');
+    expect(run([{ type: 'PLAY' }, { type: 'CHOOSE_MODE', mode: 'flag', niveau: 'normal', seed: 1 }]).niveau).toBe('normal');
     expect(run([{ type: 'PLAY' }, { type: 'CHOOSE_MODE', mode: 'flag', seed: 1 }]).niveau).toBe('difficile');
   });
 
-  it('Facile : jamais de leurre proche, même sur une longue série', () => {
-    for (let seed = 1; seed <= 40; seed++) expect(partie('facile', seed).vus.every((n) => n === 0)).toBe(true);
+  it('Facile et Normal : jamais de leurre proche, même sur une longue série', () => {
+    for (const niveau of ['facile', 'normal'] as const) for (const mode of ['flag', 'country', 'capital'] as const) {
+      for (let seed = 1; seed <= 40; seed++) expect(partie(niveau, seed, mode).vus.every((n) => n === 0), `${niveau} ${mode} ${seed}`).toBe(true);
+    }
+  });
+
+  it('mode Pays (31/12) : en Facile, les mauvaises réponses viennent d\'autres continents ; en Normal, du continent du pays', () => {
+    const memes = (q: NonNullable<GameState['question']>) => q.options.filter((o) => o !== q.cca3 && byCca3.get(o)!.region === byCca3.get(q.cca3)!.region).length;
+    for (let seed = 1; seed <= 40; seed++) {
+      for (const q of partie('facile', seed).qs) expect(memes(q), `facile ${seed} ${q.cca3}`).toBe(0);
+      for (const q of partie('normal', seed).qs) expect(memes(q), `normal ${seed} ${q.cca3}`).toBeGreaterThanOrEqual(1);
+    }
+  });
+
+  it('Drapeau et Capitale (31/12) : Facile et Normal tirent les mêmes questions (seul le nom du pays, affiché en Facile, les sépare)', () => {
+    for (const mode of ['flag', 'capital'] as const) for (let seed = 1; seed <= 20; seed++) {
+      expect(partie('facile', seed, mode).qs, `${mode} ${seed}`).toEqual(partie('normal', seed, mode).qs);
+    }
   });
 
   it('Difficile : la difficulté progressive (1, puis 2 à la 3e bonne réponse d’affilée, 3 dès la 4e)', () => {

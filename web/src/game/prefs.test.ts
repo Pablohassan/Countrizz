@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { NAME_MAX, normalizeName, PREF_KEYS, readPref, writePref } from './prefs';
+import { NAME_MAX, niveauInitial, normalizeName, PREF_KEYS, readPref, writePref } from './prefs';
 
 describe('nom du joueur', () => {
   it('12 caractères au plus, espaces nettoyés, nom par défaut si vide', () => {
@@ -27,5 +27,16 @@ describe('préférences', () => {
     expect(readPref(broken, PREF_KEYS.name)).toBeNull();
     expect(writePref(broken, PREF_KEYS.name, 'A')).toBe(false);
     expect(readPref(null, PREF_KEYS.name)).toBeNull();
+  });
+});
+
+describe('niveau marqué à l\'ouverture', () => {
+  it('le dernier choisi ; sans choix : Difficile pour qui a des records d\'avant les niveaux, Facile pour un nouveau joueur (31/12)', () => {
+    expect(niveauInitial('facile', true)).toBe('facile');
+    expect(niveauInitial('difficile', false)).toBe('difficile');
+    expect(niveauInitial(null, true)).toBe('difficile');
+    expect(niveauInitial(null, false)).toBe('facile');
+    expect(niveauInitial('nimporte', false)).toBe('facile');
+    expect(niveauInitial('nimporte', true)).toBe('difficile');
   });
 });

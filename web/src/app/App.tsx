@@ -1,6 +1,6 @@
 import { Component, Suspense, lazy, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import type { Lang, Niveau } from '../game/types';
-import { PREF_KEYS, readPref, writePref, type KeyValueStorage } from '../game/prefs';
+import { MODES, type Lang, type Niveau } from '../game/types';
+import { niveauInitial, PREF_KEYS, readPref, writePref, type KeyValueStorage } from '../game/prefs';
 import { detectLang, messages, type Messages } from '../i18n';
 import type { GlobeHandle } from '../globe/GlobeView';
 import { LoadErrorCard } from '../globe/LoadErrorCard';
@@ -122,8 +122,9 @@ export function App() {
   useState(() => { sons.setEnabled(sonsOn(readPref(storage, PREF_KEYS.sounds))); });
   useEffect(() => brancherSons(), []);
   const [book] = useState(() => openScoreBook(storage));
-  // le dernier niveau choisi (spec 2026-12-09) ; sans choix encore : Difficile, le niveau des records d'avant les niveaux
-  const [niveau, setNiveau] = useState<Niveau>(() => (readPref(storage, PREF_KEYS.niveau) === 'facile' ? 'facile' : 'difficile'));
+  // le dernier niveau choisi (spec 2026-12-09) ; sans choix encore : Difficile pour qui a des records d'avant les niveaux,
+  // Facile pour un nouveau joueur (31/12)
+  const [niveau, setNiveau] = useState<Niveau>(() => niveauInitial(readPref(storage, PREF_KEYS.niveau), MODES.some((mode) => book.read(mode, 'difficile').length > 0)));
   // spec 2026-12-04 : mémoire de chaque mode (poids du tirage), collection de tampons, défi du jour
   const [memoires] = useState(() => ouvrirMemoires(storage));
   const [collection] = useState(() => ouvrirCollection(storage));

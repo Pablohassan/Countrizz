@@ -1,3 +1,5 @@
+import type { Niveau } from './types';
+
 /** Ce qu'il faut d'un `Storage` (localStorage, ou un double en test). */
 export type KeyValueStorage = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
 
@@ -10,6 +12,16 @@ export const PREF_KEYS = {
   /** Caches déjà remplis d'avance (appli installée) : la liste des noms, pour ne pas recommencer. */
   preloaded: 'countrizz:precharge',
 } as const;
+
+/**
+ * Niveau marqué à l'ouverture : le dernier choisi ; sans choix encore, Difficile pour qui a des records d'avant les niveaux
+ * (spec 2026-12-09 : sa table est celle du Difficile), Facile pour un nouveau joueur (31/12 : le Difficile marqué d'office
+ * le poussait vers le niveau le plus dur dès sa première partie).
+ */
+export function niveauInitial(pref: string | null, recordsDifficile: boolean): Niveau {
+  if (pref === 'facile' || pref === 'difficile') return pref;
+  return recordsDifficile ? 'difficile' : 'facile';
+}
 
 /** Nom du joueur : 12 caractères au plus (spec 2A §3, accueil). */
 export const NAME_MAX = 12;

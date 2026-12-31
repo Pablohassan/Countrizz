@@ -1,5 +1,8 @@
-# countrizz.fr — posé par `kubectl apply -f deploy/k8s/countrizz.yaml` depuis rpi1, comme agi-so et mecapilot.
-# Nouvelle version : construire l'image (deploy/scripts/build-image.sh), monter l'étiquette ci-dessous, ré-appliquer.
+# countrizz.fr — CE FICHIER N'EST PLUS APPLIQUÉ depuis le 24/12/2026 : la mise en ligne passe par Flux (dépôt infra-homelab).
+# Il ne sert plus qu'à porter l'étiquette de l'image, lue par deploy/scripts/build-image.sh : la monter avant chaque version.
+# Nouvelle version : monter l'étiquette ci-dessous, construire l'image (deploy/scripts/build-image.sh, depuis un worktree),
+# puis `infra-homelab/tools/helm-apps/livrer.sh countrizz countrizz-web <image>` (il modifie `apps/countrizz.yaml`),
+# committer ce fichier et pousser `main` d'infra-homelab : c'est ce push qui livre. Ni `kubectl apply` ni `kubectl set image`.
 apiVersion: v1
 kind: Namespace
 metadata:
@@ -24,7 +27,7 @@ spec:
     spec:
       containers:
         - name: countrizz-web
-          image: pablohassan/countrizz-web:1.38
+          image: pablohassan/countrizz-web:1.39
           ports:
             - containerPort: 8080
           securityContext:

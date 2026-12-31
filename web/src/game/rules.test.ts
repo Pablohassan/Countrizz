@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { BONUS_MS, emptyTally, GAME_MS, pointsPour, POINTS_PER_ANSWER, recordAnswer, SERIE_DOUBLE } from './rules';
+import { BONUS_MS, emptyTally, GAME_MS, paysNomme, pointsPour, POINTS_PER_ANSWER, recordAnswer, SERIE_DOUBLE } from './rules';
+import { MODES } from './types';
 
 describe('score', () => {
   it('+10 par bonne réponse, 0 sinon ; « bonnes / total » ; drapeaux de la partie dans l\'ordre', () => {
@@ -15,6 +16,15 @@ describe('score', () => {
     expect([1, 4, 5, 6, 30].map(pointsPour)).toEqual([10, 10, 20, 20, 20]);
     expect(recordAnswer(emptyTally(), 'FRA', true, 20).score).toBe(20);
     expect(recordAnswer(emptyTally(), 'FRA', false, 20).score).toBe(0);
+  });
+  it('pays nommé (31/12) : en Facile, Drapeau et Capitale nomment le pays ; jamais en mode Pays, en Difficile ni au défi', () => {
+    expect(paysNomme('flag', 'facile')).toBe(true);
+    expect(paysNomme('capital', 'facile')).toBe(true);
+    expect(paysNomme('country', 'facile')).toBe(false);
+    for (const mode of MODES) {
+      expect(paysNomme(mode, 'difficile'), mode).toBe(false);
+      expect(paysNomme(mode, null), mode).toBe(false);
+    }
   });
   it('constantes du spec', () => {
     expect([POINTS_PER_ANSWER, GAME_MS, SERIE_DOUBLE, BONUS_MS]).toEqual([10, 60_000, 5, 2_000]);

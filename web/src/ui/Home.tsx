@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import type { Lang, Mode, Niveau } from '../game/types';
 import { MODES, NIVEAUX } from '../game/types';
+import { paysNomme } from '../game/rules';
 import { TEMPS, type Public } from './public-monuments';
 import { NAME_MAX, normalizeName } from '../game/prefs';
 import type { ScoreBook } from '../game/scores';
@@ -34,14 +35,15 @@ const Record_ = ({ m, best }: { m: Messages; best: number | null }) => (best ===
 
 /**
  * Choix du niveau (spec 2026-12-09), à la place des modes après un mode classique, comme Enfant / Adulte pour Monuments :
- * Facile puis Difficile, chacun avec ce qui le distingue et son record ; le dernier niveau choisi est marqué.
+ * Facile puis Difficile, chacun avec ce qui le distingue (en Facile, Drapeau et Capitale nomment le pays, 31/12) et son
+ * record ; le dernier niveau choisi est marqué.
  */
 export function ChoixNiveau({ m, mode, retenu, best, onChoose }: { m: Messages; mode: Mode; retenu: Niveau; best: Records; onChoose(mode: Mode, niveau: Niveau): void }) {
   return (<>{NIVEAUX.map((n, k) => (
     <button key={n} type="button" className={`mode-bouton mode-bouton--niveau${n === retenu ? ' mode-bouton--retenu' : ''}`} style={{ '--k': k } as CSSProperties} onClick={() => onChoose(mode, n)}>
       <span className="mode-nom">
         <span>{m.level[n]}</span>
-        <small className="mode-niveau-sous">{n === 'facile' ? m.level.easySub : m.level.hardSub}</small>
+        <small className="mode-niveau-sous">{n !== 'facile' ? m.level.hardSub : paysNomme(mode, n) ? m.level.easySubNamed : m.level.easySub}</small>
       </span>
       <Record_ m={m} best={best[n][mode]} />
     </button>

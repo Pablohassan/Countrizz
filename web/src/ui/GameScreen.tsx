@@ -3,7 +3,7 @@ import type { CountryRecord } from '../data/types';
 import type { GameState } from '../game/machine';
 import type { Lang } from '../game/types';
 import type { GlobeHandle } from '../globe/GlobeView';
-import { pointsPour } from '../game/rules';
+import { paysNomme, pointsPour } from '../game/rules';
 import { fill, type Messages } from '../i18n';
 import { sons } from '../audio/sons';
 import { Answers, optionLabel, type GridState } from './Answers';
@@ -57,6 +57,8 @@ export function GameScreen({ m, lang, state, records, globe, haptics, onAnswer, 
   // l'étiquette du pays révélé reste posée sur lui pendant le vol suivant : elle part avec lui (cachée derrière l'horizon)
   const quitte = state.screen === 'flight' && state.asked.length > 1 ? records.get(state.asked[state.asked.length - 2]!) : undefined;
   const etiquette = revealing ? rec : quitte;
+  // pays nommé (Facile, Drapeau et Capitale, 31/12) : son nom seul, posé sur lui de l'arrivée à la réponse
+  const nomme = state.screen === 'question' && rec && mode && paysNomme(mode, state.niveau) ? rec : undefined;
   useEffect(() => { void chargerTampon(); }, []);
   // le passeport (spec 2026-11-29) : un tampon par révélation ; il finit son vol vers le HUD même après la révélation
   const [envols, setEnvols] = useState<{ flight: number; cca3: string; ok: boolean; manche: number }[]>([]);
@@ -76,7 +78,7 @@ export function GameScreen({ m, lang, state, records, globe, haptics, onAnswer, 
       <Hud ref={hud} m={m} lang={lang} clock={state.clock} score={state.tally.score} plus={ok && pointsPour(state.streak)} bonus={ok} onQuit={onQuit}
         passeport={{ tampons: rounds.length - envols.length, serie: vignette }} />
       {q && mode && (
-        <Answers ref={bas} m={m} lang={lang} mode={mode} question={q} records={records} picked={revealing ? state.picked : null}
+        <Answers ref={bas} m={m} lang={lang} mode={mode} question={q} records={records} nomme={nomme?.name[lang]} picked={revealing ? state.picked : null}
           etat={gridState(state.screen, state.asked.length)} monte={state.asked.length === 1} onAnswer={onAnswer}
           onPress={() => haptics.play('press')} onRelease={() => haptics.play('release')} />
       )}
@@ -88,6 +90,7 @@ export function GameScreen({ m, lang, state, records, globe, haptics, onAnswer, 
             onArrive={() => setEnvols((l) => l.filter((x) => x.flight !== e.flight))} />;
         })}
       </Suspense>
+      {nomme && <RevealLabel key={`nom-${nomme.cca3}`} globe={globe} rec={nomme} lang={lang} nomSeul sous={hud} />}
       {revealing && !ok && <Feutre key={state.flight} cible=".reponse--ok, .reponse-drapeau--ok" />}
       <p className="sr" aria-live="polite">
         {revealing && answer && mode ? fill(ok ? m.reveal.correct : m.reveal.wrong, { answer: optionLabel(answer, mode, lang) }) : ''}

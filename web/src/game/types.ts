@@ -7,8 +7,9 @@ export const MODES: readonly Mode[] = ['flag', 'country', 'capital'];
 export type Lang = 'fr' | 'en';
 
 /**
- * Niveau d'une partie classique (spec 2026-12-09) : Facile, vol lent (6,3–9 s) et aucun voisin imposé parmi les réponses ;
- * Difficile, vol d'avant le 04/12 (1,5–6 s) et voisins selon la série.
+ * Niveau d'une partie classique (spec 2026-12-09) : Facile, vol lent (6,3–9 s), aucun voisin imposé parmi les réponses et,
+ * depuis le 31/12, pays nommé en Drapeau et en Capitale (`paysNomme`) ; Difficile, vol d'avant le 04/12 (1,5–6 s) et
+ * voisins selon la série.
  */
 export type Niveau = 'facile' | 'difficile';
 export const NIVEAUX: readonly Niveau[] = ['facile', 'difficile'];

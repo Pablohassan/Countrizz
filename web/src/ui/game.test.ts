@@ -9,6 +9,7 @@ import { Answers, answerStates, optionLabel, type GridState } from './Answers';
 import { GameScreen, gridState } from './GameScreen';
 import { createGame, initialState, type GameEvent } from '../game/machine';
 import { Hud, hudTime } from './Hud';
+import { recale } from './RevealLabel';
 
 const countries = JSON.parse(readFileSync('public/data/countries.json', 'utf8')) as CountryRecord[];
 const records = new Map(countries.map((c) => [c.cca3, c]));
@@ -78,6 +79,52 @@ describe('écran de partie (D1-D4, D10)', () => {
       { m: fr, lang: 'fr', state, records, globe: null, haptics: { play: () => 'none' } as never, onAnswer: noop, onQuit: noop }));
     expect(page(vol)).toContain(`${quitte.name.fr} · <small>${quitte.capital.fr}</small>`);
     expect(page(reduce(vol, { type: 'ARRIVED', flight: 2, now: 9_000 }))).not.toContain('class="etiquette"');
+  });
+
+  it('pays nommé (31/12) : en Facile, Drapeau et Capitale posent le nom seul sur le pays pendant la question ; ailleurs rien', () => {
+    const reduce = createGame(countries);
+    const page = (state: ReturnType<typeof reduce>) => renderToStaticMarkup(createElement(GameScreen,
+      { m: fr, lang: 'fr', state, records, globe: null, haptics: { play: () => 'none' } as never, onAnswer: noop, onQuit: noop }));
+    const question = (depart: GameEvent) => [{ type: 'PLAY' } as GameEvent, depart, { type: 'ARRIVED', flight: 1, now: 4_000 } as GameEvent].reduce(reduce, initialState('fr'));
+    const etiquettes = (html: string) => html.match(/<div class="etiquette[^>]*>.*?<\/div>/g) ?? [];
+    for (const mode of ['flag', 'capital'] as const) {
+      const s = question({ type: 'CHOOSE_MODE', mode, niveau: 'facile', seed: 42 });
+      const pays = records.get(s.question!.cca3)!;
+      expect(s.screen).toBe('question');
+      const html = page(s);
+      // le nom seul : ni capitale (la réponse du mode Capitale), ni habitants
+      expect(etiquettes(html), mode).toHaveLength(1);
+      expect(etiquettes(html)[0], mode).toMatch(new RegExp(`^<div class="etiquette etiquette--nom"[^>]*>${pays.name.fr}</div>$`));
+      // dit aussi à qui ne voit pas l'écran, avant la question
+      expect(html, mode).toContain(`<h2 class="jeu-question"><span class="sr">${pays.name.fr}. </span>${fr.prompts[mode]}</h2>`);
+      // à la révélation : l'étiquette complète, seule
+      const revele = page(reduce(s, { type: 'ANSWER', index: s.question!.answer, now: 5_000 }));
+      expect(etiquettes(revele), mode).toHaveLength(1);
+      expect(revele, mode).toContain(`${pays.name.fr} · <small>${pays.capital.fr}</small>`);
+      expect(revele, mode).not.toContain('etiquette--nom');
+      // pendant le vol (avant l'arrivée) : rien encore
+      const vol = [{ type: 'PLAY' } as GameEvent, { type: 'CHOOSE_MODE', mode, niveau: 'facile', seed: 42 } as GameEvent].reduce(reduce, initialState('fr'));
+      expect(etiquettes(page(vol)), mode).toHaveLength(0);
+    }
+    for (const depart of [
+      { type: 'CHOOSE_MODE', mode: 'country', niveau: 'facile', seed: 42 },
+      { type: 'CHOOSE_MODE', mode: 'flag', niveau: 'difficile', seed: 42 },
+      { type: 'CHOOSE_MODE', mode: 'capital', niveau: 'difficile', seed: 42 },
+      { type: 'CHOOSE_DEFI', jour: '2026-12-31', mode: 'flag', seed: 42 },
+      { type: 'CHOOSE_DEFI', jour: '2026-12-31', mode: 'capital', seed: 42 },
+    ] as GameEvent[]) {
+      const html = page(question(depart));
+      expect(etiquettes(html), JSON.stringify(depart)).toHaveLength(0);
+      expect(html, JSON.stringify(depart)).not.toContain('<span class="sr">');
+    }
+  });
+
+  it('pays nommé : le nom reste entier à l\'écran (recalé près d\'un bord, centré s\'il est plus large que l\'écran)', () => {
+    expect(recale(195, 200, 390)).toBe(0);            // au milieu : rien à faire
+    expect(recale(60, 200, 390)).toBe(50);            // trop à gauche : poussé à 10 px du bord
+    expect(recale(350, 200, 390)).toBe(-70);          // trop à droite
+    expect(recale(110, 200, 390)).toBe(0);            // juste à la marge
+    expect(recale(300, 400, 390)).toBe(-105);         // plus large que l'écran : centré
   });
 
   it('révélation R3 : bon vert ✓, choisi faux rouge ✗, autres estompés, tous inertes', () => {

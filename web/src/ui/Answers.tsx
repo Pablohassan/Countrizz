@@ -25,6 +25,8 @@ export const optionLabel = (rec: CountryRecord, mode: Mode, lang: Lang): string 
 interface Props {
   ref?: Ref<HTMLDivElement>;
   m: Messages; lang: Lang; mode: Mode; question: Question; records: ReadonlyMap<string, CountryRecord>;
+  /** Pays nommé (Facile, Drapeau et Capitale, 31/12) : son nom, lu avant la question ; à l'écran il est posé sur le pays. */
+  nomme?: string;
   /** Réponse choisie pendant la révélation, sinon `null`. */
   picked: number | null;
   /** Question et grille gardent toujours leur place (la zone libre se mesure) ; voir `GridState`. */
@@ -54,7 +56,7 @@ function FlagSticker({ src, w, h, shaped, name, revealed }: { src: string; w: nu
 }
 
 /** La question juste au-dessus de la grille 2×2 (D1), boutons violets inclinés (D2) ou drapeaux autocollants (D3). */
-export function Answers({ ref, m, lang, mode, question, records, picked, etat, monte = false, onAnswer, onPress, onRelease }: Props) {
+export function Answers({ ref, m, lang, mode, question, records, nomme, picked, etat, monte = false, onAnswer, onPress, onRelease }: Props) {
   const states = answerStates(question, picked);
   const recs = question.options.map((c) => records.get(c)!);
   const locked = picked !== null || etat !== 'actif';
@@ -62,7 +64,7 @@ export function Answers({ ref, m, lang, mode, question, records, picked, etat, m
   const press = { onPointerDown: onPress, onPointerUp: onRelease };
   return (
     <div ref={ref} className={`jeu-bas${etat === 'cache' ? ' jeu-bas--cache' : vol ? ' jeu-bas--vol' : monte ? ' jeu-bas--monte' : ''}`}>
-      <h2 className="jeu-question">{m.prompts[mode]}</h2>
+      <h2 className="jeu-question">{nomme && <span className="sr">{nomme}. </span>}{m.prompts[mode]}</h2>
       {mode === 'flag' ? (
         <div className="reponses reponses--drapeaux">
           {recs.map((r, i) => {

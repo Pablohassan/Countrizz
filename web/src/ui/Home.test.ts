@@ -80,8 +80,18 @@ describe('accueil : le choix du mode sur place (mise en scène du 24/10)', () =>
     expect(choix).toMatch(/mode-bouton--niveau mode-bouton--retenu"[^>]*><span class="mode-nom"><span>Facile<\/span>/);
     expect(choix).toContain('<small>Record</small> 7');
     expect(choix).toContain('<small>Record</small> 18');
-    expect(choix).toContain(fr.level.easySub);
     expect(choix).toContain(fr.level.hardSub);
+    // Facile (31/12) : Drapeau et Capitale annoncent le pays nommé ; le mode Pays garde « vol lent, sans piège »
+    const sous = (mode: 'flag' | 'country' | 'capital') => renderToStaticMarkup(createElement(ChoixNiveau, {
+      m: fr, mode, retenu: 'facile', best: { facile: bestScores(book, 'facile'), difficile: bestScores(book, 'difficile') }, onChoose: noop,
+    }));
+    expect(fr.level.easySubNamed).not.toBe(fr.level.easySub);
+    for (const mode of ['flag', 'capital'] as const) {
+      expect(sous(mode), mode).toContain(fr.level.easySubNamed);
+      expect(sous(mode), mode).not.toContain(fr.level.easySub);
+    }
+    expect(sous('country')).toContain(fr.level.easySub);
+    expect(sous('country')).not.toContain(fr.level.easySubNamed);
   });
 });
 
